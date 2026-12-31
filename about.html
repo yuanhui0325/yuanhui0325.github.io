@@ -1,347 +1,1885 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<meta charset="utf-8">
-	<meta name="viewport"    content="width=device-width, initial-scale=1.0">
-	<meta name="description" content="">
-	<meta name="author"      content="Sergey Pozhilov (GetTemplate.com)">
-	
-	<title>Hui Yuan Shandong University</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Research Archive of Hui Yuan (元辉), Professor at Shandong University: IEEE Transactions, Journals, Signal Processing Letters, and ISO/IEC MPEG standardization proposals.">
+  <title>Research Archive — Hui Yuan (元辉), Shandong University</title>
+  <link rel="shortcut icon" href="assets/images/gt_favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fafbfc;
+      --surface: #ffffff;
+      --text: #1a202c;
+      --muted: #4a5568;
+      --subtle: #718096;
+      --accent: #1d3557;
+      --accent-soft: #eef3f8;
+      --corr-bg: #fdf2f2;
+      --corr-text: #8b1e24;
+      --corr-border: #f0d0d2;
+      --first-bg: #edf5ff;
+      --first-text: #1d4ed8;
+      --first-border: #c7dfff;
+      --adopted-bg: #ecfdf5;
+      --adopted-text: #047857;
+      --adopted-border: #a7f3d0;
+      --ee-bg: #fffbeb;
+      --ee-text: #b45309;
+      --ee-border: #fde68a;
+      --border: #e2e8f0;
+      --radius: 10px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    }
 
-	<link rel="shortcut icon" href="assets/images/gt_favicon.png">
-	
-	<!-- Bootstrap -->
-	<link href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap.no-icons.min.css" rel="stylesheet">
-	<!-- Icon font -->
-	<link href="https://netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css" rel="stylesheet">
-	<!-- Fonts -->
-	<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Alice|Open+Sans:400,300,700">
-	<!-- Custom styles -->
-	<link rel="stylesheet" href="assets/css/styles.css">
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
 
-	<!--[if lt IE 9]> <script src="assets/js/html5shiv.js"></script> <![endif]-->
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .brand:hover { text-decoration: none; }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .nav-links a.active { font-weight: 600; }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    .hero-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 20px;
+    }
+    .hero-banner h1 {
+      font-family: var(--font-serif);
+      font-size: 1.95rem;
+      line-height: 1.25;
+      margin: 0 0 8px;
+      color: var(--accent);
+      letter-spacing: -0.015em;
+    }
+    .hero-banner p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .stat-box {
+      background: var(--accent-soft);
+      border: 1px solid #d9e4f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .stat-num {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.15;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .jump-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--accent);
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+    .jump-pill:hover {
+      background: var(--accent-soft);
+      border-color: #cbd5e1;
+      text-decoration: none;
+    }
+
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .search-input {
+      flex: 1 1 260px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: var(--bg);
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: var(--accent);
+      background: #fff;
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .filter-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .filter-btn:hover { background: var(--accent-soft); color: var(--accent); }
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .filter-status {
+      width: 100%;
+      font-size: 0.82rem;
+      color: var(--subtle);
+      display: none;
+    }
+    .filter-status.visible { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px 30px;
+      margin-bottom: 22px;
+      scroll-margin-top: 72px;
+    }
+    .sec-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+    .sec-head h2 {
+      font-family: var(--font-serif);
+      font-size: 1.42rem;
+      margin: 0 0 4px;
+      color: var(--accent);
+      line-height: 1.3;
+    }
+    .sec-sub {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .sec-count {
+      min-width: 44px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.96rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .year-group { margin-bottom: 22px; }
+    .year-group:last-child { margin-bottom: 0; }
+    .year-heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 10px;
+    }
+    .year-pill {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.84rem;
+      letter-spacing: 0.01em;
+    }
+    .year-count {
+      font-size: 0.82rem;
+      color: var(--subtle);
+    }
+
+    .pub-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pub-item {
+      border: 1px solid #edf2f7;
+      border-radius: var(--radius);
+      padding: 11px 14px;
+      background: #fcfdff;
+      transition: border-color 0.15s ease;
+    }
+    .pub-item:hover { border-color: #cbd5e1; }
+    .pub-item.hidden { display: none; }
+    .pub-meta-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .pub-num {
+      margin-left: auto;
+      font-size: 0.75rem;
+      color: var(--subtle);
+      font-variant-numeric: tabular-nums;
+    }
+    .badge {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.45;
+      border: 1px solid transparent;
+    }
+    .badge-corr { background: var(--corr-bg); color: var(--corr-text); border-color: var(--corr-border); }
+    .badge-first { background: var(--first-bg); color: var(--first-text); border-color: var(--first-border); }
+    .badge-ea { background: #f3f4f6; color: #374151; border-color: #d1d5db; }
+    .badge-doc { background: var(--accent-soft); color: var(--accent); border-color: #cbd5e1; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .badge-adopted { background: var(--adopted-bg); color: var(--adopted-text); border-color: var(--adopted-border); }
+    .badge-ee { background: var(--ee-bg); color: var(--ee-text); border-color: var(--ee-border); }
+
+    .pub-title {
+      font-weight: 600;
+      color: var(--text);
+      font-size: 0.94rem;
+      margin-bottom: 2px;
+    }
+    .pub-authors {
+      font-size: 0.87rem;
+      color: var(--muted);
+    }
+    .pub-venue {
+      font-size: 0.86rem;
+      color: var(--subtle);
+      margin-top: 2px;
+    }
+    .pub-raw {
+      font-size: 0.89rem;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+    .pub-extra {
+      margin-top: 4px;
+      font-size: 0.81rem;
+      color: var(--subtle);
+      border-left: 2px solid var(--adopted-border);
+      padding-left: 8px;
+    }
+    .me {
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .doi-link {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 0 7px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--accent);
+      vertical-align: middle;
+    }
+    .doi-link:hover {
+      background: var(--accent-soft);
+      text-decoration: none;
+    }
+
+    .legend {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--subtle);
+    }
+
+    footer {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 18px 20px 36px;
+      border-top: 1px solid var(--border);
+      color: var(--subtle);
+      font-size: 0.83rem;
+      text-align: center;
+    }
+
+    @media (max-width: 720px) {
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-banner, .card { padding: 20px 18px; }
+      .hero-banner h1 { font-size: 1.55rem; }
+      .pub-num { margin-left: 0; }
+    }
+  </style>
 </head>
 <body>
-
-<header id="header">
-	<div id="head" class="parallax" parallax-speed="1">
-		<h1 id="logo" class="text-center">
-			<span class="title">Hui Yuan</span><span class="tagline"> Professor/Ph.D. Supervisor&nbsp;<br>
-			<a href="http://control.sdu.edu.cn/" target="_blank">School of Control Science and Engineering</a>,<br>
-            <a href="https://www.sdu.edu.cn/" target="_blank">Shandong University (SDU)</a>, Ji'nan, China<br>
-            <a href="huiyuan@sdu.edu.cn" target="_blank">Email: huiyuan@sdu.edu.cn</a></span></h1>
-	</div>
-
-	<nav class="navbar navbar-default navbar-sticky">
-		<div class="container-fluid">
-			
-			<div class="navbar-header">
-				<button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar"></span> <span class="icon-bar"></span> <span class="icon-bar"></span> </button>
-			</div>
-			
-			<div class="navbar-collapse collapse">
-				
-				<ul class="nav navbar-nav">
-					<li class="active"><a href="index.html">Home</a></li>
-					<li><a href="about.html">RESEARCH</a></li>
-					<li><a href="blog.html">TEACHING</a></li>
-					<li class="dropdown">
-						<a href="#" class="dropdown-toggle" data-toggle="dropdown">TEAM<b class="caret"></b></a>
-						<ul class="dropdown-menu">
-							<li><a href="sidebar-left.html">Collaborators</a></li>
-							<li><a href="sidebar-right.html">Students</a></li>
-					  </ul>
-				  </li>
-					<li><a href="https://scholar.google.com/citations?user=u58FkyUAAAAJ&hl=en">GOOGLE SCHOLAR</a></li>
-				</ul>
-			
-		</div><!--/.nav-collapse --></div>
-	</nav>
-</header>
-
-<main id="main">
-  <div class="container">
-    <div class="row topspace">
-      <!-- Sidebar -->
-      <aside class="col-sm-2 sidebar sidebar-right col-lg-3">
-        <ul class="nav text-right nav-side" id="tab-nav">
-          <li class="active" data-tab="ui"><a href="#ui">Publications</a></li>
-          <li data-tab="frontend"><a href="#frontend">Standard Proposals</a></li>
-          <li data-tab="backend"><a href="#backend">Awards</a></li>
-          <li data-tab="projects"><a href="#projects">Academic Services</a></li>
-        </ul>
-      </aside>
-      <!-- /Sidebar -->
-
-      <!-- Article main content -->
-      <article class="col-sm-8 maincontent col-lg-9">
-        <div id="ui" class="tab-content active">
-          <h3>Selected Publications</h3>
-          <ol>
-            <li>Tian Guo, <strong>Hui Yuan#</strong>,  Raouf Hamzaoui, Xiaohui Wang, and Lu Wang, &ldquo;Dependency-based coarse-to-fine approach  for reducing distortion accumulation in G-PCC attribute compression,&rdquo; <strong><em>IEEE  Transactions on Industrial Informatics</em></strong>, Early Access, Jun. 2024, DOI: 10.1109/TII.2024.3403262.</li>
-            <li>Congrui Fu, <strong>Hui Yuan</strong>#, Liquan Shen, Raouf Hamzaoui, and Hao Zhang, &ldquo;3DAttGAN: A  3D attention-based generative adversarial network for joint space-time video super-resolution,&rdquo; <strong><em>IEEE  Transactions on Emerging Topics in Computational Intelligence</em></strong>, vol.  8, no. 4, pp. 3117-3128, Aug. 2024, DOI: 10.1109/TETCI.2024.3369994 <a href="https://github.com/yuanhui0325/3DAttGAN" rel="designer">[Code]</a></li>
-            <li>Hao Liu, <strong>Hui Yuan</strong>#,  Raouf Hamzaoui, Qi Liu, Shuai Li, &ldquo;PU-Mask: 3D point cloud upsampling via an implicit  virtual mask,&rdquo; <strong><em>IEEE Transactions on Circuits and Systems for Video Technology</em></strong>,  vol. 34, no. 7, pp. 6489-6502, Jul. 2024. DOI: 10.1109/TCSVT.2024.3370001 <a href="https://github.com/yuanhui0325/PU-Mask" rel="designer">[Code]</a></li>
-            <li>Chang Sun, <strong>Hui Yuan#</strong>,  Shuai Li, Xin Lu, and Raouf Hamzaoui, &ldquo;Enhancing context models for point cloud  geometry compression with context feature residuals and multi-loss,&rdquo; <strong><em>IEEE  Journal on Emerging and Selected Topics in Circuits and Systems</em></strong>, vol.  14, no. 2, pp. 224-234, Jun. 2024, DOI: 10.1109/JETCAS.2024.3367729 <a href="https://github.com/yuanhui0325/Enhancing-context-model-for-poind-cloud-compression" rel="designer">[Code]</a></li>
-            <li>Jinrui Xing, <strong>Hui Yuan</strong>#,  Wei Zhang, Tian Guo, Chen Chen, &ldquo;A small-scale image U-Net-based color quality enhancement  for dense point cloud,&rdquo; <strong><em>IEEE Transactions on Consumer Electronics</em></strong>,  vol.70, no.1, pp. 669-683, Feb. 2024. DOI: 10.1109/TCE.2024.3367539  <a href="https://github.com/yuanhui0325/SSIU-Net" rel="designer">[Code]</a></li>
-            <li>J. Xing*, <strong>H. Yuan#*</strong>,  R. Hamzaoui, H. Liu, and J. Hou, &ldquo;GQE-Net: A graph-based quality enhancement network  for point cloud color attribute,&rdquo; <strong><em>IEEE Transactions on Image Processing</em></strong>,  vol. 32, pp. 6303 – 6317, Nov. 2023. &nbsp;<a href="https://doi.org/10.1109/TIP.2023.3330086">https://doi.org/10.1109/TIP.2023.3330086</a> <a href="https://github.com/yuanhui0325/GQE-Net" rel="designer">[Code]</a></li>
-            <li>H. Liu*, <strong>H. Yuan#*</strong>,  J. Hou#, R. Hamzaoui, W. Gao, &ldquo;PUFA-GAN: a frequency-aware generative  adversarial network for 3D point cloud upsampling,&rdquo; <strong><em>IEEE Transactions on Image  Processing</em></strong>, vol. 31, pp. 7389 –  7402, Nov. 2022. DOI: 10.1109/TIP.2022.3222918 <a href="https://github.com/yuanhui0325/PUFA-GAN" rel="designer">[Code]</a></li>
-            <li>H. Liu, <strong>H. Yuan#</strong>,  Q. Liu, J. Hou, H. Zeng, and K. Sam, &ldquo;<a href="javascript:void(0)">A hybrid  compression framework for color attributes of static 3D point clouds</a>,&rdquo; <strong><em>IEEE Transactions on  Circuits and Systems for Video Technology</em></strong>, vol. 32, no. 3, pp. 1564-1577, Mar.  2022. DOI:  10.1109/TCSVT.2021.3069838 </li>
-            <li>Q. Liu, <strong>H. Yuan#</strong>,  H. Su, H. Liu, Y. Wang, H. Yang, and J. Hou, &ldquo;PQA-Net: deep no reference point  cloud quality assessment via multi-view projection,&rdquo; <strong><em>IEEE Transactions on Circuits and  Systems for Video Technology</em></strong>, vol. 31, no. 12, pp. 4645-4660, Dec.  2021. DOI: 10.1109/TCSVT.2021.3100282 <a href="https://github.com/yuanhui0325/PQA-Net" rel="designer">[Code]</a></li>
-            <li>Q. Liu, <strong>H. Yuan#</strong>,  R. Hamzaoui, H. Su, J. Hou, and H. Yang, &ldquo;Reduced reference perceptual quality  model with application to rate control for video-based point cloud  compression,&rdquo; <strong><em>IEEE Transactions on Image Processing</em></strong>, vol. 30, pp. 6623-6636,  Jul. 2021.  DOI: 10.1109/TIP.2021.3096060 <a href="https://github.com/yuanhui0325/TIP_Reduced-Reference-Perceptual-Quality-Model-with-Application-to-Rate-Control-for-Video-based-PCC" rel="designer">[Code]</a></li>
-            <li><strong>H. Yuan</strong>, Q. Wang, Q. Liu#, J.  Huo, and P. Li, &ldquo;Hybrid distortion-based rate-distortion optimization and rate  control for H.265/HEVC,&rdquo;<strong> <em>IEEE Transactions on Consumer Electronics</em></strong>,  vol. 67, no.2, pp. 97-106, Jun. 2021. DOI: 10.1109/TCE.2021.3065636</li>
-            <li>Q. Liu, <strong>H. Yuan#</strong>,  J. Hou, R. Hamzaoui, H. Su, &ldquo;Model-based joint bit allocation between geometry and  color for video-based 3D point cloud compression,&rdquo; <strong><em>IEEE Transactions on Multimedia</em></strong>,  vol. 23, pp. 3278-3291, Sep. 2021. DOI: 10.1109/TMM.2020.3023294</li>
-            <li><strong>H. Yuan</strong>, S. Zhao, J. Hou#, X.  Wei, and S. Kwong, &ldquo;Spatial and temporal consistency-aware dynamic adaptive  streaming for 360-degree videos,&rdquo; <strong><em>IEEE Journal of Selected Topics in Signal  Processing</em></strong>, vol.14, no. 1, pp. 177-193, Jan. 2020. DOI:  10.1109/JSTSP.2019.2957981</li>
-            <li><strong>H. Yuan</strong>, X. Hu, J. Hou#, X. Wei,  and S. Kwong, &ldquo;An ensemble rate adaptation framework for dynamic adaptive  streaming over HTTP,&rdquo; <strong><em>IEEE Transactions on Broadcasting</em></strong><em>, </em>vol. 66, no. 2, pp. 251-263<em>, Jun. 2020</em>.  DOI: 10.1109/TBC.2019.2954074</li>
-            <li>H. Liu, <strong>H. Yuan#</strong>,  Q. Liu, J. Hou, J. Liu, &ldquo;A comprehensive study and comparison of core  technologies for MPEG 3D point cloud compression,&rdquo; <strong><em>IEEE Transactions on  Broadcasting,</em></strong>vol. 66, no. 3, pp. 701-717, Sep. 2020. DOI:  10.1109/TBC.2019.2957652</li>
-            <li><strong>H. Yuan</strong>, H. Fu, J. Liu, J. Hou,  and S. Kwong, &ldquo;Non-cooperative game theory based rate adaptation for dynamic  video streaming over HTTP,&rdquo; <strong><em>IEEE Transactions on Mobile Computing</em></strong>,  vol.17, no.10, pp. 2334-2348, Oct. 2018. DOI: 10.1109/TMC.2018.2800749</li>
-            <li><strong>H. Yuan</strong>, X. Wei, F. Yang, J.  Xiao, and S. Kwong, &ldquo;Cooperative bargaining game-based multiuser bandwidth  allocation for dynamic adaptive streaming over HTTP,&rdquo;<strong><em> IEEE Transactions on Multimedia</em></strong>,  vol.20, no. 1, pp. 183-197, Jan. 2018. DOI: 10.1109/TMM.2017.2724850</li>
-            <li><strong>H. Yuan</strong>, C. Guo, J. Liu, X. Wang,  S. Kwong, &ldquo;Motion-homogeneous-based fast transcoding method from H.264/AVC to  HEVC,&rdquo; <strong><em>IEEE Transactions on Multimedia</em></strong>, vol.19, no. 7, pp. 1416-1430,  Jul. 2017. DOI: 10.1109/TMM.2017.2669858</li>
-            <li><strong>H. Yuan</strong>, H. Fu, J. Liu, and J.  Xiao, &ldquo;End-to-end distortion-based multiuser bandwidth allocation for real-time  video transmission over LTE network,&rdquo; <strong><em>IEEE Transactions on Broadcasting</em></strong>,  vol. 63, no. 2, pp.338-349, Jun. 2017. DOI: 10.1109/TBC.2016.2630267</li>
-            <li><strong>H. Yuan</strong>, S. Kwong, X. Wang, Y.  Zhang, F. Li, &ldquo;A virtual view PSNR estimation method for 3-D videos,&rdquo; <a name="OLE_LINK54"></a><a name="OLE_LINK53"><strong><em>IEEE  Transactions on Broadcasting</em></strong>, </a><a name="OLE_LINK52"></a><a name="OLE_LINK51">vol. 62, no. 1, <strong>pp. 134-140</strong></a>,  Mar. 2016. DOI: 10.1109/TBC.2015.2492461</li>
-            <li><strong>H. Yuan</strong>, S. Kwong, X. Wang, W.  Gao, Y. Zhang, &ldquo;Rate distortion optimized inter-view frame level bit allocation  method for MV-HEVC,&rdquo; <strong><em>IEEE Transactions on Multimedia</em></strong>,  vol. 17, no. 12, pp. 2134-2146, Dec. 2015. DOI: 10.1109/TMM.2015.2477682</li>
-            <li><strong>H. Yuan</strong>, S. Kwong, C. Ge, X. Wang  and Y. Zhang, &ldquo;Interview rate distortion analysis-based coarse to fine bit  allocation algorithm for 3-D video coding,&rdquo;<strong><em> IEEE Transactions on Broadcasting</em></strong>,  vol.60, no.4, pp. 614-625, Dec. 2014. DOI: 10.1109/TBC.2014.2361964</li>
-            <li><strong>H. Yuan</strong>, S. Kwong, J. Liu, J. Sun, &ldquo;A novel distortion  model and lagrangian multiplier for depth maps coding,&rdquo; <strong><em>IEEE Transactions on Circuits and  Systems for Video Technology</em></strong>, vol. 24, no.3, pp.443-451,  Mar. 2014.<strong> DOI: 10.1109/TCSVT.2013.2280071</strong></li>
-            <li><strong>H. Yuan</strong>, J. Liu, H. Xu, Z. Li and  W. Liu, &ldquo;Coding distortion elimination of virtual view synthesis for 3D video  system: theoretical analyses and implementation,&rdquo; <strong><em>IEEE Transactions on Broadcasting</em></strong>,  vol.58, no.4, pp. 558-567, Dec. 2012. DOI: 10.1109/TBC.2012.2187612</li>
-            <li><strong>H. Yuan</strong>, J. Liu, J. Sun, H. Liu,  and Y. Li, &ldquo;Affine model based motion compensation prediction for zoom,&rdquo; <strong><em>IEEE  Transactions on Multimedia</em></strong>, vol.14, no.4, pp. 1370-1375, Aug. 2012. DOI:  10.1109/TMM.2012.2190393</li>
-            <li><strong>H. Yuan</strong>, Y. Chang, J. Huo, F.  Yang, and Z. Lu, &ldquo;<a name="OLE_LINK58"></a><a name="OLE_LINK57">Model-based joint bit allocation between  texture videos and depth maps for 3-D video coding</a>,&rdquo; <strong><em>IEEE  Transactions on Circuits and Systems for Video Technology</em></strong>, vol.21, no  4, pp. 485-497, Apr. 2011. DOI: 10.1109/TCSVT.2011.2125610</li>
-            <li>Wang Liu, Wei Gao, Ge Li, Siwei Ma, Tiesong  Zhao, <strong>Hui Yuan</strong>, &ldquo;Enlarged  motion-aware and frequency-aware network for compressed video artifact  reduction,&rdquo; <strong><em>IEEE Transactions on Circuits and Systems for Video Technology</em></strong>,  Early Access, Jul. 2024.  DOI: 10.1109/TCSVT.2024.3406425.</li>
-            <li>Linxia Zhu, Jun Cheng, Xu Wang#, Honglei Su#, Huan Yang, <strong>Hui Yuan</strong>, Jari Korhonen, &ldquo;3DTA:  No-reference 3D point cloud quality assessment with twin attention,&rdquo; <strong><em>IEEE  Transactions on Multimedia</em></strong>, Early Access, Jul. 2024. DOI: 10.1109/TMM.2024.3407698</li>
-            <li>Z. Wang, L. Shen, Y. Yu, <strong>H.  Yuan</strong>, &ldquo;UIERL: Internal-external representation learning network for underwater  image enhancement,&rdquo; <strong><em>IEEE Transactions on Multimedia</em></strong>, Early Access, Jul. 2024, DOI: 10.1109/TMM.2024.3387760.</li>
-            <li>H. Su, Q. Liu, <strong>H. Yuan</strong>,  Q. Cheng, and R. Hamzaoui, &ldquo;Support vector regression-based reduced-reference perceptual  quality model for compressed point clouds,&rdquo; <strong><em>IEEE Transactions on Multimedia</em></strong>,  vol.26, pp. 6238 - 6249, Dec. 2023. <strong>DOI:&nbsp;</strong><a href="https://doi.org/10.1109/TMM.2023.3347638" target="_blank">10.1109/TMM.2023.3347638</a>.</li>
-            <li>W. Gao, H. Yuan, G. Li, Z. Li, <strong>H. Yuan</strong>, &ldquo;Low complexity coding unit decision for video-based point  cloud compression,&rdquo; <strong><em>IEEE Transactions on Image Processing</em></strong>, vol. 33, pp. 149 - 162, Dec. 2023.</li>
-            <li>Junyan Huo, Danni Wang, <strong>Hui  Yuan</strong>, Shuai Wan, and Fuzheng Yang, &ldquo;Adaptive chroma prediction based on  luma difference for H.266/VVC,&rdquo; <strong><em>IEEE  Transactions on Image Processing</em></strong>,  vol. 32, pp. 6318 - 6331, Nov. 2023.</li>
-            <li>Honglei Su, Qi Liu, Yuxin Liu, <strong>Hui Yuan</strong>, Huan Yang, Zhenkuan Pan and  Zhou Wang, &ldquo;Bitstream-based perceptual quality assessment of compressed 3D  point clouds,&rdquo; <strong><em>IEEE Transactions on Image Processing</em></strong>, vol. 32, pp. 1815 -  1828, Mar. 2023. </li>
-            <li>Qi Liu, Honglei Su, Tianxin Chen, <strong>Hui Yuan</strong>, Raouf Hamzaoui, &ldquo;No-reference  bitstream-layer model for perceptual quality assessment of V-PCC encoded point  clouds,&rdquo; <strong><em>IEEE Transactions on Multimedia</em></strong>, vol. 25, pp.  4533 – 4546, Oct. 2023. </li>
-            <li>J. Huo, H. Du, X. Li, S. Wan, <strong>H. Yuan</strong>, Y. Ma, and F. Yang, &ldquo;Unified cross-component linear model  in VVC based on a subset of neighboring samples,&rdquo; <strong><em>IEEE Transactions on Industrial  Informatics</em></strong>, vol. 18, no.12, pp. 8654 - 8663, Dec. 2022. </li>
-            <li>J. Huang, Z. Chen, Q. M. J. Wu, C. Liu, <strong>H. Yuan</strong>, W. He, &ldquo;CATFPN: adaptive feature pyramid with scale-wise  concatenation and self-attention,&rdquo;<strong><em> IEEE Transactions on Circuits and Systems  for Video Technology</em></strong>, vol. 32, no. 12, pp. 8142 - 8152, Dec. 2022.</li>
-            <li>X. Wei, S. Kwong, M. Zhou, <strong>H. Yuan</strong>, W. Jia, &ldquo;A hybrid control  scheme for 360-degree dynamic adaptive video streaming over mobile devices,&rdquo;<strong><em> IEEE  Transactions on Mobile Computing</em></strong>, vol. 21, no. 10, pp. 3428 - 3442,  Oct. 2022.</li>
-            <li>Junyan Huo, Xile Zhou, <strong>Hui  Yuan</strong>, Shuai Wan, Fuzheng Yang, &ldquo;Fast rate-distortion optimization for depth  maps in 3D video coding,&rdquo; <strong><em>IEEE Transactions on Broadcasting</em></strong>,  vol. 69, no. 1, pp. 21-32, Jul. 2023.</li>
-            <li>Y. Jian, Y. Gao, S. Li, <strong>H.  Yuan</strong>, and F. Dufaux, &ldquo;A global appearance and local coding distortion based  fusion framework for CNN based filtering in video coding,&rdquo;<strong><em> IEEE Transactions on  Broadcasting</em></strong>, vol. 68, no. 2, pp. 370 - 382, Jun. 2022.</li>
-            <li>S. Gu, J. Hou, H. Zeng, <strong>H.  Yuan</strong>, and K.-K. Ma, &ldquo;3D point cloud attribute compression using  geometry-guided sparse representation,&rdquo; <strong><em>IEEE Transactions on Image Processing</em></strong>,  vol.29, pp. 796-808, 2020.</li>
-            <li>L. Zhu, Y. Zhang, S. Wang, <strong>H. Yuan</strong>, S. Kwong, and H. H. S. Ip, &ldquo;Convolutional neural  network based synthesized view quality enhancement for 3D video coding,&rdquo; <strong><em>IEEE  Transactions on Image Processing</em></strong>, vol. 27, no. 11, pp. 5365-5377, Nov.  2018. </li>
-            <li>J. Lei, X. He, <strong>H. Yuan</strong>,  F. Wu, N. Ling, and C. Hou, &ldquo;Region adaptive R-λ model based rate control for  depth maps coding,&rdquo; <strong><em>IEEE Transactions on Circuits and  Systems for Video Technology</em></strong>, vol. 28, no. 6, pp. 1390-1405, Jun. 2018.</li>
-            <li>W. Gao, S. Kwong, Y. Zhou, <strong>H. Yuan</strong>, &ldquo;SSIM-based game theory approach for rate-distortion  optimized intra frame CTU-level bit allocation,&rdquo;<em> <strong>IEEE Transactions on Multimedia</strong></em>,  vol. 18, no. 6, pp.988-999, Jun. 2016.</li>
-            <li>W. Gao, S. Kwong, <strong>H. Yuan</strong>, and X. Wang, &ldquo;DCT coefficient distribution modeling and  quality dependency analysis based frame-level bit allocation for HEVC,&rdquo;<strong><em> IEEE  Transactions on Circuits and Systems for Video Technology</em>, </strong>vol. 26, no.  1, pp.139-153, Jan. 2016. </li>
-            <li>Y. Zhang, S. Kwong, G. Zhang, Z. Pan, <strong>H. Yuan</strong>, and G. Jiang, &ldquo;Low complexity HEVC INTRA coding for  high-quality mobile video communication,&rdquo;<strong><em> IEEE Transactions on Industrial Informatics</em></strong>,  vol. 11, no. 6, pp. 1492-1504, Dec. 2015 </li>
-            <li>Y. Zhang, S. Kwong, X. Wang, <strong>H. Yuan</strong>, Z. Pan, and L. Xu, &ldquo;Machine  learning-based coding unit depth decisions for flexible complexity allocation  in High Efficiency Video Coding,&rdquo; <strong><em>IEEE Transactions on Image Processing</em></strong>, vol.24, no. 7, pp.  2225-2238, Jul. 2015.<strong> </strong></li>
-            <li>Chang Sun, <strong>Hui Yuan</strong>#, Xiaolong Mao, Xin Lu, Raouf Hamzaoui, &ldquo;Enhancing octree-based  context models for point cloud geometry compression with attention-based child node  number prediction,&rdquo; <strong><em>IEEE Signal Processing Letters</em></strong>, vol. 31, pp. 1835-1839, Jul.  2024. DOI: 10.1109/LSP.2024.3426918 </li>
-            <li>Shiqi Jiang, Ting Ren, Congrui Fu, Shuai Li, <strong>Hui Yuan</strong>#, &ldquo;OMR-NET: a two-stage octave  multi-scale residual network for screen content image compression,&rdquo; <strong><em>IEEE  Signal Processing Letters</em></strong>, vol.31, pp. 1800 - 1804, Jun. 2024. DOI:  10.1109/LSP.2024.3411917.</li>
-            <li><strong>H. Yuan</strong>, Y. Chang, Z. Lu, Y. Ma,  &ldquo;Model based motion vector predictor for zoom motion,&rdquo; <strong><em>IEEE Signal Processing Letters</em></strong>,  vol. 17, no. 9, pp.787-790, Sep. 2010. </li>
-            <li>Shuai Li, Yanbo Gao, Chuankun Li, <strong>Hui Yuan</strong>, &ldquo;Aligned intra prediction and hyper scale decoder under multistage  context model for JPEG AI,&rdquo; <strong><em>IEEE Signal Processing Letters</em></strong>, vol.  31, pp. 1545-1549, May. 2024. DOI: 10.1109/LSP.2024.3407597.  </li>
-            <li>S. Gu, J. Hou, H. Zeng, and <strong>H. Yuan</strong>, &ldquo;3D point cloud attribute compression via graph  prediction,&rdquo; <strong><em>IEEE Signal Processing Letters</em></strong>, vol. 27, pp. 176-180, Jan.  2020.</li>
-            <li>Z. Zheng, J. Huo, B. Li, <strong>H.  Yuan</strong>, &ldquo;Fine virtual view distortion estimation method for depth map  coding,&rdquo; <strong><em>IEEE Signal Processing Letters</em></strong>, vol.25, no.3, pp.417-421, Mar,  2018.</li>
-            <li><strong>H. Yuan</strong>, M. Li, J. Hou, and J.  Xiao, &ldquo;Single image-based head pose estimation with spherical parametrization  and 3D morphing,&rdquo; <strong><em>Pattern Recognition</em></strong>, vol.103, pp.107316:1-13, Jun. 2020.</li>
-            <li>Xiaolong Mao, <strong>Hui Yuan</strong>#,  Xin Lu, Raouf Hamzaoui, and Wei Gao, &ldquo;PCAC-GAN: A Sparse-Tensor-Based  Generative Adversarial Network for 3D Point Cloud Attribute Compression,&rdquo; <strong><em>Computational  Visual Media Journal</em></strong>, DOI…, Oct. 2024.</li>
-            <li><strong>Hui Yuan</strong>, Raouf Hamzaoui#, Ferrante  Neri#, Shengxiang Yang, Shengxiang Yang, Xin Lu, Linwei Zhu, Yun Zhang, &ldquo;Optimized  quantization parameter selection for video-based point cloud compression,&rdquo; <strong><em>Frontiers  in Signal Processing</em></strong>, vol. 4, Jul. 2024. DOI 10.3389/frsip.2024.1385287</li>
-            <li>Muhammad Ilyas Khattak, <strong>Hui  Yuan</strong>#, Ayaz Ahmad, Manzoor Ahmed, Ajmal Khan, Inamullah, &ldquo;PAM: predictive  analytics and modules‐based computation offloading framework using greedy heuristics and  5GNR-V2X,&rdquo; <strong><em>Transactions on Emerging Telecommunications Technologies</em></strong>, vol. 35,  no. 7, e5003, Jul. 2024.</li>
-            <li>Congrui Fu, <strong>Hui Yuan</strong>#,  Hongji Xu, Hao Zhang, Liquan Shen, &ldquo;Cuboid-Net: A multi-branch convolutional  neural network for joint space-time video super resolution,&rdquo; <strong><em>IET  Image Processing</em></strong>, vol. 17, no. 14, pp. 4089–4101, Dec. 2023.</li>
-            <li>Muhammad Ilyas Khattak, <strong>Hui  Yuan</strong>#, Ayaz Ahmad, Ajmal Khan, Ammar Hawbani, Inamullah, &ldquo;TSM: Temporal  segmentation and modules-based computation offloading using predictive  analytics and NR-V2X,&rdquo;<em> <strong>Internet of Things</strong></em>, vol.23, article  100912, Dec. 2023. <a href="https://github.com/yuanhui0325/TSM_Vehicular_Fog_Computing" rel="designer">[Code]</a></li>
-            <li>Y. Chu, <strong>H. Yuan#</strong>,  S. Jiang, and C. Fu &ldquo;Neural network-based reference block quality enhancement  for motion compensation prediction,&rdquo; <strong><em><a href="https://link.springer.com/journal/10489">Applied Sciences</a>-Basel</em></strong>, vol. 13, no. 5, article no. 2795, Feb. 2023. </li>
-            <li>Tian Guo, <strong>Hui Yuan#</strong>,  Lu Wang, and Tingting Wang, &ldquo;Rate-distortion optimized quantization for  geometry-based point cloud compression,&rdquo; <strong><em>Journal of  Electronic Imaging</em></strong>, vol. 32, no. 1, article no. 013047,  Feb. 2023. </li>
-            <li>C. Fu, <strong>H. Yuan#</strong>,  H. Xu, H. Zhang, and L. Shen, “<a href="https://scholar.google.com/citations?view_op=view_citation&hl=zh-CN&user=u58FkyUAAAAJ&sortby=pubdate&citation_for_view=u58FkyUAAAAJ:-uzm3Y7AvW0C">TMSO-Net:  Texture adaptive multi-scale observation for light field image depth estimation</a>”, <strong><em>Journal  of Visual Communication and Image Representation</em></strong>, vol. 90, article  103731, Feb. 2023.</li>
-            <li>Muhammad Ilyas Khattak and <strong>Yuan Hui#</strong> and Ayaz Ahmad and Ajmal Khan and Inamullah, “RPRA: Reputation-based prioritization and resource allocation leveraging predictive analytics and vehicular fog computing”, <strong>Ad Hoc Networks</strong>, volume 155, article no. 103401, Mar. 2024.&nbsp;</li>
-			<li><strong>H. Yuan</strong>, D. Zhang, W. Wang, and Y. Li#, &ldquo;A  sampling-based 3D point cloud compression algorithm for immersive  communication,&rdquo; <strong><em>Mobile Networks and Applications</em></strong>, vol. 25, pp.1863–1872, Oct.  2020. <a href="https://github.com/ilyas3169/Reputation-based-Priotization-and-Resource-Allocation-RPRA-for-vehicular-fog-computing" rel="designer">[Code]</a></li>
-            <li><strong>H. Yuan</strong>, C. Liu, Z. Guo, and Z. Sun, &ldquo;A  region-wised medium transmission based image dehazing method,&rdquo; <strong><em>IEEE  Access</em></strong>, vol. 5, pp. 1735-1742, Mar. 2017. </li>
-            <li><strong>H. Yuan</strong>, J. Liu, J. Ren, Y. Li, &ldquo;Coding modes-based  frame skip avoidance scheme for low bit rate video coding,&rdquo; <strong><em>Journal  of Real-Time Image Processing</em></strong>, vol. 9, no. 4, pp. 609-619, Dec. 2014.<strong> </strong></li>
-            <li><strong>H. Yuan</strong>, J. Liu, Z. Li and W. Liu, &ldquo;Virtual view  oriented distortion criterion for depth maps coding,&rdquo; <strong><em>IET Electronics Letters</em></strong>,  vol. 48, no. 1, pp. 23-25, Jan. 2012. </li>
-            <li><strong>H. Yuan</strong>, Y. Chang, Z. Lu, M. Li, &ldquo;Fast and  efficient intra prediction method for H.264/AVC,&rdquo; <strong><em>Optical Engineering</em></strong>, vol.  49, no 4, pp.1-3, Apr. 2010. </li>
-            <li>Jinhui Hou, Zhiyu Zhu, Junhui Hou, <strong>Hui Liu</strong>, Huanqiang Zeng, <strong>Hui  Yuan</strong>, &ldquo;Global structure-aware diffusion process for low-light image  enhancement,&rdquo; in Proc. <strong><em>37th Conference on Neural  Information Processing Systems (NeurIPS2023)</em>,</strong> Dec 10, 2023 - Dec 16,  2023, New Orleans, USA.</li>
-            <li>Shiqi Jiang, <strong>Hui Yuan#</strong>,  Shuai Li, Xiaolong Mao, &ldquo;Fourier series and laplacian noise-based quantization error  compensation for end-to-end learning-based image compression,&rdquo; in <strong><em>Proc.  IEEE International Conference on Image Processing (ICIP)</em></strong>, pp.  2975-2979, Oct 8-11, 2023. Kuala Lumpur, Malaysia.</li>
-            <li>T. Guo, <strong>H. Yuan</strong>#,  T. Wang, W. Gao, &ldquo;Graph filter-based fast motion matching for inter frame  coding of MPEG G-PCC,&rdquo; in <strong><em>Proc. IEEE International Conference on Image  Processing (ICIP)</em></strong>, pp. 1151-1155, Oct. 2022, Bordeaux, France.</li>
-            <li>Jinrui Xing, <strong>Hui Yuan</strong>#,  Chen Chen, and Tian Guo, &ldquo;Wiener filter-based point cloud adaptive denoising  for video-based point cloud compression,&rdquo; in <strong><em>Proc. ACM International  Multimedia Conference</em>: <em>the 1st  International Workshop on Advances in Point Cloud Compression, Processing and  Analysis</em></strong>, pp. 21-25, Oc. 2022, Lisbon, Portugal. </li>
-            <li>H. Liu, <strong>H. Yuan</strong>#,  R. Hamzaoui, W. Gao, S. Li, &ldquo;PU-Refiner: a geometry refiner with adversarial  learning for point cloud upsampling,&rdquo; in <strong><em>Proc. IEEE International Conference on  Acoustics, Speech and Signal Processing (ICASSP)</em></strong>, May. 7-13, 2022,  Singapore.</li>
-            <li>X. Zhang, W. Gao, <strong>H.  Yuan</strong>, G. Li, &ldquo;JE2NET: Joint exploitation and exploration in  reinforcement learning based image restoration,&rdquo; in <strong><em>Proc. IEEE International  Conference on Acoustics, Speech and Signal Processing (ICASSP)</em></strong>, May.  7-13, 2022, Singapore.</li>
-            <li>Mohamed  Dafaallah, <strong>H. Yuan#</strong>, S.  Jiang, Y. Yang, &ldquo;An attention-based network for single image HDR  reconstruction,&rdquo; in <strong><em>Proc. IEEE Symposium on Circuits and Systems (ISCAS)</em></strong>, May.  28-Jun. 1, 2022, Austin, Texas, USA.</li>
-            <li>Y. Yang, Y. Liu, <strong>H.  Yuan#</strong>, and Y. Chu, &ldquo;Deep colorization: a channel attention-based CNN for  video colorization,&rdquo; in Proc.<strong><em> the 5th International Conference on Image  and Graphics Processing</em></strong> (<strong><em>ICIGP</em></strong>), pp.275-280, Jan. 7-9, 2022,  Beijing, China.</li>
-            <li>X. Wei, M. Zhou, S. Kwong, <strong>H. Yuan</strong>, and T. Xiang, &ldquo;Joint reinforcement learning and game  theory bitrate control method for 360-degree dynamic adaptive streaming,&rdquo; in <strong><em>Proc.  IEEE International Conference on Acoustics, Speech and Signal Processing  (ICASSP)</em></strong>, Jun. 6-11, 2021, Toronto, ON, Canada.</li>
-            <li>L. Zhou, <strong>H. Yuan#</strong>,  C. Ge, &ldquo;ConvLSTM-based neural network for video semantic segmentation,&rdquo; in <strong><em>Proc.  IEEE International</em></strong> <strong><em>Conference on Visual Communications and  Image Processing (VCIP)</em></strong>, Dec. 5-8, 2021, Munich, Germany.</li>
-            <li>L. Wang, J. Sun, <strong>H.  Yuan</strong>, R. Hamzaoui, and X. Wang, &ldquo;Kalman filter-based prediction refinement  and quality enhancement for geometry-based point cloud compression,&rdquo; in <strong><em>Proc.  IEEE International</em></strong> <strong><em>Conference on Visual Communications and  Image Processing (VCIP)</em></strong>, Dec. 5-8, 2021, Munich, Germany.</li>
-            <li>Y. Liu , X. Ma#, <strong>H.  Yuan</strong>, Y. Yang, and Q. Liu, &ldquo;A channel attention-based convolutional neural  network for intra chroma prediction of H.266/Versatile Video Coding,&rdquo;<strong><em> in  Proc. 16th Chinese Conference on Image and Graphics Technologies and  Applications (IGTA), </em></strong>pp. 49-59, Jun. 6–7, 2021, Beijing, China. </li>
-            <li><strong>H. Yuan#</strong>, R. Hamzaoui, N. Ferrante,  S. Yang, and T. Wang, &ldquo;Global rate-distortion optimization of video-based point  cloud compression with differential evolution&rdquo; in <strong><em>Proc. IEEE 23rd  International Workshop on Multimedia Signal Processing (MMSP)</em></strong>, Oct.  6-8, 2021, Tampere, Finland.</li>
-            <li><strong>H. Yuan#</strong>, R. Hamzaoui, N. Ferrante,  and S. Yang, &ldquo;Model-based rate-distortion optimized video-based point cloud  compression with differential evolution,&rdquo; in <strong><em>Proc. 11th  International Conference on Image and Graphics (ICIG)</em></strong>, Dec. 26-28,  2021, Haikou, China.</li>
-            <li>C. Fu, X. Ma, Y. Liu, J.  Hou, and <strong>H. Yuan#</strong>, &ldquo;DRLFNet: A  dense-connection residual learning neural network for light field super  resolution,&rdquo; in <strong><em>Proc. 11th International Conference on Image and Graphics  (ICIG)</em></strong>, Dec. 26-28, 2021, Haikou, China.</li>
-            <li>X. Wang, G. Sun, <strong>Hui Yuan</strong>, L. Wang, R. Hamzaoui,  &ldquo;Adaptive quantization for predicting transform-based point cloud compression,&rdquo;  in <strong><em>Proc.  11th International Conference on Image and Graphics (ICIG)</em></strong>,  Dec. 26-28, 2021, Haikou, China.</li>
-            <li>X. Wei, M. Zhou, S. Kwong, <strong>H. Yuan</strong>, and T. Xiang, &ldquo;QoE-based  neural live streaming method with continuous dynamic adaptive video quality  control,&rdquo; in <strong><em>Proc. IEEE International Conference on Multimedia and Expo (ICME)</em></strong>,  Jul. 5-9, 2021, Shenzhen, China.</li>
-            <li>Y. Huang, B. Wang, C.-C.  Jay Kuo, <strong>H. Yuan#</strong>, J. Peng#,  &ldquo;Hierarchical bit-wise differential coding (HBDC) of point cloud attributes,&rdquo;  in <strong><em>Proc.  IEEE International Conference on Acoustics, Speech and Signal Processing  (ICASSP)</em></strong>, Jun. 6-11, 2021, Toronto, ON, Canada.</li>
-            <li>H. Chen, S. Zhang, <strong>H. Yuan</strong>, X. Yang, H. Zhang, J. Sun,  &ldquo;Monocular 3D pedestrian localization fusing with bird&rsquo;s eye view,&rdquo; in <strong><em>Proc.  IEEE International Symposium on Circuits and Systems (ISCAS)</em></strong>, pp.  23-26, May.22-28, 2021, Daegu, Korea.</li>
-            <li>Y. Zeng, Y. Qian, Z. Zhu, J.  Hou, <strong>H. Yuan</strong>, Y. He, &ldquo;CorrNet3D:  unsupervised end-to-end learning of dense correspondence for 3D point clouds,&rdquo;  in <strong><em>Proc.  IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)</em></strong>,  Jun.19-25, 2021, Nashville, TN, USA. </li>
-            <li>J. Jin, J. Hou,<strong> H.  Yuan</strong>, S. Kwong, &ldquo;Learning light field angular super-resolution via a  geometry-aware network,&rdquo; in <strong><em>Proc. 34th AAAI Conference on  Artificial Intelligence (AAAI-20)</em></strong>, pp.&nbsp;11141-11148,Feb. 7-12, 2020, New York, USA.</li>
-            <li>Q. Wang, <strong>H. Yuan#</strong>,  J. Huo, P. Li, &ldquo;A fidelity-assured rate distortion optimization method for  perceptual-based video coding,&rdquo; in <strong><em>Proc. of IEEE International Conference on  Image Processing (ICIP2019)</em></strong>, pp. 22-25 Sept. 2019, Taipei, Taiwan.</li>
-            <li>Z. Pan, S.  Kwong, Y. Zhang, J. Lei, and <strong>H. Yuan</strong>, &ldquo;Fast coding tree unit depth  decision for High Efficiency Video Coding,&rdquo; in <strong><em>Proceeding of the 2014th IEEE International Conference on  Image Processing(ICIP2014)</em></strong>, pp. 3214-3218, Oct. 2014, Paris, France. </li>
-          </ol>
-          <p>&nbsp;</p>
-        </div>
-        <div id="frontend" class="tab-content">
-          <h3>Standard Proposals</h3>
-          <ol>
-            <li><strong>Hui  Yuan</strong>, Zehan Wang, Yuxuan Wei, and Liquan Shen, &ldquo;[G-PCC][EE13.60 Test7]  Report on adaptive skip coding of RAHT coefficients for GeS-TM,&rdquo; in <strong><em>Proc.  147th ISO/IEC JTC 1/SC 29/WG 7 MPEG meeting</em></strong>, document m68494, Sapporo, Jul.  2024.</li>
-            <li><strong>Hui  Yuan</strong>, Zehan Wang, Yuxuan Wei, and Liquan Shen, &ldquo;[G-PCC][EE13.69 Test2] Report  on truncated unary code-based prediction mode encoding method for Predictive  Transform,&rdquo; in <strong><em>Proc. 147th ISO/IEC JTC 1/SC 29/WG 7 MPEG meeting</em></strong>,  document m68495, Sapporo, Jul. 2024.</li>
-            <li><strong>Hui  Yuan</strong>, Yuxuan Wei, Zehan Wang, and Liquan Shen, &ldquo;[G-PCC][EE13.68] Report on Wiener  filter,&rdquo; in<strong><em> Proc. 147th ISO/IEC JTC 1/SC 29/WG 7 MPEG meeting</em></strong>,  document m68496, Sapporo, Jul. 2024.</li>
-            <li><strong>Hui  Yuan</strong>, Zehan Wang, Yuxuan Wei, and Liquan Shen, &ldquo;[G-PCC] [EE13.60-related]  [New] Optimization of RAHT layer prediction mode structure,&rdquo; in <strong><em>Proc.  147th ISO/IEC JTC 1/SC 29/WG 7 MPEG meeting</em></strong>, document m68824, Sapporo, Jul.  2024.</li>
-            <li><strong>Hui  Yuan</strong>, Yuxuan Wei, Zehan Wang, Jinrui Xing, Liquan Shen, and Ming Li,  &ldquo;[G-PCC][New] Morton code nearest neighbor search-based dynamic point cloud  attribute Wiener filter,&rdquo; in<strong><em> Proc. 146th ISO/IEC JTC 1/SC 29/WG 7 MPEG  meeting</em></strong>, document m67901, Rennes, Apr. 2024. (进入EE13.68) </li>
-            <li><strong>Hui  Yuan</strong>, Zehan Wang, Yuxuan Wei, Liquan Shen, and Ming Li, &ldquo;[G-PCC][New]  Adaptive skip coding of RAHT coefficients for GeS-TM,&rdquo; in<strong><em> Proc. 146th  ISO/IEC JTC 1/SC 29/WG 7 MPEG meeting</em></strong>, document m67902, Rennes, Apr. 2024.  (进入EE13.60) </li>
-            <li><strong>Hui  Yuan</strong>, Zehan Wang, Yuxuan Wei, Liquan Shen, and Ming Li, &ldquo;[G-PCC][New] A  cross-attribute prediction method for luma-reflectance,&rdquo; in<strong><em> Proc. 146th  ISO/IEC JTC 1/SC 29/WG 7 MPEG meeting</em></strong>, document m67904, Rennes, Apr. 2024.</li>
-            <li><strong>Hui  Yuan</strong>, Yuxuan Wei, Zehan Wang, Jinrui Xing, Liquan Shen, and Ming Li, &ldquo;[G-PCC][New]  Truncated unary code-based prediction mode encoding method for Predictive  Transform,&rdquo; in <strong><em>Proc. 146th ISO/IEC JTC 1/SC 29/WG 7 MPEG meeting</em></strong>,  document m67905, Rennes, Apr. 2024. (进入EE13.69) </li>
-            <li><strong>Hui  Yuan, </strong>Xiaolong Mao, Ming Li, and Dan Zou, &ldquo;[AI-3DGC] Harnessing multi-scale network  for enhanced 3D point cloud attribute compression with geometry-assisted learning,&rdquo; in<strong> <em>Proc. 145th</em></strong> ISO/IEC JTC  1/SC 29/WG 7 MPEG meeting, document m66178, <a href="https://dms.mpeg.expert/doc_end_user/current_meeting_intermediate.php?id_meeting=194">Online</a>, Jan. 2024.</li>
-            <li><strong>Hui  Yuan</strong>, Zehan Wang, Yuxuan Wei, Tian Guo, Liquan Shen, and Ming Li, &ldquo;[G-PCC][New]  Skip coding scheme for RAHT transform coefficients,&rdquo; in<strong> <em>Proc. 145th</em></strong> ISO/IEC JTC  1/SC 29/WG 7 MPEG meeting, document m66179, <a href="https://dms.mpeg.expert/doc_end_user/current_meeting_intermediate.php?id_meeting=194">Online</a>, Jan. 2024.</li>
-            <li><strong>Hui  Yuan, </strong>Tian Guo, Ming Li, and Dan Zou, &ldquo;[G-PCC] [New]Weighted-reflectance  inter prediction for Lifting/Predicting transform,&rdquo; in<strong> <em>Proc. 145th</em></strong> ISO/IEC JTC  1/SC 29/WG 7 MPEG meeting, document m66180, <a href="https://dms.mpeg.expert/doc_end_user/current_meeting_intermediate.php?id_meeting=194">Online</a>, Jan. 2024.</li>
-            <li><strong>Hui  Yuan</strong>, Yuxuan Wei, Zehan Wang, Tian Guo, Liquan Shen, and Ming Li, &ldquo;[G-PCC][New]  RAHT rate-distortion optimization quantization parameter optimization scheme  for point cloud reflectivity properties,&rdquo; in<strong> <em>Proc. 145th</em></strong> ISO/IEC JTC  1/SC 29/WG 7 MPEG meeting, document m66181, <a href="https://dms.mpeg.expert/doc_end_user/current_meeting_intermediate.php?id_meeting=194">Online</a>, Jan. 2024.</li>
-            <li><strong>Hui  Yuan</strong>,<strong> </strong>Chang Sun, Ming Li, and Dan Zou, &ldquo;[AI-3DGC][New] Enhancing context  models for point cloud geometry compression with context feature residuals,&rdquo; in<strong> <em>Proc. 145th</em></strong> ISO/IEC JTC  1/SC 29/WG 7 MPEG meeting, document m66184, <a href="https://dms.mpeg.expert/doc_end_user/current_meeting_intermediate.php?id_meeting=194">Online</a>, Jan. 2024.</li>
-            <li><strong>Hui Yuan</strong>, Jinrui Xing, Tian Guo,  Liquan Shen, and Ming Li, &ldquo;[V-PCC] [CE2.9] summary report of CE2.9 on  representing filter parameters for Wiener filter-based quality enhancement of  geometry video,&rdquo; in <strong><em>Proc. 143th ISO/IEC JTC 1/SC 29/WG 7 MPEG meeting</em></strong>, document  m63961, <a href="https://dms.mpeg.expert/doc_end_user/current_meeting_intermediate.php?id_meeting=194">Geneva</a>,  Jul. 2023</li>
-            <li><strong>Hui  Yuan</strong>, Jinrui Xing, Tian Guo, Liquan Shen, and Ming Li, &ldquo;[V-PCC][New] Description and improvement of Wiener filter-based  quality enhancement for geometry video,&rdquo; in<strong> <em>Proc. 142th</em></strong> ISO/IEC JTC  1/SC 29/WG 7 MPEG meeting, document m62960, <a href="https://dms.mpeg.expert/doc_end_user/current_meeting_intermediate.php?id_meeting=194">Antalya</a>, Apr. 2023. (进入CE2.9) </li>
-            <li><strong>Hui  Yuan</strong>, Jinrui Xing, Tian Guo, and Ming Li,  &ldquo;[V-PCC][New] A Wiener filtering-based point cloud denoising method for V-PCC,&rdquo; in<strong><em> Proc. 141th</em></strong> <strong><em>ISO/IEC  JTC 1/SC 29/WG 7 MPEG </em></strong><strong><em>meeting</em></strong>, document m61971, <a href="https://dms.mpeg.expert/doc_end_user/current_meeting_intermediate.php?id_meeting=194">online</a>, Jan. 2023. </li>
-            <li><strong>Hui  Yuan</strong>, Tian Guo, Tingting Wang, and Ming Li, &ldquo;[G-PCC][New]Wiener  filter-based refinement level quality enhancement for predictive transform,&rdquo; in<strong> <em>Proc. 141th</em></strong> ISO/IEC JTC  1/SC 29/WG 7 MPEG meeting, document <strong>m60896</strong>, Mainz, Oct. 2022. </li>
-            <li><strong>H.  Yuan, </strong>J. Xing, T. Wang, and M. Li, &ldquo;[G-PCC] [New] Description  and improvement of Wiener Filter-based quality enhancement method,&rdquo; in<strong> <em>Proc. 138th ISO/IEC  JTC 1/SC 29/WG 7 meeting (MPEG)</em>, </strong>document m59570, Apr. 2022, Online.</li>
-            <li><strong>H.  Yuan, </strong>T. Guo, T. Wang, and M. Li, &ldquo;[G-PCC] [Inter-EM] [EE13.55  Test 1] Experimental report about the number of points in <em>pc<u>_</u>world<u>_</u>target</em>,&rdquo; in<strong> <em>Proc. 138th ISO/IEC  JTC 1/SC 29/WG 7 meeting (MPEG)</em>, </strong>document m59571, Apr. 2022, Online.</li>
-            <li><strong>H.  Yuan</strong>, X. Wang, T. Wang, and M. Li, &ldquo;[G-PCC][software] Bug fix on mismatch of text and  software on parameter set coding,&rdquo; in<strong> <em>Proc. 137th ISO/IEC JTC 1/SC  29/WG 7 meeting (MPEG)</em>, </strong>document m58586, Jan.  2022, Online.</li>
-            <li><strong>H.  Yuan</strong>, J. Xing, T. Wang,  and M. Li, &ldquo;[G-PCC][New] An improved  Wiener filter-based quality enhancement method for G-PCC,&rdquo; in<strong> <em>Proc.  137th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG)</em>, </strong>document  m58587, Jan. 2022, Online.</li>
-            <li><strong>H.  Yuan</strong>, T. Guo, T. Wang, and M. Li, &ldquo;[G-PCC] [Inter-EM] Experimental  report about the number of points in <em>pc_world_target</em>,&rdquo; in<strong> <em>Proc. 137th ISO/IEC  JTC 1/SC 29/WG 7 meeting (MPEG)</em>, </strong>document m58588, Jan. 2022, Online. (进入EE13.55) </li>
-            <li><strong>H.  Yuan</strong>, T. Wang, L. Shen, and M. Li, &ldquo;[G-PCC] [Inter-EM] Graph  filter-based fast global motion matching method for Inter-EM,&rdquo; in<strong> <em>Proc. 136th ISO/IEC  JTC 1/SC 29/WG 7 meeting (MPEG)</em>, </strong>document m57975, Oct. 2021, Online.</li>
-            <li><strong>H.  Yuan</strong>, W. Wang, J. Xing, and M. Li, &ldquo;[G-PCC][New] An deep learning based  quality enhancement method for G-PCC codec,&rdquo; in<strong> <em>Proc. 135th ISO/IEC  JTC 1/SC 29/WG 7 meeting (MPEG)</em>, </strong>document M57109, Jul. 2021, Online.</li>
-            <li><strong>H.  Yuan</strong>, W. Wang, J. Xing, and M. Li, &ldquo;[G-PCC][New] Wiener filter-based  attribute quality enhancement for G-PCC,&rdquo; in<strong> <em>Proc. 135th ISO/IEC  JTC 1/SC 29/WG 7 meeting (MPEG)</em>, </strong>document M57110, Jul. 2021, Online.</li>
-            <li><strong>H.  Yuan</strong>, W. Wang, J. Xing, and M. Li, &ldquo;[V-PCC] [New] Model-based rate control for video-based point cloud  compression,&rdquo; in<strong> <em>Proc.  135th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG)</em>, </strong>document  M57111, Jul. 2021, Online.</li>
-            <li><strong>H. Yuan</strong>, L. Wang, J. Sun, X.  Wang, and M. Li, &ldquo;[G-PCC] [software] TM13v12.0 bug fix,&rdquo; in<strong> <em>Proc. 134th</em></strong><em> <strong>ISO/IEC  JTC 1/SC 29/WG 7 meeting (MPEG)</strong></em>, document M56649, Apr. 2021, Online<strong> (</strong><strong>被标准接受</strong><strong>)</strong></li>
-            <li><strong>H. Yuan</strong>, X. Wang, G. Sun, L.  Wang, and M. Li,<strong> </strong>&ldquo;[G-PCC][EE13.49] Report on  adaptive quantization for LoD attributes,&rdquo; in<strong> <em>Proc. 134th</em></strong><em> <strong>ISO/IEC  JTC 1/SC 29/WG 7 meeting (MPEG)</strong></em>, document M56650, Apr. 2021, Online <strong>(</strong><strong>被标准接受</strong><strong>)</strong></li>
-            <li><strong>H. Yuan</strong>, L. Wang, J. Sun, X. Wang,  and M. Li,<strong> &ldquo;[G-PCC] [EE13.49] Report on: </strong>An intermittent ground truth residual  preserving-based quantization for predictive transform,&rdquo;<strong> in <em>Proc.  134th</em></strong><em> <strong>ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG)</strong></em><strong>, document M56651,  Apr. 2021, Online </strong></li>
-            <li><strong>H. Yuan</strong>, X. Wang, G. Sun, L.  Wang, and M. Li, &ldquo;[G-PCC][New] A progressive  quantization for LoD-based attribute predicting transform coding,&rdquo; <strong>in <em>Proc.  133th</em></strong><em> <strong>ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG)</strong></em><strong>, document M55859,  Jan. 2021, Online (</strong><strong>被标准接受</strong><strong>)</strong></li>
-            <li><strong>H. Yuan</strong>, X. Wang, G. Sun, L.  Wang, and M. Li, &ldquo;[G-PCC][New] Adaptive  quantization for LoD-based attribute predicting transform coding,&rdquo; <strong>in <em>Proc.  133th</em></strong><em> <strong>ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG)</strong></em><strong>, document M55860,  Jan. 2021, Online</strong></li>
-            <li><strong>H. Yuan</strong>, X. Wang, G. Sun, L.  Wang, and M. Li, &ldquo;[G-PCC][EE13.42 related] Decouple  parsing and attribute reconstruction in predicting transform through  reconstructed geometry,&rdquo; <strong>in <em>Proc. 133th</em></strong><em> <strong>ISO/IEC  JTC 1/SC 29/WG 7 meeting (MPEG)</strong></em><strong>,  document M55861, Jan. 2021, Online</strong></li>
-            <li><strong>H. Yuan</strong>, L. Wang, J. Sun, X.  Wang, and M. Li, &ldquo;[G-PCC][New] An intermittent  ground truth residual preserving-based quantization and reconstruction method  for G-PCC predictive transform,&rdquo; <strong>in <em>Proc. 133th</em></strong><em> <strong>ISO/IEC  JTC 1/SC 29/WG 7 meeting (MPEG)</strong></em><strong>,  document M55862, Jan. 2021, Online</strong></li>
-            <li><strong>H. Yuan</strong>, L. Wang, J. Sun, X.  Wang, and M. Li, &ldquo;[G-PCC][New] kalman filter-based  post-processing for 3D Point Cloud Compression System,&rdquo; <strong>in <em>Proc.  133th</em></strong><em> <strong>ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG)</strong></em><strong>, document M55863,  Jan. 2021, Online</strong></li>
-            <li><strong>H. Yuan</strong>, L. Wang, X. Wang, and M.  Li, &ldquo;Kalman filter-based prediction improvement for  3D point cloud compression,&rdquo; <strong>in <em>Proc. 132th</em></strong><em> <strong>ISO/IEC  JTC 1/SC 29/WG 7 meeting (MPEG)</strong></em><strong>,  document </strong><strong>M</strong><strong>55032, Oct. 2020, Online</strong></li>
-            <li><strong>H. Yuan</strong>, L. Wang, X. Wang, and M.  Li, &ldquo;Kalman filter-based post-processing for 3D  point cloud compression system,&rdquo; <strong>in <em>Proc. 132th ISO/IEC JTC 1/SC 29/WG 7  meeting (MPEG)</em>, document </strong><strong>M</strong><strong>55033, Oct. 2020, Online</strong></li>
-            <li><strong>H. Yuan</strong>, X. Wang, L. Wang, and M.  Li, &ldquo;A new rate distortion optimized prediction for the  predictive transform of LoD-based 3D point  cloud coding,&rdquo; in <strong><em>Proc. 132th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG)</em></strong>, document  M55034, Oct. 2020, Online <strong>(</strong><strong>被标准接受</strong><strong>)</strong></li>
-            <li><strong>H. Yuan</strong>, X. Wang, L. Wang, and M.  Li, &ldquo;A progressive quantization for LoD-based 3D point cloud compression,&rdquo; in <strong><em>Proc.  132th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG)</em></strong>, document M55035, Oct.  2020, Online <strong>(</strong><strong>被标准接受</strong><strong>)</strong></li>
-            <li><strong>H. Yuan</strong>, Q. Liu, and M. Li, &ldquo;A quality assessment method for 3D point cloud compression,&rdquo; <strong>in <em>Proc. 132th Proc.  132th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG)</em>, document </strong><strong>M</strong><strong>55036, Oct. 2020, Online</strong></li>
-            <li><strong>H. Yuan</strong>, L. Zhou, D. Jiang, and  M. Li, &ldquo;A hybrid rate distortion optimization for both fidelity and semantic  segmentation,&rdquo; <strong>in <em>Proc. 132th Proc.  132th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG)</em></strong><em> <strong>(MPEG)</strong></em><strong>, document </strong><strong>M</strong><strong>55037, Oct.  2020, Online</strong></li>
-            <li><strong>H. Yuan</strong>, Y. Chang, H. Yang, X.  Liu, <em>et al</em>. &ldquo;Depth estimation  improvement for depth discontinuity areas and temporal consistency preserving,&rdquo;  in <strong><em>Proc.  87th ISO/IEC JTC1/SC29/WG11 meeting</em></strong>(MPEG), document M16048, February 2009, Lausanne, Switzerland. </li>
-            <li><strong>H. Yuan</strong>, Y. Chang, M. Li, F.  Yang, <em>et al</em>. &ldquo;Distortion model of  virtual views based on texture and depth compression,&rdquo; <strong>in <em>Proc. 91th ISO/IEC  JTC1/SC29/WG11 meeting </em>(MPEG)</strong>, January 2010, Kyoto, Japan.</li>
-            <li><strong>H. Yuan</strong>, Y. Chang, M. Li, F.  Yang, <em>et al</em>. &ldquo;Model based optimal bit  allocation between texture and depth,&rdquo; <strong>in <em>Proc. 91th ISO/IEC  JTC1/SC29/WG11 meeting </em>(MPEG)</strong>, document M17190, January 2010, Kyoto,  Japan. </li>
-            <li><strong>H. Yuan</strong>, J. Liu, J. Sun, and W.  Liu, &ldquo;Virtual view oriented distortion criterion for depth maps coding,&rdquo; <strong>in <em>Proc.  39th AVS meeting</em></strong>, document M2873, December 2011</li>
-            <li><strong>H. Yuan</strong>, J. Liu, J. Sun, and W.  Liu, &ldquo;Coding distortion elimination of virtual view synthesis for 3-D video  system,&rdquo; <strong>in <em>Proc. 39th AVS meeting</em></strong>, document M2872, December 2011</li>
-            <li><strong>元辉</strong>, 刘琚, 孙建德, 等. 应用于深度图编码的面向虚拟视图的拉格朗日因子及失真度准则, <strong>in <em>Proc. 45th AVS meeting</em></strong>,  document M3125, Jun. 2013. 江苏太仓 </li>
-            <li><strong>H. Yuan</strong>, H.  Yang, and <a href="javascript:void(0);">J. Konieczny</a>,  &ldquo;An inter-view bit  allocation method for MV-HEVC,&rdquo; <strong>in Proc. </strong><strong><em>Joint Collaborative Team on 3D Video Coding Extensions of ITU-T SG16 WP3  and ISO/IEC JTC1/SC29/WG11</em></strong>, document JCT-3V K0023, Feb.  2015 </li>
-            <li><strong>H.</strong><strong> Yuan</strong>, H. Yang, <a href="javascript:void(0);">J. Konieczny</a>, &ldquo;A virtual view quality estimation method,&rdquo; <strong>in Proc. </strong><strong><em>Joint  Collaborative Team on 3D Video Coding Extensions of ITU-T SG16 WP3 and ISO/IEC  JTC1/SC29/WG11</em></strong>, document JCT-3V K0024, Feb. 2015 </li>
-            <li>X. Liu, Y. Chang, <strong>H. Yuan</strong>, <em>et al</em>., &ldquo;A depth estimation method for edge precision guarantee of  synthesized view,&rdquo; in<strong> <em>Proc. 91th ISO/IEC JTC1/SC29/WG11</em></strong><strong><em> meeting </em></strong><strong>(MPEG)</strong>, document M17316, January  2010, Kyoto, Japan. </li>
-          </ol>
-          <p>&nbsp;</p>
-        </div>
-        <div id="backend" class="tab-content">
-          <h3>Awards, Honors</h3>
-          <ul>
-            <li><strong>Natural Science Foundation of China for Outstanding Youth (2022)
-            </strong></li>
-            <li>Natural Science Foundation of Shandong Province for Distinguished Young Scholars (2016)</li>
-            <li>Taishan Scholar Young Expert of Shandong Province (2020)</li>
-            <li><strong>Marie Curie Individual Fellowship (2019)</strong></li>
-            <li>Hong Kong Scholar (2012)</li>
-            <li>China Industry-Academic-Research Cooperation Innovation Award (personal award, 2023)</li>
-            <li>Second Prize in Natural Science of Chinese Society of Image and Graphics (2022)</li>
-            <li>First Prize of Science and Technology Award of Shandong Higher Education Institutions (2016)</li>
-            <li> First Prize of Shandong Province Artificial Intelligence Science and Technology Award (2020)</li>
-            <li>Outstanding Area Chair for IEEE ICME2020</li>
-            <li>Outstanding Service Award of Chinese Society of Image and Graphics (2023)</li>
-            <li>Excellent science and technology professionals of Ji’nan City (2023) </li>
-          </ul>
-        </div>
-        <div id="projects" class="tab-content">
-          <h3>Selected Academic Services</h3>
-          <ol>
-            <li><strong>Associate Editor</strong>, IEEE Transactions on Consumer Electronics, Jun. 2024. </li>
-            <li><strong>Associate Editor</strong>, IET Image Processing, May 2023. </li>
-            <li><strong>Guest Editor</strong>, Frontiers in Neuroscience/ Frontiers in Computational Neuroscience / Frontiers in Psychology, Special issue on Artificial Cognitive and Reasoning Intelligence: Theory, Methodology, and Applications, Jun. 2023. </li>
-            <li><strong>Guest Editor</strong>, Applied Sciences, special issue on Computer Vision and Pattern Recognition Based on Deep Learning, Jan. 2022. </li>
-            <li><strong>Area Chair</strong>, IEEE International Conference on Multimedia and Expo (ICME) 2023, Jul. 10-14, 2023, Brisbane, Australia </li>
-            <li><strong>Area Chair</strong>, IEEE International Conference on Multimedia and Expo (ICME) 2022, Jul. 18-22, 2022, Taipei, China </li>
-            <li><strong>Area Chair</strong>, IEEE International Conference on Multimedia and Expo (ICME) 2021, Jul. 5-9, 2021, Shenzhen, China (Virtual) </li>
-            <li><strong>Area Chair</strong>, International Conference on Visual Communications and Image Processing (VCIP) 2020, Dec.1-4, 2020, Virtual </li>
-            <li><strong>Area Chair</strong> (Outstanding Area Chair Award), IEEE International Conference on Multimedia and Expo (ICME) 2020, Jul. 6-10, 2020, London, UK </li>
-            <li><strong>Senior Area Chair</strong>, The 6th Chinese Conference on Pattern Recognition and Computer Vision, Oct. 13-15, 2023, Xiamen, China </li>
-            <li><strong>Program Chair</strong>, International Conference on Computer Graphics and Image Processing (CGIP 2024), Jan. 12-15, 2024, Kyoto, Japan. </li>
-            <li><strong>Program Chair</strong>, International Conference on Computer Graphics and Image Processing (CGIP 2023), Jan. 13-16, 2023, Tokyo, Japan. </li>
-            <li><strong>Publication Chair</strong>, fourth EAI International Conference on IoT as a Service (IoTaaS 2018), Nov. 17-18, 2018, Xi’an, China. </li>
-            <li><strong>Workshop Organizer</strong>, Perception-inspired Communication and Processing for lmmersive and interactive Multimedia, IEEE International Conference on Multimedia and Expo (ICME) 2023, Jul. 10-14, 2023, Brisbane, Australia </li>
-            <li><strong>Workshop Organizer</strong>: Advances in Point Cloud Compression, Processing and Analysis (APCCPA), ACM Multimedia 2022 (ACMMM 2022), Oct. 10-14, 2022, Lisbon Portugal. </li>
-            <li><strong>Workshop Organizer</strong>: 3D Point Cloud Processing, Analysis, and Communication (PC-PAC), The 11th International Conference on Image and Graphics (ICIG2021), Dec. 26-28, 2021, Haikou China 
-            </li>
-            <li><strong>Workshop Organizer</strong> for “Ubiquitous Services Transmission for Internet of Things,” fifth EAI International Conference on IoT as a Service (IoTaaS 2019), Nov. 16-17, 2019, Xi’an, China. </li>
-            <li><strong>Workshop Organizer</strong>: 3D Point Cloud Processing, Analysis, Compression, and Communication (PC-PACC), IEEE International Conference on Multimedia and Expo (ICME) 2020, Jul. 6-10, 2020, London, UK </li>
-            <li><strong>Special Session Organizer</strong>: Recent Advance in Depth-Related Processing and Applications, IEEE International Conference on Multimedia and Expo (ICME) 2021, Jul. 5-9, 2021, Shenzhen, China </li>
-            <li><strong>Session Chair</strong> (No. O12 and P10), IEEE International Conference on Multimedia and Expo (ICME) 2021, Jul. 5-9, 2021, Shenzhen, China (Virtual) </li>
-            <li><strong>TPC Track Chair</strong> of “Multimedia Communication and Smart Networking,” 12th EAI International Conference on Communications and Networking in China (ChinaCom2017), Oct. 10-12, 2017, Xi'an, China</li>
-          </ol>
-        </div>
-      </article>
-      <!-- /Article -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">Hui Yuan (元辉)</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html" class="active">Research Archive</a>
+        <a href="blog.html">Teaching Archive</a>
+        <a href="sidebar-left.html">Collaborators</a>
+        <a href="sidebar-right.html">Team</a>
+      </nav>
     </div>
-  </div>
-</main>
+  </header>
 
-<script>
-  document.addEventListener("DOMContentLoaded", function () {
-    const navItems = document.querySelectorAll("#tab-nav li");
-    const contents = document.querySelectorAll(".tab-content");
+  <main class="container">
+    <section class="hero-banner">
+      <h1>Research Archive</h1>
+      <p>Archive of peer-reviewed <strong>IEEE Transactions, Journals, Signal Processing Letters</strong>, and <strong>ISO/IEC MPEG &amp; JCT-3V</strong> standardization contributions by <strong>Hui Yuan (元辉)</strong>, School of Control Science and Engineering, Shandong University. Within each year, publications are ordered by <strong>Corresponding Author (<code>#</code>) &rarr; First Author &rarr; Co-authored</strong>.</p>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-num">93</div>
+          <div class="stat-label">IEEE Transactions &amp; Journals (37 corr. <code>#</code>, 15 1st)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">14</div>
+          <div class="stat-label">IEEE Signal Processing Letters (9 corr. <code>#</code>, 1 1st)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">72</div>
+          <div class="stat-label">ISO/IEC MPEG &amp; JCT-3V Proposals</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">9</div>
+          <div class="stat-label">Adopted Standard Proposals</div>
+        </div>
+      </div>
+      <div class="jump-bar">
+        <a class="jump-pill" href="#ieee-trans">IEEE Transactions &amp; Journals (93)</a>
+        <a class="jump-pill" href="#ieee-spl">IEEE Signal Processing Letters (14)</a>
+        <a class="jump-pill" href="#standards">MPEG &amp; JCT-3V Proposals (72)</a>
+      </div>
+      <p class="legend">Profiles: <a href="https://scholar.google.com/citations?user=u58FkyUAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a> &middot; <a href="https://dblp.org/pid/21/780-1" target="_blank" rel="noopener">DBLP</a> &middot; <a href="https://orcid.org/0000-0001-5212-3393" target="_blank" rel="noopener">ORCID</a> &middot; <a href="http://faculty.sdu.edu.cn/yuanhui/zh_CN/index.htm" target="_blank" rel="noopener">SDU Faculty Page</a></p>
+    </section>
 
-    navItems.forEach((item) => {
-      item.addEventListener("click", (event) => {
-        event.preventDefault();
+    <div class="toolbar" role="search" aria-label="Filter research archive">
+      <input id="searchBox" class="search-input" type="search" placeholder="Filter by title, author, journal, or MPEG document ID (e.g. m78340)..." autocomplete="off">
+      <div class="filter-group" role="group" aria-label="Quick filters">
+        <button type="button" class="filter-btn active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="corr">Corr. Author (#)</button>
+        <button type="button" class="filter-btn" data-filter="first">First Author</button>
+        <button type="button" class="filter-btn" data-filter="adopted">MPEG Adopted</button>
+        <button type="button" class="filter-btn" data-filter="eece">MPEG EE / CE</button>
+      </div>
+      <div id="filterStatus" class="filter-status"></div>
+    </div>
 
-        // Remove active class from all tabs and contents
-        navItems.forEach((nav) => nav.classList.remove("active"));
-        contents.forEach((content) => content.classList.remove("active"));
 
-        // Add active class to the clicked tab and corresponding content
-        item.classList.add("active");
-        const tabId = item.getAttribute("data-tab");
-        document.getElementById(tabId).classList.add("active");
+    <section id="ieee-trans" class="card archive-section" data-section="ieee-trans">
+      <div class="sec-head">
+        <div>
+          <h2>IEEE Transactions &amp; Journals</h2>
+          <p class="sec-sub">Selected peer-reviewed IEEE Transactions and flagship journals, grouped by year &middot; <strong>93</strong> papers (37 corr. <code>#</code>, 15 first-author)</p>
+        </div>
+        <div class="sec-count">93</div>
+      </div>
+
+      <div class="year-group" data-year="2027">
+        <div class="year-heading"><span class="year-pill">2027</span><span class="year-count">1 paper</span></div>
+        <ol class="pub-list">
+
+          <li class="pub-item" data-role="corr" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-corr" title="Corresponding Author (#)">Corr.</span><span class="badge badge-ea">Early Access</span><span class="pub-num">#1</span></div>
+            <div class="pub-title">&ldquo;TP-JSCC: Efficient token pruning and joint source-channel coding for LVLM-based 3D-VQA in cloud-edge collaboration&rdquo;</div>
+            <div class="pub-authors">Zhengxin Li, Chongzhen Tian, <strong class="me">Hui Yuan</strong>#, Hao Liu, and Sam Kwong</div>
+            <div class="pub-venue"><em>IEEE Transactions on Image Processing, Early Access, Jan. 2027</em></div>
+          </li>
+
+        </ol>
+      </div>
+
+      <div class="year-group" data-year="2026">
+        <div class="year-heading"><span class="year-pill">2026</span><span class="year-count">22 papers</span></div>
+        <ol class="pub-list">
+
+          <li class="pub-item" data-role="corr" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-corr" title="Corresponding Author (#)">Corr.</span><span class="badge badge-ea">Early Access</span><span class="pub-num">#2</span></div>
+            <div class="pub-title">&ldquo;Point cloud feature coding for object detection over an error-prone cloud-edge collaborative system&rdquo;</div>
+            <div class="pub-authors">Chongzhen Tian, <strong class="me">Hui Yuan</strong>#, Pan Zhao, Chang Sun, Raouf Hamzaoui, Sam Kwong</div>
+            <div class="pub-venue"><em>IEEE Transactions on Circuits and Systems for Video Technology, Early Access, Dec. 2026</em></div>
+          </li>
+
+          <li class="pub-item" data-role="corr" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-corr" title="Corresponding Author (#)">Corr.</span><span class="pub-num">#3</span></div>
+            <div class="pub-title">&ldquo;DUGAE: unified geometry and attribute enhancement via spatiotemporal correlations for G-PCC compressed dynamic point clouds&rdquo;</div>
+            <div class="pub-authors">Pan Zhao, <strong class="me">Hui Yuan</strong>#, Chang Sun, Chongzhen Tian, Raouf Hamzaoui, and Sam Kwong</div>
+            <div class="pub-venue"><em>IEEE Transactions on Image Processing, vol.35, pp. 12133-12148, Nov. 2026</em> <a class="doi-link" href="https://doi.org/10.1109/TIP.2026.3753647" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="corr" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-corr" title="Corresponding Author (#)">Corr.</span><span class="pub-num">#5</span></div>
+            <div class="pub-title">&ldquo;EEPNet-V2: patch-to-pixel solution for efficient cross-modal registration between LiDAR point cloud and camera image&rdquo;</div>
+            <div class="pub-authors">Yuanchao Yue, <strong class="me">Hui Yuan</strong>#, Zhengxin Li, Shuai Li, Wei Zhang, and Sam Kwong</div>
+            <div class="pub-venue"><em>IEEE Transactions on Multimedia, vol.28, pp. 10079 – 10089, Oct. 2026</em> <a class="doi-link" href="https://doi.org/10.1109/TMM.2026.3700813" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="corr" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-corr" title="Corresponding Author (#)">Corr.</span><span class="pub-num">#6</span></div>
+            <div class="pub-title">&ldquo;Blind attribute quality enhancement for G-PCC compressed dynamic point clouds&rdquo;</div>
+            <div class="pub-authors">Tian Guo, <strong class="me">Hui Yuan</strong>#, Chang Sun, Wei Zhang, Raouf Hamzaoui, and Sam Kwong</div>
+            <div class="pub-venue"><em>IEEE Transactions on Image Processing, vol. 35, pp. 10545 - 10558, Oct. 2026</em> <a class="doi-link" href="https://doi.org/10.1109/TIP.2026.3736040" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="corr" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-corr" title="Corresponding Author (#)">Corr.</span><span class="pub-num">#7</span></div>
+            <div class="pub-title">&ldquo;LPCM: learning-based predictive coding for LiDAR point cloud compression&rdquo;</div>
+            <div class="pub-authors">Chang Sun, <strong class="me">Hui Yuan</strong>#, Shiqi Jiang, Da Ai, Wei Zhang, Raouf Hamzaoui</div>
+            <div class="pub-venue"><em>IEEE Transactions on Image Processing, vol.35, pp. 8137-8151, Jul. 2026</em> <a class="doi-link" href="https://doi.org/10.1109/TIP.2026.3714856" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="corr" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-corr" title="Corresponding Author (#)">Corr.</span><span class="pub-num">#8</span></div>
+            <div class="pub-title">&ldquo;Perceptual Geometry Distortion Assessment of Compressed 3D Meshes&rdquo;</div>
+            <div class="pub-authors">Fanglin Hou, Honglei Su#, Qi Liu, <strong class="me">Hui Yuan</strong>#, and Zhou Wang</div>
+            <div class="pub-venue"><em>IEEE Transactions on Image Processing, vol. 35, pp. 7363-7374, Jul. 2026</em> <a class="doi-link" href="https://doi.org/10.1109/TIP.2026.3709515" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="corr" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-corr" title="Corresponding Author (#)">Corr.</span><span class="pub-num">#9</span></div>
+            <div class="pub-title">&ldquo;Inter-LPCM: learning-based inter-frame predictive coding for LiDAR point cloud compression&rdquo;</div>
+            <div class="pub-authors">Chang Sun, <strong class="me">Hui Yuan</strong>#, Shiqi Jiang, Chongzhen Tian, Guanghui Zhang, Raouf Hamzaoui</div>
+            <div class="pub-venue"><em>IEEE Transactions on Image Processing, vol. 35, pp. 6990 - 7004, Jun. 2026</em> <a class="doi-link" href="https://doi.org/10.1109/TIP.2026.3706296" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="corr" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-corr" title="Corresponding Author (#)">Corr.</span><span class="pub-num">#10</span></div>
+            <div class="pub-title">&ldquo;FD-SCU: frequency decomposition-based spectrum collaborative upsampling for point cloud color attribute&rdquo;</div>
+            <div class="pub-authors">Hao Liu, Wenchao Wang, <strong class="me">Hui Yuan</strong>#, Raouf Hamzaoui, Weiqing Yan, and Junhui Hou</div>
+            <div class="pub-venue"><em>IEEE Transactions on Image Processing, vol. 35, pp. 3522-3536, Apr. 2026</em> <a class="doi-link" href="https://doi.org/10.1109/TIP.2026.3678090" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="corr" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-corr" title="Corresponding Author (#)">Corr.</span><span class="pub-num">#11</span></div>
+            <div class="pub-title">&ldquo;Feature compression for cloud-edge multimodal 3D object detection&rdquo;</div>
+            <div class="pub-authors">C. Tian, Z. Li, <strong class="me">H. Yuan</strong>#, R. Hamzaoui, L. Shen, S. Kwong</div>
+            <div class="pub-venue"><em>IEEE Transactions on Pattern Analysis and Machine Intelligence, vol. 48, no.7, pp. 8411 – 8428, Jul. 2026,</em> <a class="doi-link" href="https://doi.org/10.1109/TPAMI.2026.3669471" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="corr" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-corr" title="Corresponding Author (#)">Corr.</span><span class="pub-num">#12</span></div>
+            <div class="pub-title">&ldquo;Cross-attribute prediction for enhanced geometry-based point cloud compression&rdquo;</div>
+            <div class="pub-authors">Z. Wang, Y. Wei, T. Guo, M. Zhao, and <strong class="me">H. Yuan</strong>#</div>
+            <div class="pub-venue"><em>IEEE Transactions on Consumer Electronics, vol. 72, no.3, pp. 5417-5428, Aug. 2026,</em> <a class="doi-link" href="https://doi.org/10.1109/TCE.2026.3665302" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="corr" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-corr" title="Corresponding Author (#)">Corr.</span><span class="pub-num">#13</span></div>
+            <div class="pub-title">&ldquo;UGAE: Unified Geometry and Attribute Enhancement for G-PCC Compressed Point Clouds&rdquo;</div>
+            <div class="pub-authors">Pan Zhao, <strong class="me">Hui Yuan</strong>#, Chongzhen Tian, Tian Guo, Raouf Hamzaoui, and Zhigeng Pan</div>
+            <div class="pub-venue"><em>IEEE Transactions on Image Processing, vol. 35, pp. 888 - 903, Jan. 2026</em> <a class="doi-link" href="https://doi.org/10.1109/TIP.2026.3654348" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="corr" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-corr" title="Corresponding Author (#)">Corr.</span><span class="pub-num">#14</span></div>
+            <div class="pub-title">&ldquo;Layer-based rate-distortion optimized attribute coding for solid geometry-based point cloud compression&rdquo;</div>
+            <div class="pub-authors">Zehan Wang, Tian Guo, Zexing Sun, Yuxuan Wei, Hao Liu, and <strong class="me">Hui Yuan</strong>#</div>
+            <div class="pub-venue"><em>IEEE Transactions on Circuits and Systems for Video Technology, vol. 36, no. 4, pp. 5553-5566, Apr. 2026</em> <a class="doi-link" href="https://doi.org/10.1109/TCSVT.2025.3629718" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="first" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-first" title="First Author">1st</span><span class="badge badge-ea">Early Access</span><span class="pub-num">#4</span></div>
+            <div class="pub-title">&ldquo;USAC: Unified spatiotemporal attribute compression for dynamic point clouds&rdquo;</div>
+            <div class="pub-authors"><strong class="me">Hui Yuan</strong>, Xiaolong Mao#, Shiqi Jiang, Tian Guo, and Sam Kwong</div>
+            <div class="pub-venue"><em>IEEE Transactions on Circuits and Systems for Video Technology, Accepted, Oct. 2026</em> <a class="doi-link" href="https://doi.org/10.1109/TCSVT.2026.3740934" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="coauthor" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-ea">Early Access</span><span class="pub-num">#53</span></div>
+            <div class="pub-title">&ldquo;Structured collaborative modeling with tucker decomposition for implicit neural video representation&rdquo;</div>
+            <div class="pub-authors">Jiarui Cui, Yanbo Gao, Shuai Li, Bo Peng, <strong class="me">Hui Yuan</strong>, Mao Ye</div>
+            <div class="pub-venue"><em>IEEE Transactions on Circuits and Systems for Video Technology, Early Access, Nov. 2026</em> <a class="doi-link" href="https://doi.org/10.1109/TCSVT.2026.3749786" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="coauthor" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-ea">Early Access</span><span class="pub-num">#54</span></div>
+            <div class="pub-title">&ldquo;Perceptual quality assessment of Octree-RAHT encoded 3-D point clouds&rdquo;</div>
+            <div class="pub-authors">Dongshuai Duan, Honglei Su, Qi Liu, <strong class="me">Hui Yuan</strong>, Wei Gao, Jiarun Song, and Zhou Wang</div>
+            <div class="pub-venue"><em>IEEE Transactions on Broadcasting, Accepted, Oct. 2026,</em> <a class="doi-link" href="https://doi.org/10.1109/TBC.2026.3743744" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="coauthor" data-status="">
+            <div class="pub-meta-top"><span class="pub-num">#55</span></div>
+            <div class="pub-title">&ldquo;Character transformation artifact: perception, prediction, and representative application in image quality assessment&rdquo;</div>
+            <div class="pub-authors">Kaifang Yang, Yanchao Gong, Xuemin Chao, Qinqin Meng, and <strong class="me">Hui Yuan</strong></div>
+            <div class="pub-venue"><em>IEEE Transactions on Image Processing, vol.35, pp. 8910-8925, Aug. 2026</em> <a class="doi-link" href="https://doi.org/10.1109/TIP.2026.3722437" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="coauthor" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-ea">Early Access</span><span class="pub-num">#56</span></div>
+            <div class="pub-title">&ldquo;No-reference bitstream-layer model for perceptual quality assessment of compressed dynamic 3-D point clouds with packet loss&rdquo;</div>
+            <div class="pub-authors">Weihao Yin, Jieru Chi, Honglei Su, Qi Liu, <strong class="me">Hui Yuan</strong>, Zhou Wang</div>
+            <div class="pub-venue"><em>IEEE Transactions on Broadcasting, Early Access, Jun. 2026</em> <a class="doi-link" href="https://doi.org/10.1109/TBC.2026.3713267" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="coauthor" data-status="">
+            <div class="pub-meta-top"><span class="pub-num">#57</span></div>
+            <div class="pub-title">&ldquo;A rate-distortion optimized skip mode coding framework for neural video compression in AVS&rdquo;</div>
+            <div class="pub-authors">Yuntian Jiang, Shuai Li, Yanbo Gao, Jinglin Zhang, <strong class="me">Hui Yuan</strong>, Mao Ye</div>
+            <div class="pub-venue"><em>IEEE Transactions on Circuits and Systems for Video Technology, vol. 36, no.9, pp. 14156-14167, Jun. 2026</em> <a class="doi-link" href="https://doi.org/10.1109/TCSVT.2026.3700407" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="coauthor" data-status="">
+            <div class="pub-meta-top"><span class="pub-num">#58</span></div>
+            <div class="pub-title">&ldquo;CWRNN-INVR: A coupled WarpRNN based implicit neural video representation&rdquo;</div>
+            <div class="pub-authors">Yiyang Li, Yanbo Gao, Shuai Li, Zhenyu Du, Jinglin Zhang, <strong class="me">Hui Yuan</strong></div>
+            <div class="pub-venue"><em>IEEE Transactions on Multimedia, vol.28, pp. 2291-2302, Jan. 2026</em> <a class="doi-link" href="https://doi.org/10.1109/TMM.2026.3651033" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="coauthor" data-status="">
+            <div class="pub-meta-top"><span class="pub-num">#59</span></div>
+            <div class="pub-title">&ldquo;Temporal consistency-aware dynamic point clouds color attribute enhancement&rdquo;</div>
+            <div class="pub-authors">Linwei Zhu, Ruxu Liang, Yun Zhang, <strong class="me">Hui Yuan</strong>, Sam Kwong</div>
+            <div class="pub-venue"><em>IEEE Transactions on Multimedia, vol.28, pp. 2744-2757, Jan. 2026</em> <a class="doi-link" href="https://doi.org/10.1109/TMM.2026.3651063" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="coauthor" data-status="">
+            <div class="pub-meta-top"><span class="pub-num">#60</span></div>
+            <div class="pub-title">&ldquo;PACE: a multi-round cell-enhanced prefetching strategy in volumetric video streaming&rdquo;</div>
+            <div class="pub-authors">Guanghui Zhang, Shuquan Liu, Mengbai Xiao, <strong class="me">Hui Yuan</strong>, Dongxiao Yu, Xiuzhen Cheng</div>
+            <div class="pub-venue"><em>IEEE Transactions on Mobile Computing, vol. 25, no. 3, pp. 3794-3808, Mar. 2026</em> <a class="doi-link" href="https://doi.org/10.1109/TMC.2025.3620003" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="coauthor" data-status="">
+            <div class="pub-meta-top"><span class="pub-num">#62</span></div>
+            <div class="pub-title">&ldquo;Perceptual quality assessment of trisoup-lifting encoded 3D point clouds&rdquo;</div>
+            <div class="pub-authors">Juncheng Long, Honglei Su, Qi Liu, <strong class="me">Hui Yuan</strong>, Wei Gao, Jiarun Song, and Zhou Wang</div>
+            <div class="pub-venue"><em>IEEE Transactions on Visualization and Computer Graphics, vol. 32, no. 2, pp. 2034-2048, Feb. 2026</em> <a class="doi-link" href="https://doi.org/10.1109/TVCG.2025.3629111" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+        </ol>
+      </div>
+
+      <div class="year-group" data-year="2025">
+        <div class="year-heading"><span class="year-pill">2025</span><span class="year-count">24 papers</span></div>
+        <ol class="pub-list">
+
+          <li class="pub-item" data-role="corr" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-corr" title="Corresponding Author (#)">Corr.</span><span class="pub-num">#15</span></div>
+            <div class="pub-title">&ldquo;PU-GSM: A latent geometry-guided self-similarity model for point cloud upsampling&rdquo;</div>
+            <div class="pub-authors">Hao Liu, <strong class="me">Hui Yuan</strong>#, Raouf Hamzaoui, Weiqing Yan</div>
+            <div class="pub-venue"><em>IEEE Transactions on Circuits and Systems for Video Technology, vol. 35. no. 11, pp. 11514-11526, Nov. 2025</em> <a class="doi-link" href="https://doi.org/10.1109/TCSVT.2025.3612698" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="corr" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-corr" title="Corresponding Author (#)">Corr.</span><span class="pub-num">#16</span></div>
+            <div class="pub-title">&ldquo;PCE-GAN: A generative adversarial network for point cloud attribute quality enhancement based on optimal transport&rdquo;</div>
+            <div class="pub-authors">Tian Guo, <strong class="me">Hui Yuan</strong>#, Qi Liu, Honglei Su, Raouf Hamzaoui, and Sam Kwong</div>
+            <div class="pub-venue"><em>IEEE Transactions on Image Processing, vol. 34, pp. 6138-6151, Oct. 2025</em> <a class="doi-link" href="https://doi.org/10.1109/TIP.2025.3611178" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="corr" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-corr" title="Corresponding Author (#)">Corr.</span><span class="pub-num">#17</span></div>
+            <div class="pub-title">&ldquo;FD-LSCIC: frequency decomposition-based learned screen content image compression&rdquo;</div>
+            <div class="pub-authors">Shiqi Jiang, <strong class="me">Hui Yuan</strong>#, Shuai Li, Huanqiang Zeng, and Sam Kwong</div>
+            <div class="pub-venue"><em>IEEE Transactions on Broadcasting, vol. 71, no. 4, pp. 1034-1047, Sep. 2025</em> <a class="doi-link" href="https://doi.org/10.1109/TBC.2025.3609052" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="corr" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-corr" title="Corresponding Author (#)">Corr.</span><span class="pub-num">#18</span></div>
+            <div class="pub-title">&ldquo;COPP-Net: No-reference point cloud quality assessment via weighted patch quality prediction&rdquo;</div>
+            <div class="pub-authors">Linxia Zhu, Jun Cheng, Xu Wang, Honglei Su#, <strong class="me">Hui Yuan</strong>#, Jiarun Song, Jari Korhonen</div>
+            <div class="pub-venue"><em>IEEE Transactions on Broadcasting, vol. 71, no. 4, pp. 1079-1091, Aug. 2025</em> <a class="doi-link" href="https://doi.org/10.1109/TBC.2025.3597096" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="corr" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-corr" title="Corresponding Author (#)">Corr.</span><span class="pub-num">#19</span></div>
+            <div class="pub-title">&ldquo;CS-Net: Contribution-based sampling network for point cloud simplification&rdquo;</div>
+            <div class="pub-authors">Tian Guo, Chen Chen, <strong class="me">Hui Yuan</strong>#, Xiaolong Mao, Raouf Hamzaoui, Junhui Hou</div>
+            <div class="pub-venue"><em>IEEE Transactions on Visualization and Computer Graphics, vol. 31, no. 10, pp. 9154-9165, Jul. 2025</em> <a class="doi-link" href="https://doi.org/10.1109/TVCG.2025.3591189" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="corr" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-corr" title="Corresponding Author (#)">Corr.</span><span class="pub-num">#20</span></div>
+            <div class="pub-title">&ldquo;A novel spatial-temporal learning method for enhancing generalization in adaptive video streaming&rdquo;</div>
+            <div class="pub-authors">Guanghui Zhang, Ziming Wang, Huaren Wei, Mengbai Xiao, <strong class="me">Hui Yuan</strong>#, Dongxiao Yu, Xiuzhen Cheng</div>
+            <div class="pub-venue"><em>IEEE Transactions on Mobile Computing, vol. 24, no. 12, pp. 12852-12866, Jul. 2025</em> <a class="doi-link" href="https://doi.org/10.1109/TMC.2025.3588135" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="corr" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-corr" title="Corresponding Author (#)">Corr.</span><span class="pub-num">#21</span></div>
+            <div class="pub-title">&ldquo;SPAC: Sampling-based progressive attribute compression for dense point clouds&rdquo;</div>
+            <div class="pub-authors">Xiaolong Mao, <strong class="me">Hui Yuan</strong>#, Tian Guo, Shiqi Jiang, Raouf Hamzaoui, and Sam Kwong</div>
+            <div class="pub-venue"><em>IEEE Transactions on Image Processing, vol. 34, pp. 2939-2953, May 2025</em> <a class="doi-link" href="https://doi.org/10.1109/TIP.2025.3565214" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="corr" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-corr" title="Corresponding Author (#)">Corr.</span><span class="pub-num">#22</span></div>
+            <div class="pub-title">&ldquo;EdgeRegNet: edge feature-based multimodal registration network between images and LiDAR point clouds&rdquo;</div>
+            <div class="pub-authors">Yuanchao Yue, <strong class="me">Hui Yuan</strong>#, Qinglong Miao, Xiaolong Mao, Raouf Hamzaoui, and Peter Eisert</div>
+            <div class="pub-venue"><em>IEEE Transactions on Multimedia, vol. 27, pp. 9281-9292, Sep. 2025</em> <a class="doi-link" href="https://doi.org/10.1109/TMM.2025.3613107" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="corr" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-corr" title="Corresponding Author (#)">Corr.</span><span class="pub-num">#23</span></div>
+            <div class="pub-title">&ldquo;High efficiency wiener filter-based point cloud quality enhancement for MPEG G-PCC&rdquo;</div>
+            <div class="pub-authors">Yuxuan Wei, Zehan Wang, Tian Guo, Hao Liu, Liquan Shen and <strong class="me">Hui Yuan</strong>#</div>
+            <div class="pub-venue"><em>IEEE Transactions on Circuits and Systems for Video Technology, vol. 35, no. 9, pp. 9475-9486, Sep. 2025</em> <a class="doi-link" href="https://doi.org/10.1109/TCSVT.2025.3552049" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="corr" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-corr" title="Corresponding Author (#)">Corr.</span><span class="pub-num">#24</span></div>
+            <div class="pub-title">&ldquo;Progressive knowledge transfer network based on human visual perception mechanism for no-reference point cloud quality assessment&rdquo;</div>
+            <div class="pub-authors">Honglei Su, Yiyun Liu, Qi Liu#, <strong class="me">Hui Yuan</strong>#, Raouf Hamzaoui</div>
+            <div class="pub-venue"><em>IEEE Transactions on Visualization and Computer Graphics, vol. 31, no. 10, pp. 6915 - 6929, Jan. 2025. DOI: 10.1109/TVCG.2025. 3532651</em> <a class="doi-link" href="https://doi.org/10.1109/TVCG.2025" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="corr" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-corr" title="Corresponding Author (#)">Corr.</span><span class="pub-num">#25</span></div>
+            <div class="pub-title">&ldquo;Global spatial-temporal information-based residual ConvLSTM for video space-time super-resolution&rdquo;</div>
+            <div class="pub-authors">Congrui Fu, <strong class="me">Hui Yuan</strong>#, Shiqi Jiang, Guanghui Zhang, Liquan Shen, and Raouf Hamzaoui</div>
+            <div class="pub-venue"><em>IEEE Transactions on Multimedia, vol. 27, pp. 5212 - 5224, Feb. 2025</em> <a class="doi-link" href="https://doi.org/10.1109/TMM.2025.3542970" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="corr" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-corr" title="Corresponding Author (#)">Corr.</span><span class="pub-num">#26</span></div>
+            <div class="pub-title">&ldquo;Rate-distortion optimized skip coding of region adaptive hierarchical transform coefficients for MPEG G-PCC&rdquo;</div>
+            <div class="pub-authors">Zehan Wang, Yuxuan Wei, <strong class="me">Hui Yuan</strong>#, Wei Zhang, and Peng Li</div>
+            <div class="pub-venue"><em>IEEE Transactions on Circuits and Systems for Video Technology, vol. 35, no. 3, pp. 2844-2853, Mar. 2025</em> <a class="doi-link" href="https://doi.org/10.1109/TCSVT.2024.3487543" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="coauthor" data-status="">
+            <div class="pub-meta-top"><span class="pub-num">#61</span></div>
+            <div class="pub-title">&ldquo;A noise constrained diffusion (NC-Diffusion) framework for high fidelity image compression&rdquo;</div>
+            <div class="pub-authors">Zhenyu Du, Yanbo Gao, Shuai Li, Yiyang Li, <strong class="me">Hui Yuan</strong>, Mao Ye</div>
+            <div class="pub-venue"><em>IEEE Transactions on Circuits and Systems for Video Technology, vol. 36, no.5, pp. 6197 - 6210, Dec. 2025,</em> <a class="doi-link" href="https://doi.org/10.1109/TCSVT.2025.3642340" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="coauthor" data-status="">
+            <div class="pub-meta-top"><span class="pub-num">#63</span></div>
+            <div class="pub-title">&ldquo;Dependability feature learning based on sample generation for unsupervised text-to-image person re-identification&rdquo;</div>
+            <div class="pub-authors">C. Shao, T. Si, X. Yang, <strong class="me">H. Yuan</strong></div>
+            <div class="pub-venue"><em>IEEE Transactions on Circuits and Systems for Video Technology, vol. 36, no. 1, pp. 1003-1014, Aug. 2025</em> <a class="doi-link" href="https://doi.org/10.1109/TCSVT.2025.3600759" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="coauthor" data-status="">
+            <div class="pub-meta-top"><span class="pub-num">#64</span></div>
+            <div class="pub-title">&ldquo;LiftFormer: Lifting and frame theory Based monocular depth estimation using depth and edge oriented subspace representation&rdquo;</div>
+            <div class="pub-authors">Shuai Li, Huibin Bai, Yanbo Gao, Chong Lv, <strong class="me">Hui Yuan</strong>, Chuankun Li, Wei Hua, Tian Xie</div>
+            <div class="pub-venue"><em>IEEE Transactions on Multimedia, vol. 27, pp. 9098-9110, Sep. 2025</em> <a class="doi-link" href="https://doi.org/10.1109/TMM.2025.3613146" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="coauthor" data-status="">
+            <div class="pub-meta-top"><span class="pub-num">#65</span></div>
+            <div class="pub-title">&ldquo;Multi-task learning model for V-PCC geometry compression artifact removal&rdquo;</div>
+            <div class="pub-authors">J. Xiong, J. Wu, W. Luo, J.-C. Xie, <strong class="me">H. Yuan</strong>, H. Gao</div>
+            <div class="pub-venue"><em>IEEE Transactions on Circuits and Systems for Video Technology, vol. 35, no. 12, pp. 12802 - 12815, Jul. 2025</em> <a class="doi-link" href="https://doi.org/10.1109/TCSVT.2025.3585554" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="coauthor" data-status="">
+            <div class="pub-meta-top"><span class="pub-num">#66</span></div>
+            <div class="pub-title">&ldquo;Enabling the awareness of video perceived quality for short-form video streaming&rdquo;</div>
+            <div class="pub-authors">Guanghui Zhang, Jing Guo, Mengbai Xiao, <strong class="me">Hui Yuan</strong>, Dongxiao Yu, Xiuzhen Cheng</div>
+            <div class="pub-venue"><em>IEEE Transactions on Services Computing, vol. 18, no. 5, pp. 2822-2836, Jul. 2025</em> <a class="doi-link" href="https://doi.org/10.1109/TSC.2025.3592391" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="coauthor" data-status="">
+            <div class="pub-meta-top"><span class="pub-num">#67</span></div>
+            <div class="pub-title">&ldquo;DQP-PCQA: Deep Quantization Parameters Bring New Insight to Point Cloud Quality Assessment&rdquo;</div>
+            <div class="pub-authors">Dongshuai Duan, Honglei Su, Qi Liu, <strong class="me">Hui Yuan</strong>, Zhou Wang</div>
+            <div class="pub-venue"><em>IEEE Transactions on Circuits and Systems for Video Technology, vol. 35, no. 12, pp. 12251 - 12264, Jul. 2025</em> <a class="doi-link" href="https://doi.org/10.1109/TCSVT.2025.3588299" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="coauthor" data-status="">
+            <div class="pub-meta-top"><span class="pub-num">#68</span></div>
+            <div class="pub-title">&ldquo;Adaptive Depth-converted-scale convolution for self-supervised monocular depth estimation&rdquo;</div>
+            <div class="pub-authors">Yanbo Gao, Huibin Bai, Huasong Zhou, Xingyu Gao, Shuai Li, Xun Cai, <strong class="me">Hui Yuan</strong>, Wei Hua, Tian Xie</div>
+            <div class="pub-venue"><em>IEEE Transactions on Circuits and Systems for Video Technology, vol. 35, no. 12, pp. 12426 - 12440, Jun. 2025</em> <a class="doi-link" href="https://doi.org/10.1109/TCSVT.2025.3580746" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="coauthor" data-status="">
+            <div class="pub-meta-top"><span class="pub-num">#69</span></div>
+            <div class="pub-title">&ldquo;No-reference bitstream-based perceptual quality assessment of octree-lifting encoded 3D point clouds&rdquo;</div>
+            <div class="pub-authors">J. Lv, H. Su, Q. Liu, and <strong class="me">H. Yuan</strong></div>
+            <div class="pub-venue"><em>IEEE Transactions on Visualization and Computer Graphics, vol. 31, no.9, pp. 5245 - 5258, Sep. 2025</em> <a class="doi-link" href="https://doi.org/10.1109/TVCG.2024.3443911" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="coauthor" data-status="">
+            <div class="pub-meta-top"><span class="pub-num">#70</span></div>
+            <div class="pub-title">&ldquo;Approximately invertible neural network for learned image compression&rdquo;</div>
+            <div class="pub-authors">Yanbo Gao, Meng Fu, Shuai Li, Chong Lv, Xun Cai, <strong class="me">Hui Yuan</strong>, Mao Ye</div>
+            <div class="pub-venue"><em>IEEE Transactions on Image Processing, vol. 34, pp. 3041-3055, May. 2025</em> <a class="doi-link" href="https://doi.org/10.1109/TIP.2025.3567830" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="coauthor" data-status="">
+            <div class="pub-meta-top"><span class="pub-num">#71</span></div>
+            <div class="pub-title">&ldquo;Energy-adaptive bitstream-layer model for perceptual quality assessment of V-PCC encoded 3D point clouds&rdquo;</div>
+            <div class="pub-authors">Wusi Sang, Honglei Su, Qi Liu, <strong class="me">Hui Yuan</strong>, Zhou Wang</div>
+            <div class="pub-venue"><em>IEEE Transactions on Image Processing, vol. 34, pp. 1285 - 1296, Feb. 2025</em> <a class="doi-link" href="https://doi.org/10.1109/TIP.2025.3539465" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="coauthor" data-status="">
+            <div class="pub-meta-top"><span class="pub-num">#72</span></div>
+            <div class="pub-title">&ldquo;Temporal and spatial perception: a novel perceptual rate-distortion optimization method for H.266/VVC encoding&rdquo;</div>
+            <div class="pub-authors">Da Ai, Jiahao Wang, Ting He, <strong class="me">Hui Yuan</strong>, Ying Liu, Nam Ling</div>
+            <div class="pub-venue"><em>IEEE Transactions on Circuits and Systems for Video Technology, vol. 35, no. 8, pp. 8299-8313, Aug. 2025</em></div>
+          </li>
+
+          <li class="pub-item" data-role="coauthor" data-status="">
+            <div class="pub-meta-top"><span class="pub-num">#73</span></div>
+            <div class="pub-title">&ldquo;Adaptive enhanced global intra prediction for efficient video coding in beyond VVC&rdquo;</div>
+            <div class="pub-authors">Junyan Huo, Yanzhuo Ma, Zhenyao Zhang, Hongli Zhang, <strong class="me">Hui Yuan</strong>, Shuai Wan, Fuzheng Yang</div>
+            <div class="pub-venue"><em>IEEE Transactions on Circuits and Systems for Video Technology, vol. 35, no. 6, pp. 6145-6157, Jun. 2025</em> <a class="doi-link" href="https://doi.org/10.1109/TCSVT.2025.3535951" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+        </ol>
+      </div>
+
+      <div class="year-group" data-year="2024">
+        <div class="year-heading"><span class="year-pill">2024</span><span class="year-count">8 papers</span></div>
+        <ol class="pub-list">
+
+          <li class="pub-item" data-role="corr" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-corr" title="Corresponding Author (#)">Corr.</span><span class="pub-num">#27</span></div>
+            <div class="pub-title">&ldquo;Dependence-based coarse-to-fine approach for reducing distortion accumulation in G-PCC attribute compression&rdquo;</div>
+            <div class="pub-authors">Tian Guo, <strong class="me">Hui Yuan</strong>#, Raouf Hamzaoui, Xiaohui Wang, and Lu Wang</div>
+            <div class="pub-venue"><em>IEEE Transactions on Industrial Informatics, vol.20, no. 9, pp. 11393-11403, Sep. 2024</em> <a class="doi-link" href="https://doi.org/10.1109/TII.2024.3403262" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="corr" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-corr" title="Corresponding Author (#)">Corr.</span><span class="pub-num">#28</span></div>
+            <div class="pub-title">&ldquo;3DAttGAN: A 3D attention-based generative adversarial network for joint space-time video super-resolution&rdquo;</div>
+            <div class="pub-authors">Congrui Fu, <strong class="me">Hui Yuan</strong>#, Liquan Shen, Raouf Hamzaoui, and Hao Zhang</div>
+            <div class="pub-venue"><em>IEEE Transactions on Emerging Topics in Computational Intelligence, vol. 8, no. 4, pp. 3117-3128, Aug. 2024</em> <a class="doi-link" href="https://doi.org/10.1109/TETCI.2024.3369994" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="corr" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-corr" title="Corresponding Author (#)">Corr.</span><span class="pub-num">#29</span></div>
+            <div class="pub-title">&ldquo;PU-Mask: 3D point cloud upsampling via an implicit virtual mask&rdquo;</div>
+            <div class="pub-authors">Hao Liu, <strong class="me">Hui Yuan</strong>#, Raouf Hamzaoui, Qi Liu, Shuai Li</div>
+            <div class="pub-venue"><em>IEEE Transactions on Circuits and Systems for Video Technology, vol. 34, no. 7, pp. 6489-6502, Jul. 2024</em> <a class="doi-link" href="https://doi.org/10.1109/TCSVT.2024.3370001" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="corr" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-corr" title="Corresponding Author (#)">Corr.</span><span class="pub-num">#30</span></div>
+            <div class="pub-title">&ldquo;Enhancing context models for point cloud geometry compression with context feature residuals and multi-loss&rdquo;</div>
+            <div class="pub-authors">Chang Sun, <strong class="me">Hui Yuan</strong>#, Shuai Li, Xin Lu, and Raouf Hamzaoui</div>
+            <div class="pub-venue"><em>IEEE Journal on Emerging and Selected Topics in Circuits and Systems, vol. 14, no. 2, pp. 224-234, Jun. 2024,</em> <a class="doi-link" href="https://doi.org/10.1109/JETCAS.2024.3367729" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="corr" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-corr" title="Corresponding Author (#)">Corr.</span><span class="pub-num">#31</span></div>
+            <div class="pub-title">&ldquo;A small-scale image U-Net-based color quality enhancement for dense point cloud&rdquo;</div>
+            <div class="pub-authors">Jinrui Xing, <strong class="me">Hui Yuan</strong>#, Wei Zhang, Tian Guo, Chen Chen</div>
+            <div class="pub-venue"><em>IEEE Transactions on Consumer Electronics, vol.70, no.1, pp. 669-683, Feb. 2024</em> <a class="doi-link" href="https://doi.org/10.1109/TCE.2024.3367539" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="coauthor" data-status="">
+            <div class="pub-meta-top"><span class="pub-num">#74</span></div>
+            <div class="pub-title">&ldquo;Enlarged motion-aware and frequency-aware network for compressed video artifact reduction&rdquo;</div>
+            <div class="pub-authors">Wang Liu, Wei Gao, Ge Li, Siwei Ma, Tiesong Zhao, <strong class="me">Hui Yuan</strong></div>
+            <div class="pub-venue"><em>IEEE Transactions on Circuits and Systems for Video Technology, vol. 34, no. 10, pp. 10339 – 10352, Oct. 2024</em> <a class="doi-link" href="https://doi.org/10.1109/TCSVT.2024.3406425" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="coauthor" data-status="">
+            <div class="pub-meta-top"><span class="pub-num">#75</span></div>
+            <div class="pub-title">&ldquo;3DTA: No-reference 3D point cloud quality assessment with twin attention&rdquo;</div>
+            <div class="pub-authors">Linxia Zhu, Jun Cheng, Xu Wang#, Honglei Su#, Huan Yang, <strong class="me">Hui Yuan</strong>, Jari Korhonen</div>
+            <div class="pub-venue"><em>IEEE Transactions on Multimedia, vol. 26, pp. 10489-10502, Nov. 2024</em> <a class="doi-link" href="https://doi.org/10.1109/TMM.2024.3407698" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="coauthor" data-status="">
+            <div class="pub-meta-top"><span class="pub-num">#76</span></div>
+            <div class="pub-title">&ldquo;UIERL: Internal-external representation learning network for underwater image enhancement&rdquo;</div>
+            <div class="pub-authors">Z. Wang, L. Shen, Y. Yu, <strong class="me">H. Yuan</strong></div>
+            <div class="pub-venue"><em>IEEE Transactions on Multimedia, vol.26, pp. 9252-9267, Aug. 2024,</em> <a class="doi-link" href="https://doi.org/10.1109/TMM.2024.3387760" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+        </ol>
+      </div>
+
+      <div class="year-group" data-year="2023">
+        <div class="year-heading"><span class="year-pill">2023</span><span class="year-count">7 papers</span></div>
+        <ol class="pub-list">
+
+          <li class="pub-item" data-role="corr" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-corr" title="Corresponding Author (#)">Corr.</span><span class="pub-num">#32</span></div>
+            <div class="pub-title">&ldquo;GQE-Net: A graph-based quality enhancement network for point cloud color attribute&rdquo;</div>
+            <div class="pub-authors">J. Xing*, <strong class="me">H. Yuan</strong>#*, R. Hamzaoui, H. Liu, and J. Hou</div>
+            <div class="pub-venue"><em>IEEE Transactions on Image Processing, vol. 32, pp. 6303 – 6317, Nov. 2023</em> <a class="doi-link" href="https://doi.org/10.1109/TIP.2023.3330086" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="coauthor" data-status="">
+            <div class="pub-meta-top"><span class="pub-num">#77</span></div>
+            <div class="pub-title">&ldquo;Support vector regression-based reduced-reference perceptual quality model for compressed point clouds&rdquo;</div>
+            <div class="pub-authors">H. Su, Q. Liu, <strong class="me">H. Yuan</strong>, Q. Cheng, and R. Hamzaoui</div>
+            <div class="pub-venue"><em>IEEE Transactions on Multimedia, vol.26, pp. 6238 - 6249, Dec. 2023</em> <a class="doi-link" href="https://doi.org/10.1109/TMM.2023.3347638" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="coauthor" data-status="">
+            <div class="pub-meta-top"><span class="pub-num">#78</span></div>
+            <div class="pub-title">&ldquo;Low complexity coding unit decision for video-based point cloud compression&rdquo;</div>
+            <div class="pub-authors">W. Gao, <strong class="me">H. Yuan</strong>, G. Li, Z. Li, <strong class="me">H. Yuan</strong></div>
+            <div class="pub-venue"><em>IEEE Transactions on Image Processing, vol. 33, pp. 149 - 162, Dec. 2023</em></div>
+          </li>
+
+          <li class="pub-item" data-role="coauthor" data-status="">
+            <div class="pub-meta-top"><span class="pub-num">#79</span></div>
+            <div class="pub-title">&ldquo;Adaptive chroma prediction based on luma difference for H.266/VVC&rdquo;</div>
+            <div class="pub-authors">Junyan Huo, Danni Wang, <strong class="me">Hui Yuan</strong>, Shuai Wan, and Fuzheng Yang</div>
+            <div class="pub-venue"><em>IEEE Transactions on Image Processing, vol. 32, pp. 6318 - 6331, Nov. 2023</em> <a class="doi-link" href="https://doi.org/10.1109/TIP.2023.3330607" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="coauthor" data-status="">
+            <div class="pub-meta-top"><span class="pub-num">#80</span></div>
+            <div class="pub-title">&ldquo;Bitstream-based perceptual quality assessment of compressed 3D point clouds&rdquo;</div>
+            <div class="pub-authors">Honglei Su, Qi Liu, Yuxin Liu, <strong class="me">Hui Yuan</strong>, Huan Yang, Zhenkuan Pan and Zhou Wang</div>
+            <div class="pub-venue"><em>IEEE Transactions on Image Processing, vol. 32, pp. 1815 - 1828, Mar. 2023</em></div>
+          </li>
+
+          <li class="pub-item" data-role="coauthor" data-status="">
+            <div class="pub-meta-top"><span class="pub-num">#81</span></div>
+            <div class="pub-title">&ldquo;No-reference bitstream-layer model for perceptual quality assessment of V-PCC encoded point clouds&rdquo;</div>
+            <div class="pub-authors">Qi Liu, Honglei Su, Tianxin Chen, <strong class="me">Hui Yuan</strong>, Raouf Hamzaoui</div>
+            <div class="pub-venue"><em>IEEE Transactions on Multimedia, vol. 25, pp. 4533 – 4546, Oct. 2023</em></div>
+          </li>
+
+          <li class="pub-item" data-role="coauthor" data-status="">
+            <div class="pub-meta-top"><span class="pub-num">#85</span></div>
+            <div class="pub-title">&ldquo;Fast rate-distortion optimization for depth maps in 3-D video coding&rdquo;</div>
+            <div class="pub-authors">Junyan Huo, Xile Zhou, <strong class="me">Hui Yuan</strong>, Shuai Wan, Fuzheng Yang</div>
+            <div class="pub-venue"><em>IEEE Transactions on Broadcasting, vol. 69, no. 1, pp. 21-32, Jul. 2023</em></div>
+          </li>
+
+        </ol>
+      </div>
+
+      <div class="year-group" data-year="2022">
+        <div class="year-heading"><span class="year-pill">2022</span><span class="year-count">6 papers</span></div>
+        <ol class="pub-list">
+
+          <li class="pub-item" data-role="corr" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-corr" title="Corresponding Author (#)">Corr.</span><span class="pub-num">#33</span></div>
+            <div class="pub-title">&ldquo;PUFA-GAN: a frequency-aware generative adversarial network for 3D point cloud upsampling&rdquo;</div>
+            <div class="pub-authors">H. Liu*, <strong class="me">H. Yuan</strong>#*, J. Hou#, R. Hamzaoui, W. Gao</div>
+            <div class="pub-venue"><em>IEEE Transactions on Image Processing, vol. 31, pp. 7389 – 7402, Nov. 2022</em> <a class="doi-link" href="https://doi.org/10.1109/TIP.2022.3222918" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="corr" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-corr" title="Corresponding Author (#)">Corr.</span><span class="pub-num">#34</span></div>
+            <div class="pub-title">&ldquo;A hybrid compression framework for color attributes of static 3D point clouds&rdquo;</div>
+            <div class="pub-authors">H. Liu, <strong class="me">H. Yuan</strong>#, Q. Liu, J. Hou, H. Zeng, and S. Kwong</div>
+            <div class="pub-venue"><em>IEEE Transactions on Circuits and Systems for Video Technology, vol. 32, no. 3, pp. 1564-1577, Mar. 2022</em> <a class="doi-link" href="https://doi.org/10.1109/TCSVT.2021.3069838" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="coauthor" data-status="">
+            <div class="pub-meta-top"><span class="pub-num">#82</span></div>
+            <div class="pub-title">&ldquo;Unified cross-component linear model in VVC based on a subset of neighboring samples&rdquo;</div>
+            <div class="pub-authors">J. Huo, H. Du, X. Li, S. Wan, <strong class="me">H. Yuan</strong>, Y. Ma, and F. Yang</div>
+            <div class="pub-venue"><em>IEEE Transactions on Industrial Informatics, vol. 18, no.12, pp. 8654 - 8663, Dec. 2022</em> <a class="doi-link" href="https://doi.org/10.1109/TII.2022.3151746" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="coauthor" data-status="">
+            <div class="pub-meta-top"><span class="pub-num">#83</span></div>
+            <div class="pub-title">&ldquo;CATFPN: adaptive feature pyramid with scale-wise concatenation and self-attention&rdquo;</div>
+            <div class="pub-authors">J. Huang, Z. Chen, Q. M. J. Wu, C. Liu, <strong class="me">H. Yuan</strong>, W. He</div>
+            <div class="pub-venue"><em>IEEE Transactions on Circuits and Systems for Video Technology, vol. 32, no. 12, pp. 8142 - 8152, Dec. 2022</em></div>
+          </li>
+
+          <li class="pub-item" data-role="coauthor" data-status="">
+            <div class="pub-meta-top"><span class="pub-num">#84</span></div>
+            <div class="pub-title">&ldquo;A hybrid control scheme for 360-degree dynamic adaptive video streaming over mobile devices&rdquo;</div>
+            <div class="pub-authors">X. Wei, S. Kwong, M. Zhou, <strong class="me">H. Yuan</strong>, W. Jia</div>
+            <div class="pub-venue"><em>IEEE Transactions on Mobile Computing, vol. 21, no. 10, pp. 3428 - 3442, Oct. 2022</em></div>
+          </li>
+
+          <li class="pub-item" data-role="coauthor" data-status="">
+            <div class="pub-meta-top"><span class="pub-num">#86</span></div>
+            <div class="pub-title">&ldquo;A global appearance and local coding distortion based fusion framework for CNN based filtering in video coding&rdquo;</div>
+            <div class="pub-authors">Y. Jian, Y. Gao, S. Li, <strong class="me">H. Yuan</strong>, and F. Dufaux</div>
+            <div class="pub-venue"><em>IEEE Transactions on Broadcasting, vol. 68, no. 2, pp. 370 - 382, Jun. 2022</em></div>
+          </li>
+
+        </ol>
+      </div>
+
+      <div class="year-group" data-year="2021">
+        <div class="year-heading"><span class="year-pill">2021</span><span class="year-count">4 papers</span></div>
+        <ol class="pub-list">
+
+          <li class="pub-item" data-role="corr" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-corr" title="Corresponding Author (#)">Corr.</span><span class="pub-num">#35</span></div>
+            <div class="pub-title">&ldquo;PQA-Net: deep no reference point cloud quality assessment via multi-view projection&rdquo;</div>
+            <div class="pub-authors">Q. Liu, <strong class="me">H. Yuan</strong>#, H. Su, H. Liu, Y. Wang, H. Yang, and J. Hou</div>
+            <div class="pub-venue"><em>IEEE Transactions on Circuits and Systems for Video Technology, vol. 31, no. 12, pp. 4645-4660, Dec. 2021</em> <a class="doi-link" href="https://doi.org/10.1109/TCSVT.2021.3100282" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="corr" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-corr" title="Corresponding Author (#)">Corr.</span><span class="pub-num">#36</span></div>
+            <div class="pub-title">&ldquo;Reduced reference perceptual quality model with application to rate control for video-based point cloud compression&rdquo;</div>
+            <div class="pub-authors">Q. Liu, <strong class="me">H. Yuan</strong>#, R. Hamzaoui, H. Su, J. Hou, and H. Yang</div>
+            <div class="pub-venue"><em>IEEE Transactions on Image Processing, vol. 30, pp. 6623-6636, Jul. 2021</em> <a class="doi-link" href="https://doi.org/10.1109/TIP.2021.3096060" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="corr" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-corr" title="Corresponding Author (#)">Corr.</span><span class="pub-num">#38</span></div>
+            <div class="pub-title">&ldquo;Model-based joint bit allocation between geometry and color for video-based 3D point cloud compression&rdquo;</div>
+            <div class="pub-authors">Q. Liu, <strong class="me">H. Yuan</strong>#, J. Hou, R. Hamzaoui, H. Su</div>
+            <div class="pub-venue"><em>IEEE Transactions on Multimedia, vol. 23, pp. 3278-3291, Sep. 2021</em> <a class="doi-link" href="https://doi.org/10.1109/TMM.2020.3023294" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="first" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-first" title="First Author">1st</span><span class="pub-num">#37</span></div>
+            <div class="pub-title">&ldquo;Hybrid distortion-based rate-distortion optimization and rate control for H. 265/HEVC&rdquo;</div>
+            <div class="pub-authors"><strong class="me">H. Yuan</strong>, Q. Wang, Q. Liu#, J. Huo, and P. Li</div>
+            <div class="pub-venue"><em>IEEE Transactions on Consumer Electronics, vol. 67, no.2, pp. 97-106, Jun. 2021</em> <a class="doi-link" href="https://doi.org/10.1109/TCE.2021.3065636" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+        </ol>
+      </div>
+
+      <div class="year-group" data-year="2020">
+        <div class="year-heading"><span class="year-pill">2020</span><span class="year-count">4 papers</span></div>
+        <ol class="pub-list">
+
+          <li class="pub-item" data-role="corr" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-corr" title="Corresponding Author (#)">Corr.</span><span class="pub-num">#41</span></div>
+            <div class="pub-title">&ldquo;A comprehensive study and comparison of core technologies for MPEG 3D point cloud compression&rdquo;</div>
+            <div class="pub-authors">H. Liu, <strong class="me">H. Yuan</strong>#, Q. Liu, J. Hou, J. Liu</div>
+            <div class="pub-venue"><em>IEEE Transactions on Broadcasting, vol. 66, no. 3, pp. 701-717, Sep. 2020</em> <a class="doi-link" href="https://doi.org/10.1109/TBC.2019.2957652" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="first" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-first" title="First Author">1st</span><span class="pub-num">#39</span></div>
+            <div class="pub-title">&ldquo;Spatial and temporal consistency-aware dynamic adaptive streaming for 360-degree videos&rdquo;</div>
+            <div class="pub-authors"><strong class="me">H. Yuan</strong>, S. Zhao, J. Hou#, X. Wei, and S. Kwong</div>
+            <div class="pub-venue"><em>IEEE Journal of Selected Topics in Signal Processing, vol.14, no. 1, pp. 177-193, Jan. 2020</em> <a class="doi-link" href="https://doi.org/10.1109/JSTSP.2019.2957981" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="first" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-first" title="First Author">1st</span><span class="pub-num">#40</span></div>
+            <div class="pub-title">&ldquo;An ensemble rate adaptation framework for dynamic adaptive streaming over HTTP&rdquo;</div>
+            <div class="pub-authors"><strong class="me">H. Yuan</strong>, X. Hu, J. Hou#, X. Wei, and S. Kwong</div>
+            <div class="pub-venue"><em>IEEE Transactions on Broadcasting, vol. 66, no. 2, pp. 251-263, Jun. 2020</em> <a class="doi-link" href="https://doi.org/10.1109/TBC.2019.2954074" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="coauthor" data-status="">
+            <div class="pub-meta-top"><span class="pub-num">#87</span></div>
+            <div class="pub-title">&ldquo;3D point cloud attribute compression using geometry-guided sparse representation&rdquo;</div>
+            <div class="pub-authors">S. Gu, J. Hou, H. Zeng, <strong class="me">H. Yuan</strong>, and K.-K. Ma</div>
+            <div class="pub-venue"><em>IEEE Transactions on Image Processing, vol.29, pp. 796-808, 2020</em></div>
+          </li>
+
+        </ol>
+      </div>
+
+      <div class="year-group" data-year="2018">
+        <div class="year-heading"><span class="year-pill">2018</span><span class="year-count">4 papers</span></div>
+        <ol class="pub-list">
+
+          <li class="pub-item" data-role="first" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-first" title="First Author">1st</span><span class="pub-num">#42</span></div>
+            <div class="pub-title">&ldquo;Non-cooperative game theory based rate adaptation for dynamic video streaming over HTTP&rdquo;</div>
+            <div class="pub-authors"><strong class="me">H. Yuan</strong>, H. Fu, J. Liu, J. Hou, and S. Kwong</div>
+            <div class="pub-venue"><em>IEEE Transactions on Mobile Computing, vol.17, no.10, pp. 2334-2348, Oct. 2018</em> <a class="doi-link" href="https://doi.org/10.1109/TMC.2018.2800749" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="first" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-first" title="First Author">1st</span><span class="pub-num">#43</span></div>
+            <div class="pub-title">&ldquo;Cooperative bargaining game-based multiuser bandwidth allocation for dynamic adaptive streaming over HTTP&rdquo;</div>
+            <div class="pub-authors"><strong class="me">H. Yuan</strong>, X. Wei, F. Yang, J. Xiao, and S. Kwong</div>
+            <div class="pub-venue"><em>IEEE Transactions on Multimedia, vol.20, no. 1, pp. 183-197, Jan. 2018</em> <a class="doi-link" href="https://doi.org/10.1109/TMM.2017.2724850" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="coauthor" data-status="">
+            <div class="pub-meta-top"><span class="pub-num">#88</span></div>
+            <div class="pub-title">&ldquo;Convolutional neural network-based synthesized view quality enhancement for 3D video coding&rdquo;</div>
+            <div class="pub-authors">L. Zhu, Y. Zhang, S. Wang, <strong class="me">H. Yuan</strong>, S. Kwong, and H. H. S. Ip</div>
+            <div class="pub-venue"><em>IEEE Transactions on Image Processing, vol. 27, no. 11, pp. 5365-5377, Nov. 2018</em></div>
+          </li>
+
+          <li class="pub-item" data-role="coauthor" data-status="">
+            <div class="pub-meta-top"><span class="pub-num">#89</span></div>
+            <div class="pub-title">&ldquo;Region adaptive R-λ model based rate control for depth maps coding&rdquo;</div>
+            <div class="pub-authors">J. Lei, X. He, <strong class="me">H. Yuan</strong>, F. Wu, N. Ling, and C. Hou</div>
+            <div class="pub-venue"><em>IEEE Transactions on Circuits and Systems for Video Technology, vol. 28, no. 6, pp. 1390-1405, Jun. 2018</em></div>
+          </li>
+
+        </ol>
+      </div>
+
+      <div class="year-group" data-year="2017">
+        <div class="year-heading"><span class="year-pill">2017</span><span class="year-count">2 papers</span></div>
+        <ol class="pub-list">
+
+          <li class="pub-item" data-role="first" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-first" title="First Author">1st</span><span class="pub-num">#44</span></div>
+            <div class="pub-title">&ldquo;Motion-homogeneous-based fast transcoding method from H.264/AVC to HEVC&rdquo;</div>
+            <div class="pub-authors"><strong class="me">H. Yuan</strong>, C. Guo, J. Liu, X. Wang, S. Kwong</div>
+            <div class="pub-venue"><em>IEEE Transactions on Multimedia, vol.19, no. 7, pp. 1416-1430, Jul. 2017</em> <a class="doi-link" href="https://doi.org/10.1109/TMM.2017.2669858" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="first" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-first" title="First Author">1st</span><span class="pub-num">#45</span></div>
+            <div class="pub-title">&ldquo;End-to-end distortion-based multiuser bandwidth allocation for real-time video transmission over LTE network&rdquo;</div>
+            <div class="pub-authors"><strong class="me">H. Yuan</strong>, H. Fu, J. Liu, and J. Xiao</div>
+            <div class="pub-venue"><em>IEEE Transactions on Broadcasting, vol. 63, no. 2, pp.338-349, Jun. 2017</em> <a class="doi-link" href="https://doi.org/10.1109/TBC.2016.2630267" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+        </ol>
+      </div>
+
+      <div class="year-group" data-year="2016">
+        <div class="year-heading"><span class="year-pill">2016</span><span class="year-count">3 papers</span></div>
+        <ol class="pub-list">
+
+          <li class="pub-item" data-role="first" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-first" title="First Author">1st</span><span class="pub-num">#46</span></div>
+            <div class="pub-title">&ldquo;A virtual view PSNR estimation method for 3-D videos&rdquo;</div>
+            <div class="pub-authors"><strong class="me">H. Yuan</strong>, S. Kwong, X. Wang, Y. Zhang, F. Li</div>
+            <div class="pub-venue"><em>IEEE Transactions on Broadcasting, vol. 62, no. 1, pp. 134-140, Mar. 2016</em> <a class="doi-link" href="https://doi.org/10.1109/TBC.2015.2492461" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="coauthor" data-status="">
+            <div class="pub-meta-top"><span class="pub-num">#90</span></div>
+            <div class="pub-title">&ldquo;SSIM-based game theory approach for rate-distortion optimized intra frame CTU-level bit allocation&rdquo;</div>
+            <div class="pub-authors">W. Gao, S. Kwong, Y. Zhou, <strong class="me">H. Yuan</strong></div>
+            <div class="pub-venue"><em>IEEE Transactions on Multimedia, vol. 18, no. 6, pp.988-999, Jun. 2016</em></div>
+          </li>
+
+          <li class="pub-item" data-role="coauthor" data-status="">
+            <div class="pub-meta-top"><span class="pub-num">#91</span></div>
+            <div class="pub-title">&ldquo;DCT coefficient distribution modeling and quality dependency analysis based frame-level bit allocation for HEVC&rdquo;</div>
+            <div class="pub-authors">W. Gao, S. Kwong, <strong class="me">H. Yuan</strong>, and X. Wang</div>
+            <div class="pub-venue"><em>IEEE Transactions on Circuits and Systems for Video Technology, vol. 26, no. 1, pp.139-153, Jan. 2016</em></div>
+          </li>
+
+        </ol>
+      </div>
+
+      <div class="year-group" data-year="2015">
+        <div class="year-heading"><span class="year-pill">2015</span><span class="year-count">3 papers</span></div>
+        <ol class="pub-list">
+
+          <li class="pub-item" data-role="first" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-first" title="First Author">1st</span><span class="pub-num">#47</span></div>
+            <div class="pub-title">&ldquo;Rate distortion optimized inter-view frame level bit allocation method for MV-HEVC&rdquo;</div>
+            <div class="pub-authors"><strong class="me">H. Yuan</strong>, S. Kwong, X. Wang, W. Gao, Y. Zhang</div>
+            <div class="pub-venue"><em>IEEE Transactions on Multimedia, vol. 17, no. 12, pp. 2134-2146, Dec. 2015</em> <a class="doi-link" href="https://doi.org/10.1109/TMM.2015.2477682" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="coauthor" data-status="">
+            <div class="pub-meta-top"><span class="pub-num">#92</span></div>
+            <div class="pub-title">&ldquo;Low complexity HEVC INTRA coding for high-quality mobile video communication&rdquo;</div>
+            <div class="pub-authors">Y. Zhang, S. Kwong, G. Zhang, Z. Pan, <strong class="me">H. Yuan</strong>, and G. Jiang</div>
+            <div class="pub-venue"><em>IEEE Transactions on Industrial Informatics, vol. 11, no. 6, pp. 1492-1504, Dec. 2015</em></div>
+          </li>
+
+          <li class="pub-item" data-role="coauthor" data-status="">
+            <div class="pub-meta-top"><span class="pub-num">#93</span></div>
+            <div class="pub-title">&ldquo;Machine learning-based coding unit depth decisions for flexible complexity allocation in High Efficiency Video Coding&rdquo;</div>
+            <div class="pub-authors">Y. Zhang, S. Kwong, X. Wang, <strong class="me">H. Yuan</strong>, Z. Pan, and L. Xu</div>
+            <div class="pub-venue"><em>IEEE Transactions on Image Processing, vol.24, no. 7, pp. 2225-2238, Jul. 2015</em></div>
+          </li>
+
+        </ol>
+      </div>
+
+      <div class="year-group" data-year="2014">
+        <div class="year-heading"><span class="year-pill">2014</span><span class="year-count">2 papers</span></div>
+        <ol class="pub-list">
+
+          <li class="pub-item" data-role="first" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-first" title="First Author">1st</span><span class="pub-num">#48</span></div>
+            <div class="pub-title">&ldquo;Interview rate distortion analysis-based coarse to fine bit allocation algorithm for 3-D video coding&rdquo;</div>
+            <div class="pub-authors"><strong class="me">H. Yuan</strong>, S. Kwong, C. Ge, X. Wang and Y. Zhang</div>
+            <div class="pub-venue"><em>IEEE Transactions on Broadcasting, vol.60, no.4, pp. 614-625, Dec. 2014</em> <a class="doi-link" href="https://doi.org/10.1109/TBC.2014.2361964" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="first" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-first" title="First Author">1st</span><span class="pub-num">#49</span></div>
+            <div class="pub-title">&ldquo;A novel distortion model and lagrangian multiplier for depth maps coding&rdquo;</div>
+            <div class="pub-authors"><strong class="me">H. Yuan</strong>, S. Kwong, J. Liu, J. Sun</div>
+            <div class="pub-venue"><em>IEEE Transactions on Circuits and Systems for Video Technology, vol. 24, no.3, pp.443-451, Mar. 2014</em> <a class="doi-link" href="https://doi.org/10.1109/TCSVT.2013.2280071" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+        </ol>
+      </div>
+
+      <div class="year-group" data-year="2012">
+        <div class="year-heading"><span class="year-pill">2012</span><span class="year-count">2 papers</span></div>
+        <ol class="pub-list">
+
+          <li class="pub-item" data-role="first" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-first" title="First Author">1st</span><span class="pub-num">#50</span></div>
+            <div class="pub-title">&ldquo;Coding distortion elimination of virtual view synthesis for 3D video system: theoretical analyses and implementation&rdquo;</div>
+            <div class="pub-authors"><strong class="me">H. Yuan</strong>, J. Liu, H. Xu, Z. Li and W. Liu</div>
+            <div class="pub-venue"><em>IEEE Transactions on Broadcasting, vol.58, no.4, pp. 558-567, Dec. 2012</em> <a class="doi-link" href="https://doi.org/10.1109/TBC.2012.2187612" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="first" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-first" title="First Author">1st</span><span class="pub-num">#51</span></div>
+            <div class="pub-title">&ldquo;Affine model based motion compensation prediction for zoom&rdquo;</div>
+            <div class="pub-authors"><strong class="me">H. Yuan</strong>, J. Liu, J. Sun, H. Liu, and Y. Li</div>
+            <div class="pub-venue"><em>IEEE Transactions on Multimedia, vol.14, no.4, pp. 1370-1375, Aug. 2012</em> <a class="doi-link" href="https://doi.org/10.1109/TMM.2012.2190393" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+        </ol>
+      </div>
+
+      <div class="year-group" data-year="2011">
+        <div class="year-heading"><span class="year-pill">2011</span><span class="year-count">1 paper</span></div>
+        <ol class="pub-list">
+
+          <li class="pub-item" data-role="first" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-first" title="First Author">1st</span><span class="pub-num">#52</span></div>
+            <div class="pub-title">&ldquo;Model-based joint bit allocation between texture videos and depth maps for 3-D video coding&rdquo;</div>
+            <div class="pub-authors"><strong class="me">H. Yuan</strong>, Y. Chang, J. Huo, F. Yang, and Z. Lu</div>
+            <div class="pub-venue"><em>IEEE Transactions on Circuits and Systems for Video Technology, vol.21, no 4, pp. 485-497, Apr. 2011</em> <a class="doi-link" href="https://doi.org/10.1109/TCSVT.2011.2125610" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+        </ol>
+      </div>
+    </section>
+
+    <section id="ieee-spl" class="card archive-section" data-section="ieee-spl">
+      <div class="sec-head">
+        <div>
+          <h2>IEEE Signal Processing Letters</h2>
+          <p class="sec-sub">Peer-reviewed IEEE Signal Processing Letters, grouped by year &middot; <strong>14</strong> papers (9 corr. <code>#</code>, 1 first-author)</p>
+        </div>
+        <div class="sec-count">14</div>
+      </div>
+
+      <div class="year-group" data-year="2026">
+        <div class="year-heading"><span class="year-pill">2026</span><span class="year-count">4 papers</span></div>
+        <ol class="pub-list">
+
+          <li class="pub-item" data-role="corr" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-corr" title="Corresponding Author (#)">Corr.</span><span class="pub-num">#94</span></div>
+            <div class="pub-title">&ldquo;Learnable semantic water-filling for task-oriented 3D point cloud transmission&rdquo;</div>
+            <div class="pub-authors">Mohanad M.G. Hassan, <strong class="me">Hui Yuan</strong>#, Huda Adam Sirag Mekki, and Zejia Chen</div>
+            <div class="pub-venue"><em>IEEE Signal Processing Letters, vol. 33, pp. 3976 - 3980, Oct. 2026</em> <a class="doi-link" href="https://doi.org/10.1109/LSP.2026.3739690" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="corr" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-corr" title="Corresponding Author (#)">Corr.</span><span class="pub-num">#95</span></div>
+            <div class="pub-title">&ldquo;SCVCD-5K: the first large scale screen content video dataset for compression&rdquo;</div>
+            <div class="pub-authors">Chaofei Li, Jinglan Tian, Shiqi Jiang, Jingwen Yang, <strong class="me">Hui Yuan</strong>#</div>
+            <div class="pub-venue"><em>IEEE Signal Processing Letters, vol. 33, pp. 3287-3291, Aug. 2026</em> <a class="doi-link" href="https://doi.org/10.1109/LSP.2026.3722151" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="corr" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-corr" title="Corresponding Author (#)">Corr.</span><span class="pub-num">#96</span></div>
+            <div class="pub-title">&ldquo;Deep joint-source channel coding-based receiver-driven replay protocol for 3D point clouds&rdquo;</div>
+            <div class="pub-authors">Huda Adam Sirag Mekki, <strong class="me">Hui Yuan</strong>#, Mohanad M. G. Hassan, Zejia Chen</div>
+            <div class="pub-venue"><em>IEEE Signal Processing Letters, vol. 33, pp. 2839-2843, Jul. 2026</em> <a class="doi-link" href="https://doi.org/10.1109/LSP.2026.3711525" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="corr" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-corr" title="Corresponding Author (#)">Corr.</span><span class="pub-num">#97</span></div>
+            <div class="pub-title">&ldquo;Virtual reference frame-based inter prediction for MPEG enhanced G-PCC&rdquo;</div>
+            <div class="pub-authors">Xingjian Zhang, Yuxuan Wei, Zhe Liu, Zehan Wang, and <strong class="me">Hui Yuan</strong>#</div>
+            <div class="pub-venue"><em>IEEE Signal Processing Letters, vol. 33, pp. 301-305, Jan. 2026</em> <a class="doi-link" href="https://doi.org/10.1109/LSP.2025.3644314" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+        </ol>
+      </div>
+
+      <div class="year-group" data-year="2025">
+        <div class="year-heading"><span class="year-pill">2025</span><span class="year-count">4 papers</span></div>
+        <ol class="pub-list">
+
+          <li class="pub-item" data-role="corr" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-corr" title="Corresponding Author (#)">Corr.</span><span class="pub-num">#98</span></div>
+            <div class="pub-title">&ldquo;DeepJSCC-PCG: deep joint source channel coding for point cloud geometry&rdquo;</div>
+            <div class="pub-authors">Zejia Chen, <strong class="me">Hui Yuan</strong>#, Huda Adam Sirag Mekki, Mohanad M.G. Hassan, Guanghui Zhang</div>
+            <div class="pub-venue"><em>IEEE Signal Processing Letters, vol. 32, pp. 4064 - 4068, Oct. 2025</em> <a class="doi-link" href="https://doi.org/10.1109/LSP.2025.3620789" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="corr" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-corr" title="Corresponding Author (#)">Corr.</span><span class="pub-num">#99</span></div>
+            <div class="pub-title">&ldquo;Chroma subsampling for enhanced geometry-based point cloud compression&rdquo;</div>
+            <div class="pub-authors">Zehan Wang, Yuxuan Wei, Jongseok Lee, Hyejung Hur, and <strong class="me">Hui Yuan</strong>#</div>
+            <div class="pub-venue"><em>IEEE Signal Processing Letters, vol. 32, pp. 3255-3259, Aug. 2025</em> <a class="doi-link" href="https://doi.org/10.1109/LSP.2025.3597874" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="corr" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-corr" title="Corresponding Author (#)">Corr.</span><span class="pub-num">#100</span></div>
+            <div class="pub-title">&ldquo;OMR-Net+: A frequency-aware feature refinement and entropy modeling method for efficient screen content image compression&rdquo;</div>
+            <div class="pub-authors">Shiqi Jiang, Ting Ren, <strong class="me">Hui Yuan</strong>#, Junyan Huo, Xin Lu</div>
+            <div class="pub-venue"><em>IEEE Signal Processing Letters, vol. 32, pp. 3290 - 3294, Aug. 2025</em> <a class="doi-link" href="https://doi.org/10.1109/LSP.2025.3596872" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="coauthor" data-status="">
+            <div class="pub-meta-top"><span class="pub-num">#104</span></div>
+            <div class="pub-title">&ldquo;Perception-weighted multi-view point cloud quality assessment with saliency-guided coverage analysis&rdquo;</div>
+            <div class="pub-authors">Jing Fang, Qi Liu, Honglei Su, Hao Liu, <strong class="me">Hui Yuan</strong></div>
+            <div class="pub-venue"><em>IEEE Signal Processing Letters, vol. 32, pp. 2903-2907, Jul. 2025</em> <a class="doi-link" href="https://doi.org/10.1109/LSP.2025.3589945" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+        </ol>
+      </div>
+
+      <div class="year-group" data-year="2024">
+        <div class="year-heading"><span class="year-pill">2024</span><span class="year-count">3 papers</span></div>
+        <ol class="pub-list">
+
+          <li class="pub-item" data-role="corr" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-corr" title="Corresponding Author (#)">Corr.</span><span class="pub-num">#101</span></div>
+            <div class="pub-title">&ldquo;Enhancing octree-based context models for point cloud geometry compression with attention-based child node number prediction&rdquo;</div>
+            <div class="pub-authors">Chang Sun, <strong class="me">Hui Yuan</strong>#, Xiaolong Mao, Xin Lu, Raouf Hamzaoui</div>
+            <div class="pub-venue"><em>IEEE Signal Processing Letters, vol. 31, pp. 1835-1839, Jul. 2024</em> <a class="doi-link" href="https://doi.org/10.1109/LSP.2024.3426918" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="corr" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-corr" title="Corresponding Author (#)">Corr.</span><span class="pub-num">#102</span></div>
+            <div class="pub-title">&ldquo;OMR-NET: a two-stage octave multi-scale residual network for screen content image compression&rdquo;</div>
+            <div class="pub-authors">Shiqi Jiang, Ting Ren, Congrui Fu, Shuai Li, <strong class="me">Hui Yuan</strong>#</div>
+            <div class="pub-venue"><em>IEEE Signal Processing Letters, vol.31, pp. 1800 - 1804, Jun. 2024</em> <a class="doi-link" href="https://doi.org/10.1109/LSP.2024.3411917" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+          <li class="pub-item" data-role="coauthor" data-status="">
+            <div class="pub-meta-top"><span class="pub-num">#105</span></div>
+            <div class="pub-title">&ldquo;Aligned intra prediction and hyper scale decoder under multistage context model for JPEG AI&rdquo;</div>
+            <div class="pub-authors">Shuai Li, Yanbo Gao, Chuankun Li, <strong class="me">Hui Yuan</strong></div>
+            <div class="pub-venue"><em>IEEE Signal Processing Letters, vol. 31, pp. 1545-1549, May. 2024</em> <a class="doi-link" href="https://doi.org/10.1109/LSP.2024.3407597" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+        </ol>
+      </div>
+
+      <div class="year-group" data-year="2020">
+        <div class="year-heading"><span class="year-pill">2020</span><span class="year-count">1 paper</span></div>
+        <ol class="pub-list">
+
+          <li class="pub-item" data-role="coauthor" data-status="">
+            <div class="pub-meta-top"><span class="pub-num">#106</span></div>
+            <div class="pub-title">&ldquo;3D point cloud attribute compression via graph prediction&rdquo;</div>
+            <div class="pub-authors">S. Gu, J. Hou, H. Zeng, and <strong class="me">H. Yuan</strong></div>
+            <div class="pub-venue"><em>IEEE Signal Processing Letters, vol. 27, pp. 176-180, Jan. 2020</em></div>
+          </li>
+
+        </ol>
+      </div>
+
+      <div class="year-group" data-year="2018">
+        <div class="year-heading"><span class="year-pill">2018</span><span class="year-count">1 paper</span></div>
+        <ol class="pub-list">
+
+          <li class="pub-item" data-role="coauthor" data-status="">
+            <div class="pub-meta-top"><span class="pub-num">#107</span></div>
+            <div class="pub-title">&ldquo;Fine virtual view distortion estimation method for depth map coding&rdquo;</div>
+            <div class="pub-authors">Z. Zheng, J. Huo, B. Li, <strong class="me">H. Yuan</strong></div>
+            <div class="pub-venue"><em>IEEE Signal Processing Letters, vol.25, no.3, pp.417-421, Mar, 2018</em></div>
+          </li>
+
+        </ol>
+      </div>
+
+      <div class="year-group" data-year="2010">
+        <div class="year-heading"><span class="year-pill">2010</span><span class="year-count">1 paper</span></div>
+        <ol class="pub-list">
+
+          <li class="pub-item" data-role="first" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-first" title="First Author">1st</span><span class="pub-num">#103</span></div>
+            <div class="pub-title">&ldquo;Model based motion vector predictor for zoom motion&rdquo;</div>
+            <div class="pub-authors"><strong class="me">H. Yuan</strong>, Y. Chang, Z. Lu, Y. Ma</div>
+            <div class="pub-venue"><em>IEEE Signal Processing Letters, vol. 17, no. 9, pp.787-790, Sep. 2010</em> <a class="doi-link" href="https://doi.org/10.1109/LSP.2010.2055051" target="_blank" rel="noopener">DOI</a></div>
+          </li>
+
+        </ol>
+      </div>
+    </section>
+
+    <section id="standards" class="card archive-section" data-section="standards">
+      <div class="sec-head">
+        <div>
+          <h2>ISO/IEC MPEG &amp; JCT-3V Standardization Proposals</h2>
+          <p class="sec-sub">International standard contributions (G-PCC, V-PCC, AI-3DGC, AI-GC, MV-HEVC, Beyond VVC) &middot; <strong>72</strong> proposals (9 adopted, 11 entered EE, 1 entered CE)</p>
+        </div>
+        <div class="sec-count">72</div>
+      </div>
+
+      <div class="year-group" data-year="2026">
+        <div class="year-heading"><span class="year-pill">2026</span><span class="year-count">7 proposals</span></div>
+        <ol class="pub-list">
+
+          <li class="pub-item" data-role="mpeg" data-status="adopted">
+            <div class="pub-meta-top"><span class="badge badge-doc">m78340</span><span class="badge badge-adopted">Adopted</span><span class="pub-num">#1</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, X. Zhang, Z. Liu, M. Zhao and Z. Wang, &quot;[EE13.80] [Ges] A Rate Control Method for Trisoup Geometry Coding in Dynamic Point Clouds,&quot; in Proc. 156th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG), document m78340, Oct. 2026, Hangzhou.</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="ee">
+            <div class="pub-meta-top"><span class="badge badge-doc">m75472</span><span class="badge badge-ee">Entered EE5.7</span><span class="pub-num">#7</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, M. Zhao, P. Zhao and Z. Liu, &quot;[AI-GC][NewProposal] Kernel Map-based Attention for Motion Estimation,&quot; in Proc. 153th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG), document m75472, Jan. 2026, OnLine.</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m76993</span><span class="pub-num">#2</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, X. Zhang, Z. Liu, M. Zhao and Z. Wang, &quot;[EE13.80 Related] [Ges] [New] A Rate Control Method for Trisoup Geometry Coding in Dynamic Point Clouds,&quot; in Proc. 154th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG), document m76993, Apr. 2026, SantaEularia.</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m76665</span><span class="pub-num">#3</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, X. Zhang, M. Zhao, Z. Liu and Z. Wang, &quot;[E-GPCC][EE13.80-Test1] A Method for Attribute Only Rate Control in Dynamic Point Clouds,&quot; in Proc. 154th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG), document m76665, Apr. 2026, SantaEularia.</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m76667</span><span class="pub-num">#4</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, M. Zhao, P. Zhao and Z. Liu, &quot;[AI-GC][EE5.7]Report on Kernel Map-based Attention for Motion Estimation,&quot; in Proc. 154th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG), document m76667, Apr. 2026, SantaEularia.</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m75316</span><span class="pub-num">#5</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, X. Zhang, Z. Liu, M. Zhao and Z. Wang, &quot;[E-GPCC][EE13.80-Test1]A Method for Rate Control in Dynamic Point Clouds,&quot; in Proc. 153th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG), document m75316, Jan. 2026, OnLine.</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m75315</span><span class="pub-num">#6</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, Z. Liu, X. Zhang and M. Zhao, &quot;[Ges][EE13.70]Bug fix for face vertex in Trisoup,&quot; in Proc. 153th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG), document m75315, Jan. 2026, OnLine</div>
+          </li>
+
+        </ol>
+      </div>
+
+      <div class="year-group" data-year="2025">
+        <div class="year-heading"><span class="year-pill">2025</span><span class="year-count">15 proposals</span></div>
+        <ol class="pub-list">
+
+          <li class="pub-item" data-role="mpeg" data-status="adopted">
+            <div class="pub-meta-top"><span class="badge badge-doc">m72140</span><span class="badge badge-adopted">Adopted</span><span class="pub-num">#13</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, Z. Wang, and Y. Wei, “[G-PCC][EE13.75-Test1] Report on 420 chroma sampling for LT in TMC13,” in Proc. 150th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG), document m72140, Mar. 2025, Online</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="adopted">
+            <div class="pub-meta-top"><span class="badge badge-doc">m71235</span><span class="badge badge-adopted">Adopted</span><span class="pub-num">#20</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, Z. Liu, Z. Wang, Y. Wei, and L. Shen, “[G-PCC][New] Quantization function bug fix for encoding large-scale point clouds,” in Proc. 149th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG), document m71235, Jan. 2025, Geneva.</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="ee">
+            <div class="pub-meta-top"><span class="badge badge-doc">m72940</span><span class="badge badge-ee">Entered EE13.80</span><span class="pub-num">#10</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, X. Zhang, Z. Liu, Z. Wang, and Yuxuan Wei, “[E-GPCC][NEW]A Method for rate control in dynamic point clouds,” in Proc. 151th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG), document 72940, Jun. 2025, Daejeon.</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="ee">
+            <div class="pub-meta-top"><span class="badge badge-doc">m72938</span><span class="badge badge-ee">Entered EE13.2</span><span class="pub-num">#11</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, Y. Wei, Z. Wang, and Z. Liu, “[E-GPCC] [EE13.2-Test4] Improved resampling scheme for RAHT empty reference child node,” in Proc. 151th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG), document m72938, Jun. 2025, Daejeon</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="ee">
+            <div class="pub-meta-top"><span class="badge badge-doc">m72939</span><span class="badge badge-ee">Entered EE13.68</span><span class="pub-num">#12</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, Z. Liu, Y. Wei, and Z. Wang, “[G-PCC][EE13.68-test1]Report on Wiener filtering for TMC13,” in Proc. 151th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG), document m72939, Jun. 2025, Daejeon</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="ee">
+            <div class="pub-meta-top"><span class="badge badge-doc">m72143</span><span class="badge badge-ee">Entered EE13.2</span><span class="pub-num">#15</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, Y. Wei, Z. Wang, and Z. Liu, “[E-GPCC][NEW][EE13.2-related] Improved resampling scheme for RAHT empty reference child node,” in Proc. 150th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG), document m72143, Mar. 2025, Online</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="ee">
+            <div class="pub-meta-top"><span class="badge badge-doc">m72142</span><span class="badge badge-ee">Entered EE13.68</span><span class="pub-num">#16</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, Z. Liu, Y. Wei, and Z. Wang, “[G-PCC][EE13.68-related]Report on Wiener filtering for TMC13,” in Proc. 150th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG), document m72142, Mar. 2025, Online</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="ee">
+            <div class="pub-meta-top"><span class="badge badge-doc">m71237</span><span class="badge badge-ee">Entered EE13.75</span><span class="pub-num">#21</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, Z. Wang, and Y. Wei, “[G-PCC][EE13.69-related][New] A 420 chroma sampling for LT in TMC13,” in Proc. 149th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG), document m71237, Jan. 2025, Geneva.</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m74022</span><span class="pub-num">#8</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, Yuxuan Wei, Zehan Wang, “[E-GPCC] [EE13.2-Test3] Improved resampling scheme for RAHT empty reference child node,” in Proc. 152th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG), document 74022, Oct. 2025, Geneva.</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m74021</span><span class="pub-num">#9</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, Xingjian Zhang, Zhe Liu, Zehan Wang, and Yuxuan Wei, “[E-GPCC][NEW]A Method for Rate Control in Dynamic Point Clouds,” in Proc. 152th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG), document 74021, Oct. 2025, Geneva.</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m72141</span><span class="pub-num">#14</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, Z. Wang, and Y. Wei, “[G-PCC][EE13.75-related][new] A minor optimization for Last Component Prediction in LT,” in Proc. 150th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG), document m72141, Mar. 2025, Online.</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m71230</span><span class="pub-num">#17</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, Z. Wang, and Y. Wei, “[G-PCC][New] A cross-attribute intra-prediction method for RAHT,” in Proc. 149th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG), document m71230, Jan. 2025, Geneva.</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m71233</span><span class="pub-num">#18</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, Y. Wei, Z. Wang, and L. Shen, “[G-PCC][EE13.2-releated] Virtual reference frame construction for attribute inter RAHT prediction,” in Proc. 149th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG), document m71233, Jan. 2025, Geneva.</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m71234</span><span class="pub-num">#19</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, Y. Wei, and Z. Wang, “[G-PCC][EE13.2-releated] Additional reconstructed attribute information of the target node for inter RAHT attribute coding,” in Proc. 149th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG), document m71234, Jan. 2025, Geneva.</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m71238</span><span class="pub-num">#22</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, M. Zhao, Y. Wei, and Z. Wang, “[G-PCC][EE13.68-related]Report on Wiener filtering for TMC13,” in Proc. 149th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG), document m71238, Jan. 2025, Geneva.</div>
+          </li>
+
+        </ol>
+      </div>
+
+      <div class="year-group" data-year="2024">
+        <div class="year-heading"><span class="year-pill">2024</span><span class="year-count">16 proposals</span></div>
+        <ol class="pub-list">
+
+          <li class="pub-item" data-role="mpeg" data-status="ee">
+            <div class="pub-meta-top"><span class="badge badge-doc">m67901</span><span class="badge badge-ee">Entered EE13.68</span><span class="pub-num">#30</span></div>
+            <div class="pub-raw"><strong class="me">Hui Yuan</strong>, Yuxuan Wei, Zehan Wang, Jinrui Xing, Liquan Shen, and Ming Li, “[G-PCC][New] Morton code nearest neighbor search-based dynamic point cloud attribute Wiener filter,” in Proc. 146th ISO/IEC JTC 1/SC 29/WG 7 MPEG meeting, document m67901, Rennes, Apr. 2024.</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="ee">
+            <div class="pub-meta-top"><span class="badge badge-doc">m67902</span><span class="badge badge-ee">Entered EE13.60</span><span class="pub-num">#31</span></div>
+            <div class="pub-raw"><strong class="me">Hui Yuan</strong>, Zehan Wang, Yuxuan Wei, Liquan Shen, and Ming Li, “[G-PCC][New] Adaptive skip coding of RAHT coefficients for GeS-TM,” in Proc. 146th ISO/IEC JTC 1/SC 29/WG 7 MPEG meeting, document m67902, Rennes, Apr. 2024.</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="ee">
+            <div class="pub-meta-top"><span class="badge badge-doc">m67905</span><span class="badge badge-ee">Entered EE13.69</span><span class="pub-num">#33</span></div>
+            <div class="pub-raw"><strong class="me">Hui Yuan</strong>, Zehan Wang, Yuxuan Wei, Liquan Shen, and Ming Li, “[G-PCC][New] Truncated unary code-based prediction mode encoding method for Predictive Transform,” in Proc. 146th ISO/IEC JTC 1/SC 29/WG 7 MPEG meeting, document m67905, Rennes, Apr. 2024.</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m70014</span><span class="pub-num">#23</span></div>
+            <div class="pub-raw"><strong class="me">Hui Yuan</strong>, Zehan Wang, Yuxuan Wei, and Liquan Shen, “[G-PCC][EE13.68-related][New]Wiener filter on RAHT for GeS-TM,” in Proc. 147th ISO/IEC JTC 1/SC 29/WG 7 MPEG meeting, document m70014, Kemer, Nov. 2024.</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m70198</span><span class="pub-num">#24</span></div>
+            <div class="pub-raw"><strong class="me">Hui Yuan</strong>, Zehan Wang, Yuxuan Wei, and Liquan Shen, “[G-PCC][EE13.68-related][New]SAO filter on RAHT for GeS-TM,” in Proc. 147th ISO/IEC JTC 1/SC 29/WG 7 MPEG meeting, document m70198, Kemer, Nov. 2024.</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m70010</span><span class="pub-num">#25</span></div>
+            <div class="pub-raw"><strong class="me">Hui Yuan</strong>, Yuxuan Wei, Zehan Wang, and Liquan Shen, “EE13.68-test4-Report on Wiener filtering,” in Proc. 147th ISO/IEC JTC 1/SC 29/WG 7 MPEG meeting, document m70010 Kemer, Nov. 2024.</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m68494</span><span class="pub-num">#26</span></div>
+            <div class="pub-raw"><strong class="me">Hui Yuan</strong>, Zehan Wang, Yuxuan Wei, and Liquan Shen, “[G-PCC][EE13.60 Test7] Report on adaptive skip coding of RAHT coefficients for GeS-TM,” in Proc. 147th ISO/IEC JTC 1/SC 29/WG 7 MPEG meeting, document m68494, Sapporo, Jul. 2024.</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m68495</span><span class="pub-num">#27</span></div>
+            <div class="pub-raw"><strong class="me">Hui Yuan</strong>, Zehan Wang, Yuxuan Wei, and Liquan Shen, “[G-PCC][EE13.69 Test2] Report on truncated unary code-based prediction mode encoding method for Predictive Transform,” in Proc. 147th ISO/IEC JTC 1/SC 29/WG 7 MPEG meeting, document m68495, Sapporo, Jul. 2024.</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m68496</span><span class="pub-num">#28</span></div>
+            <div class="pub-raw"><strong class="me">Hui Yuan</strong>, Yuxuan Wei, Zehan Wang, and Liquan Shen, “[G-PCC][EE13.68] Report on Wiener filter,” in Proc. 147th ISO/IEC JTC 1/SC 29/WG 7 MPEG meeting, document m68496, Sapporo, Jul. 2024.</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m68824</span><span class="pub-num">#29</span></div>
+            <div class="pub-raw"><strong class="me">Hui Yuan</strong>, Zehan Wang, Yuxuan Wei, and Liquan Shen, “[G-PCC] [EE13.60-related] [New] Optimization of RAHT layer prediction mode structure,” in Proc. 147th ISO/IEC JTC 1/SC 29/WG 7 MPEG meeting, document m68824, Sapporo, Jul. 2024.</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m67904</span><span class="pub-num">#32</span></div>
+            <div class="pub-raw"><strong class="me">Hui Yuan</strong>, Zehan Wang, Yuxuan Wei, Liquan Shen, and Ming Li, “[G-PCC][New] A cross-attribute prediction method for luma-reflectance,” in Proc. 146th ISO/IEC JTC 1/SC 29/WG 7 MPEG meeting, document m67904, Rennes, Apr. 2024.</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m66178</span><span class="pub-num">#34</span></div>
+            <div class="pub-raw"><strong class="me">Hui Yuan</strong>, Xiaolong Mao, Ming Li, and Dan Zou, “[AI-3DGC] Harnessing multi-scale network for enhanced 3D point cloud attribute compression with geometry-assisted learning,” in Proc. 145th ISO/IEC JTC 1/SC 29/WG 7 MPEG meeting, document m66178, Online, Jan. 2024.</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m66179</span><span class="pub-num">#35</span></div>
+            <div class="pub-raw"><strong class="me">Hui Yuan</strong>, Zehan Wang, Yuxuan Wei, Tian Guo, Liquan Shen, and Ming Li, “[G-PCC][New] Skip coding scheme for RAHT transform coefficients,” in Proc. 145th ISO/IEC JTC 1/SC 29/WG 7 MPEG meeting, document m66179, Online, Jan. 2024.</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m66180</span><span class="pub-num">#36</span></div>
+            <div class="pub-raw"><strong class="me">Hui Yuan</strong>, Tian Guo, Ming Li, and Dan Zou, “[G-PCC] [New]Weighted-reflectance inter prediction for Lifting/Predicting transform,” in Proc. 145th ISO/IEC JTC 1/SC 29/WG 7 MPEG meeting, document m66180, Online, Jan. 2024.</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m66181</span><span class="pub-num">#37</span></div>
+            <div class="pub-raw"><strong class="me">Hui Yuan</strong>, Yuxuan Wei, Zehan Wang, Tian Guo, Liquan Shen, and Ming Li, “[G-PCC][New] RAHT rate-distortion optimization quantization parameter optimization scheme for point cloud reflectivity properties,” in Proc. 145th ISO/IEC JTC 1/SC 29/WG 7 MPEG meeting, document m66181, Online, Jan. 2024.</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m66184</span><span class="pub-num">#38</span></div>
+            <div class="pub-raw"><strong class="me">Hui Yuan</strong>, Chang Sun, Ming Li, and Dan Zou, “[AI-3DGC][New] Enhancing context models for point cloud geometry compression with context feature residuals,” in Proc. 145th ISO/IEC JTC 1/SC 29/WG 7 MPEG meeting, document m66184, Online, Jan. 2024.</div>
+          </li>
+
+        </ol>
+      </div>
+
+      <div class="year-group" data-year="2023">
+        <div class="year-heading"><span class="year-pill">2023</span><span class="year-count">4 proposals</span></div>
+        <ol class="pub-list">
+
+          <li class="pub-item" data-role="mpeg" data-status="adopted">
+            <div class="pub-meta-top"><span class="badge badge-doc">m62756</span><span class="badge badge-adopted">Adopted (Beyond VVC)</span><span class="pub-num">#72</span></div>
+            <div class="pub-raw">J. Huo, N. Qiu, H. Zhang, Y. Ma, F. Yang, and <strong class="me">H. Yuan</strong>, &quot;EE2-1.20h: Combination of EE2-1.14a, EE2-1.15a and EE2-1.16 for Intra TMP,&quot; in Proc. 142th ISO/IEC JTC 1/SC 29 meeting (MPEG), document m62756, Apr. 2023, Antalya.</div><div class="pub-extra">Associated paper: Junyan Huo, Yanzhuo Ma, Zhenyao Zhang, Hongli Zhang, <strong class="me">Hui Yuan</strong>, Shuai Wan, Fuzheng Yang, “Adaptive enhanced global intra prediction for efficient video coding in beyond VVC,” IEEE Transactions on Circuits and Systems for Video Technology, vol. 35, no. 6, pp. 6145-6157, Jun. 2025.</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="ce">
+            <div class="pub-meta-top"><span class="badge badge-doc">m62960</span><span class="badge badge-ee">Entered CE2.9</span><span class="pub-num">#40</span></div>
+            <div class="pub-raw"><strong class="me">Hui Yuan</strong>, Jinrui Xing, Tian Guo, Liquan Shen, and Ming Li, “[V-PCC][New] Description and improvement of Wiener filter-based quality enhancement for geometry video,” in Proc. 142th ISO/IEC JTC 1/SC 29/WG 7 MPEG meeting, document m62960, Antalya, Apr. 2023.</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m63961</span><span class="pub-num">#39</span></div>
+            <div class="pub-raw"><strong class="me">Hui Yuan</strong>, Jinrui Xing, Tian Guo, Liquan Shen, and Ming Li, “[V-PCC] [CE2.9] summary report of CE2.9 on representing filter parameters for Wiener filter-based quality enhancement of geometry video,” in Proc. 143th ISO/IEC JTC 1/SC 29/WG 7 MPEG meeting, document m63961, Geneva, Jul. 2023</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m61971</span><span class="pub-num">#41</span></div>
+            <div class="pub-raw"><strong class="me">Hui Yuan</strong>, Jinrui Xing, Tian Guo, and Ming Li, “[V-PCC][New] A Wiener filtering-based point cloud denoising method for V-PCC,” in Proc. 141th ISO/IEC JTC 1/SC 29/WG 7 MPEG meeting, document m61971, online, Jan. 2023.</div>
+          </li>
+
+        </ol>
+      </div>
+
+      <div class="year-group" data-year="2022">
+        <div class="year-heading"><span class="year-pill">2022</span><span class="year-count">6 proposals</span></div>
+        <ol class="pub-list">
+
+          <li class="pub-item" data-role="mpeg" data-status="ee">
+            <div class="pub-meta-top"><span class="badge badge-doc">m58588</span><span class="badge badge-ee">Entered EE13.55</span><span class="pub-num">#47</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, T. Guo, T. Wang, and M. Li, “[G-PCC] [Inter-EM] Experimental report about the number of points in pc_world_target,” in Proc. 137th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG), document m58588, Jan. 2022, Online.</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m60896</span><span class="pub-num">#42</span></div>
+            <div class="pub-raw"><strong class="me">Hui Yuan</strong>, Tian Guo, Tingting Wang, and Ming Li, “[G-PCC][New]Wiener filter-based refinement level quality enhancement for predictive transform,” in Proc. 141th ISO/IEC JTC 1/SC 29/WG 7 MPEG meeting, document m60896, Mainz, Oct. 2022.</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m59570</span><span class="pub-num">#43</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, J. Xing, T. Wang, and M. Li, “[G-PCC] [New] Description and improvement of Wiener Filter-based quality enhancement method,” in Proc. 138th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG), document m59570, Apr. 2022, Online.</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m59571</span><span class="pub-num">#44</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, T. Guo, T. Wang, and M. Li, “[G-PCC] [Inter-EM] [EE13.55 Test 1] Experimental report about the number of points in pc_world_target,” in Proc. 138th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG), document m59571, Apr. 2022, Online.</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m58586</span><span class="pub-num">#45</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, X. Wang, T. Wang, and M. Li, “[G-PCC][software] Bug fix on mismatch of text and software on parameter set coding,” in Proc. 137th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG), document m58586, Jan. 2022, Online.</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m58587</span><span class="pub-num">#46</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, J. Xing, T. Wang, and M. Li, “[G-PCC][New] An improved Wiener filter-based quality enhancement method for G-PCC,” in Proc. 137th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG), document m58587, Jan. 2022, Online.</div>
+          </li>
+
+        </ol>
+      </div>
+
+      <div class="year-group" data-year="2021">
+        <div class="year-heading"><span class="year-pill">2021</span><span class="year-count">12 proposals</span></div>
+        <ol class="pub-list">
+
+          <li class="pub-item" data-role="mpeg" data-status="adopted">
+            <div class="pub-meta-top"><span class="badge badge-doc">m56649</span><span class="badge badge-adopted">Adopted</span><span class="pub-num">#52</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, L. Wang, J. Sun, X. Wang, and M. Li, “[G-PCC] [software] TM13v12.0 bug fix,” in Proc. 134th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG), document M56649, Apr. 2021, Online</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="adopted">
+            <div class="pub-meta-top"><span class="badge badge-doc">m56650</span><span class="badge badge-adopted">Adopted</span><span class="pub-num">#53</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, X. Wang, G. Sun, L. Wang, and M. Li, “[G-PCC][EE13.49] Report on adaptive quantization for LoD attributes,” in Proc. 134th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG), document M56650, Apr. 2021, Online</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="adopted">
+            <div class="pub-meta-top"><span class="badge badge-doc">m55859</span><span class="badge badge-adopted">Adopted</span><span class="pub-num">#55</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, X. Wang, G. Sun, L. Wang, and M. Li, “[G-PCC][New] A progressive quantization for LoD-based attribute predicting transform coding,” in Proc. 133th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG), document M55859, Jan. 2021, Online</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m57975</span><span class="pub-num">#48</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, T. Wang, L. Shen, and M. Li, “[G-PCC] [Inter-EM] Graph filter-based fast global motion matching method for Inter-EM,” in Proc. 136th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG), document m57975, Oct. 2021, Online.</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m57109</span><span class="pub-num">#49</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, W. Wang, J. Xing, and M. Li, “[G-PCC][New] An deep learning based quality enhancement method for G-PCC codec,” in Proc. 135th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG), document M57109, Jul. 2021, Online.</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m57110</span><span class="pub-num">#50</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, J. Xing, T. Wang, and M. Li, “[G-PCC][New] Wiener filter-based attribute quality enhancement for G-PCC,” in Proc. 135th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG), document M57110, Jul. 2021, Online.</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m57111</span><span class="pub-num">#51</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, R. Hamzaoui, F. Neri, and S. Yang, “[V-PCC] [New] Model-based rate control for video-based point cloud compression,” in Proc. 135th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG), document M57111, Jul. 2021, Online.</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m56651</span><span class="pub-num">#54</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, L. Wang, J. Sun, X. Wang, and M. Li, “[G-PCC] [EE13.49] Report on: An intermittent ground truth residual preserving-based quantization for predictive transform,” in Proc. 134th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG), document M56651, Apr. 2021, Online</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m55860</span><span class="pub-num">#56</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, X. Wang, G. Sun, L. Wang, and M. Li, “[G-PCC][New] Adaptive quantization for LoD-based attribute predicting transform coding,” in Proc. 133th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG), document M55860, Jan. 2021, Online</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m55861</span><span class="pub-num">#57</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, X. Wang, G. Sun, L. Wang, and M. Li, “[G-PCC][EE13.42 related] Decouple parsing and attribute reconstruction in predicting transform through reconstructed geometry,” in Proc. 133th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG), document M55861, Jan. 2021, Online</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m55862</span><span class="pub-num">#58</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, L. Wang, J. Sun, X. Wang, and M. Li, “[G-PCC][New] An intermittent ground truth residual preserving-based quantization and reconstruction method for G-PCC predictive transform,” in Proc. 133th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG), document M55862, Jan. 2021, Online</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m55863</span><span class="pub-num">#59</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, L. Wang, J. Sun, X. Wang, and M. Li, “[G-PCC][New] kalman filter-based post-processing for 3D Point Cloud Compression System,” in Proc. 133th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG), document M55863, Jan. 2021, Online</div>
+          </li>
+
+        </ol>
+      </div>
+
+      <div class="year-group" data-year="2020">
+        <div class="year-heading"><span class="year-pill">2020</span><span class="year-count">6 proposals</span></div>
+        <ol class="pub-list">
+
+          <li class="pub-item" data-role="mpeg" data-status="adopted">
+            <div class="pub-meta-top"><span class="badge badge-doc">m55034</span><span class="badge badge-adopted">Adopted</span><span class="pub-num">#62</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, X. Wang, L. Wang, and M. Li, “A new rate distortion optimized prediction for the predictive transform of LoD-based 3D point cloud coding,” in Proc. 132th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG), document M55034, Oct. 2020, Online</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="adopted">
+            <div class="pub-meta-top"><span class="badge badge-doc">m55035</span><span class="badge badge-adopted">Adopted</span><span class="pub-num">#63</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, X. Wang, L. Wang, and M. Li, “A progressive quantization for LoD-based 3D point cloud compression,” in Proc. 132th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG), document M55035, Oct. 2020, Online</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m55032</span><span class="pub-num">#60</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, L. Wang, X. Wang, and M. Li, “Kalman filter-based prediction improvement for 3D point cloud compression,” in Proc. 132th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG), document M55032, Oct. 2020, Online</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m55033</span><span class="pub-num">#61</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, L. Wang, X. Wang, and M. Li, “Kalman filter-based post-processing for 3D point cloud compression system,” in Proc. 132th ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG), document M55033, Oct. 2020, Online</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m55036</span><span class="pub-num">#64</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, Q. Liu, and M. Li, “A quality assessment method for 3D point cloud compression,” in Proc. 132nd ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG), document M55036, Oct. 2020, Online</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m55037</span><span class="pub-num">#65</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, L. Zhou, D. Jiang, and M. Li, “A hybrid rate distortion optimization for both fidelity and semantic segmentation,” in Proc. 132nd ISO/IEC JTC 1/SC 29/WG 7 meeting (MPEG), document M55037, Oct. 2020, Online</div>
+          </li>
+
+        </ol>
+      </div>
+
+      <div class="year-group" data-year="2015">
+        <div class="year-heading"><span class="year-pill">2015</span><span class="year-count">2 proposals</span></div>
+        <ol class="pub-list">
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">JCT-3V K0023</span><span class="pub-num">#69</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, H. Yang, and J. Konieczny, “An inter-view bit allocation method for MV-HEVC,” in Proc. Joint Collaborative Team on 3D Video Coding Extensions of ITU-T SG16 WP3 and ISO/IEC JTC1/SC29/WG11, document JCT-3V K0023, Feb. 2015</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">JCT-3V K0024</span><span class="pub-num">#70</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, H. Yang, J. Konieczny, “A virtual view quality estimation method,” in Proc. Joint Collaborative Team on 3D Video Coding Extensions of ITU-T SG16 WP3 and ISO/IEC JTC1/SC29/WG11, document JCT-3V K0024, Feb. 2015</div>
+          </li>
+
+        </ol>
+      </div>
+
+      <div class="year-group" data-year="2010">
+        <div class="year-heading"><span class="year-pill">2010</span><span class="year-count">3 proposals</span></div>
+        <ol class="pub-list">
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="pub-num">#67</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, Y. Chang, M. Li, F. Yang, et al. “Distortion model of virtual views based on texture and depth compression,” in Proc. 91th ISO/IEC JTC1/SC29/WG11 meeting (MPEG), January 2010, Kyoto, Japan.</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m17190</span><span class="pub-num">#68</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, Y. Chang, M. Li, F. Yang, et al. “Model based optimal bit allocation between texture and depth,” in Proc. 91th ISO/IEC JTC1/SC29/WG11 meeting (MPEG), document M17190, January 2010, Kyoto, Japan.</div>
+          </li>
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m17316</span><span class="pub-num">#71</span></div>
+            <div class="pub-raw">X. Liu, Y. Chang, <strong class="me">H. Yuan</strong>, et al., “A depth estimation method for edge precision guarantee of synthesized view,” in Proc. 91th ISO/IEC JTC1/SC29/WG11 meeting (MPEG), document M17316, January 2010, Kyoto, Japan.</div>
+          </li>
+
+        </ol>
+      </div>
+
+      <div class="year-group" data-year="2009">
+        <div class="year-heading"><span class="year-pill">2009</span><span class="year-count">1 proposal</span></div>
+        <ol class="pub-list">
+
+          <li class="pub-item" data-role="mpeg" data-status="">
+            <div class="pub-meta-top"><span class="badge badge-doc">m16048</span><span class="pub-num">#66</span></div>
+            <div class="pub-raw"><strong class="me">H. Yuan</strong>, Y. Chang, H. Yang, X. Liu, et al. “Depth estimation improvement for depth discontinuity areas and temporal consistency preserving,” in Proc. 87th ISO/IEC JTC1/SC29/WG11 meeting (MPEG), document M16048, February 2009, Lausanne, Switzerland.</div>
+          </li>
+
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Hui Yuan (元辉) &middot; School of Control Science and Engineering, Shandong University &middot; Last updated Dec 2026
+  </footer>
+
+  <script>
+    (function () {
+      const searchBox = document.getElementById('searchBox');
+      const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+      const statusEl = document.getElementById('filterStatus');
+      const items = Array.from(document.querySelectorAll('.pub-item'));
+      const yearGroups = Array.from(document.querySelectorAll('.year-group'));
+      const sections = Array.from(document.querySelectorAll('.archive-section'));
+      let activeFilter = 'all';
+
+      function applyFilters() {
+        const q = (searchBox.value || '').trim().toLowerCase();
+        let visibleCount = 0;
+
+        items.forEach(item => {
+          const role = item.getAttribute('data-role') || '';
+          const status = item.getAttribute('data-status') || '';
+          let matchFilter = true;
+          if (activeFilter === 'corr') matchFilter = (role === 'corr');
+          else if (activeFilter === 'first') matchFilter = (role === 'first');
+          else if (activeFilter === 'adopted') matchFilter = (status === 'adopted');
+          else if (activeFilter === 'eece') matchFilter = (status === 'ee' || status === 'ce');
+
+          const matchQuery = !q || item.textContent.toLowerCase().includes(q);
+          const show = matchFilter && matchQuery;
+          item.classList.toggle('hidden', !show);
+          if (show) visibleCount++;
+        });
+
+        yearGroups.forEach(group => {
+          const hasVisible = group.querySelector('.pub-item:not(.hidden)') !== null;
+          group.style.display = hasVisible ? '' : 'none';
+        });
+
+        sections.forEach(sec => {
+          const hasVisible = sec.querySelector('.pub-item:not(.hidden)') !== null;
+          sec.style.display = hasVisible ? '' : 'none';
+        });
+
+        if (q || activeFilter !== 'all') {
+          statusEl.textContent = `Showing ${visibleCount} of ${items.length} entries.`;
+          statusEl.classList.add('visible');
+        } else {
+          statusEl.classList.remove('visible');
+        }
+      }
+
+      searchBox.addEventListener('input', applyFilters);
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeFilter = btn.getAttribute('data-filter');
+          applyFilters();
+        });
       });
-    });
-  });
-</script>
-
-<style>
-  /* Add basic styles */
-  .tab-content {
-    display: none;
-  }
-  .tab-content.active {
-    display: block;
-  }
-  .nav-side li.active a {
-    font-weight: bold;
-    color: #D60002; 
-  }
-</style>
-
-
-<footer id="underfooter">
-	<div class="container">
-		<div class="row">
-			
-			<div class="col-md-6 widget">
-				<div class="widget-body">
-					<p>Shandong University, Qianfoshan Campus, Lixia District, Jinan, Shandong Province, 250011, China</p>
-				</div>
-			</div>
-
-			<div class="col-md-6 widget">
-				<div class="widget-body">
-					<p class="text-right">
-						Copyright &copy; VIM LAB<br> 
-						Designer: <a href="https://github.com/ESRSchao" rel="designer">Yuanchao Yue</a> </p>
-				</div>
-			</div>
-
-		</div> <!-- /row of widgets -->
-	</div>
-</footer>
-
-
-
-
-<!-- JavaScript libs are placed at the end of the document so the pages load faster -->
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
-<script src="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/js/bootstrap.min.js"></script>
-<script src="assets/js/template.js"></script>
+    })();
+  </script>
 </body>
 </html>
