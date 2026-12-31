@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Research Archive of Hui Yuan (元辉), Professor at Shandong University: IEEE Transactions, Journals, Signal Processing Letters, and ISO/IEC MPEG standardization proposals.">
+  <meta name="description" content="Research Archive of Hui Yuan (元辉), Professor at Shandong University: IEEE Transactions, Journals, IEEE Letters, and ISO/IEC MPEG standardization proposals.">
   <title>Research Archive — Hui Yuan (元辉), Shandong University</title>
   <link rel="shortcut icon" href="assets/images/gt_favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -403,6 +403,81 @@
       .hero-banner h1 { font-size: 1.55rem; }
       .pub-num { margin-left: 0; }
     }
+
+    /* Collapsible sections & year groups */
+    details.sec-details > summary,
+    details.year-group > summary {
+      list-style: none;
+      cursor: pointer;
+      user-select: none;
+    }
+    details.sec-details > summary::-webkit-details-marker,
+    details.year-group > summary::-webkit-details-marker { display: none; }
+
+    details.sec-details:not([open]) > summary.sec-head {
+      border-bottom-color: transparent;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .sec-head {
+      align-items: center;
+    }
+    .sec-head > div:first-child { flex: 1 1 auto; }
+    .chev {
+      display: inline-flex;
+      width: 10px;
+      height: 10px;
+      border-right: 2px solid var(--accent);
+      border-bottom: 2px solid var(--accent);
+      transform: rotate(-45deg);
+      transition: transform 0.18s ease;
+      flex-shrink: 0;
+    }
+    details.sec-details[open] > summary .sec-chev,
+    details.year-group[open] > summary .yr-chev {
+      transform: rotate(45deg);
+    }
+    .sec-chev { margin-left: 8px; }
+    .yr-chev { width: 8px; height: 8px; border-color: var(--subtle); margin-right: 2px; }
+
+    details.year-group > summary.year-heading {
+      padding: 6px 8px;
+      margin: 0 0 8px;
+      border-radius: 8px;
+      transition: background 0.12s ease;
+    }
+    details.year-group > summary.year-heading:hover {
+      background: var(--accent-soft);
+    }
+    details.year-group:not([open]) > summary.year-heading {
+      margin-bottom: 0;
+    }
+    details.year-group {
+      margin-bottom: 14px;
+    }
+    details.year-group[open] {
+      margin-bottom: 22px;
+    }
+    .fold-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .fold-btn {
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .fold-btn:hover {
+      background: var(--accent-soft);
+      border-color: #cbd5e1;
+    }
   </style>
 </head>
 <body>
@@ -429,7 +504,7 @@
         </div>
         <div class="stat-box">
           <div class="stat-num">14</div>
-          <div class="stat-label">IEEE Signal Processing Letters (9 corr. <code>#</code>, 1 1st)</div>
+          <div class="stat-label">IEEE Letters (9 corr. <code>#</code>, 1 1st)</div>
         </div>
         <div class="stat-box">
           <div class="stat-num">72</div>
@@ -442,7 +517,7 @@
       </div>
       <div class="jump-bar">
         <a class="jump-pill" href="#ieee-trans">IEEE Transactions &amp; Journals (93)</a>
-        <a class="jump-pill" href="#ieee-spl">IEEE Signal Processing Letters (14)</a>
+        <a class="jump-pill" href="#ieee-spl">IEEE Letters (14)</a>
         <a class="jump-pill" href="#standards">MPEG &amp; JCT-3V Proposals (72)</a>
       </div>
       <p class="legend">Profiles: <a href="https://scholar.google.com/citations?user=u58FkyUAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a> &middot; <a href="https://dblp.org/pid/21/780-1" target="_blank" rel="noopener">DBLP</a> &middot; <a href="https://orcid.org/0000-0001-5212-3393" target="_blank" rel="noopener">ORCID</a> &middot; <a href="http://faculty.sdu.edu.cn/yuanhui/zh_CN/index.htm" target="_blank" rel="noopener">SDU Faculty Page</a></p>
@@ -457,21 +532,27 @@
         <button type="button" class="filter-btn" data-filter="adopted">MPEG Adopted</button>
         <button type="button" class="filter-btn" data-filter="eece">MPEG EE / CE</button>
       </div>
+      <div class="fold-actions" aria-label="Expand or collapse all sections">
+        <button type="button" id="expandAllBtn" class="fold-btn">Expand All</button>
+        <button type="button" id="collapseAllBtn" class="fold-btn">Collapse All</button>
+      </div>
       <div id="filterStatus" class="filter-status"></div>
     </div>
 
 
     <section id="ieee-trans" class="card archive-section" data-section="ieee-trans">
-      <div class="sec-head">
+      <details class="sec-details" open>
+        <summary class="sec-head">
         <div>
           <h2>IEEE Transactions &amp; Journals</h2>
           <p class="sec-sub">Selected peer-reviewed IEEE Transactions and flagship journals, grouped by year &middot; <strong>93</strong> papers (37 corr. <code>#</code>, 15 first-author)</p>
         </div>
         <div class="sec-count">93</div>
-      </div>
+      <span class="chev sec-chev" aria-hidden="true"></span></summary>
+        <div class="sec-body">
 
-      <div class="year-group" data-year="2027">
-        <div class="year-heading"><span class="year-pill">2027</span><span class="year-count">1 paper</span></div>
+      <details class="year-group" data-year="2027" open>
+        <summary class="year-heading"><span class="chev yr-chev" aria-hidden="true"></span><span class="year-pill">2027</span><span class="year-count">1 paper</span></summary>
         <ol class="pub-list">
 
           <li class="pub-item" data-role="corr" data-status="">
@@ -482,10 +563,11 @@
           </li>
 
         </ol>
-      </div>
+            </details>
 
-      <div class="year-group" data-year="2026">
-        <div class="year-heading"><span class="year-pill">2026</span><span class="year-count">22 papers</span></div>
+
+      <details class="year-group" data-year="2026" open>
+        <summary class="year-heading"><span class="chev yr-chev" aria-hidden="true"></span><span class="year-pill">2026</span><span class="year-count">22 papers</span></summary>
         <ol class="pub-list">
 
           <li class="pub-item" data-role="corr" data-status="">
@@ -643,10 +725,11 @@
           </li>
 
         </ol>
-      </div>
+            </details>
 
-      <div class="year-group" data-year="2025">
-        <div class="year-heading"><span class="year-pill">2025</span><span class="year-count">24 papers</span></div>
+
+      <details class="year-group" data-year="2025" open>
+        <summary class="year-heading"><span class="chev yr-chev" aria-hidden="true"></span><span class="year-pill">2025</span><span class="year-count">24 papers</span></summary>
         <ol class="pub-list">
 
           <li class="pub-item" data-role="corr" data-status="">
@@ -818,10 +901,11 @@
           </li>
 
         </ol>
-      </div>
+            </details>
 
-      <div class="year-group" data-year="2024">
-        <div class="year-heading"><span class="year-pill">2024</span><span class="year-count">8 papers</span></div>
+
+      <details class="year-group" data-year="2024" open>
+        <summary class="year-heading"><span class="chev yr-chev" aria-hidden="true"></span><span class="year-pill">2024</span><span class="year-count">8 papers</span></summary>
         <ol class="pub-list">
 
           <li class="pub-item" data-role="corr" data-status="">
@@ -881,10 +965,11 @@
           </li>
 
         </ol>
-      </div>
+            </details>
 
-      <div class="year-group" data-year="2023">
-        <div class="year-heading"><span class="year-pill">2023</span><span class="year-count">7 papers</span></div>
+
+      <details class="year-group" data-year="2023">
+        <summary class="year-heading"><span class="chev yr-chev" aria-hidden="true"></span><span class="year-pill">2023</span><span class="year-count">7 papers</span></summary>
         <ol class="pub-list">
 
           <li class="pub-item" data-role="corr" data-status="">
@@ -937,10 +1022,11 @@
           </li>
 
         </ol>
-      </div>
+            </details>
 
-      <div class="year-group" data-year="2022">
-        <div class="year-heading"><span class="year-pill">2022</span><span class="year-count">6 papers</span></div>
+
+      <details class="year-group" data-year="2022">
+        <summary class="year-heading"><span class="chev yr-chev" aria-hidden="true"></span><span class="year-pill">2022</span><span class="year-count">6 papers</span></summary>
         <ol class="pub-list">
 
           <li class="pub-item" data-role="corr" data-status="">
@@ -986,10 +1072,11 @@
           </li>
 
         </ol>
-      </div>
+            </details>
 
-      <div class="year-group" data-year="2021">
-        <div class="year-heading"><span class="year-pill">2021</span><span class="year-count">4 papers</span></div>
+
+      <details class="year-group" data-year="2021">
+        <summary class="year-heading"><span class="chev yr-chev" aria-hidden="true"></span><span class="year-pill">2021</span><span class="year-count">4 papers</span></summary>
         <ol class="pub-list">
 
           <li class="pub-item" data-role="corr" data-status="">
@@ -1021,10 +1108,11 @@
           </li>
 
         </ol>
-      </div>
+            </details>
 
-      <div class="year-group" data-year="2020">
-        <div class="year-heading"><span class="year-pill">2020</span><span class="year-count">4 papers</span></div>
+
+      <details class="year-group" data-year="2020">
+        <summary class="year-heading"><span class="chev yr-chev" aria-hidden="true"></span><span class="year-pill">2020</span><span class="year-count">4 papers</span></summary>
         <ol class="pub-list">
 
           <li class="pub-item" data-role="corr" data-status="">
@@ -1056,10 +1144,11 @@
           </li>
 
         </ol>
-      </div>
+            </details>
 
-      <div class="year-group" data-year="2018">
-        <div class="year-heading"><span class="year-pill">2018</span><span class="year-count">4 papers</span></div>
+
+      <details class="year-group" data-year="2018">
+        <summary class="year-heading"><span class="chev yr-chev" aria-hidden="true"></span><span class="year-pill">2018</span><span class="year-count">4 papers</span></summary>
         <ol class="pub-list">
 
           <li class="pub-item" data-role="first" data-status="">
@@ -1091,10 +1180,11 @@
           </li>
 
         </ol>
-      </div>
+            </details>
 
-      <div class="year-group" data-year="2017">
-        <div class="year-heading"><span class="year-pill">2017</span><span class="year-count">2 papers</span></div>
+
+      <details class="year-group" data-year="2017">
+        <summary class="year-heading"><span class="chev yr-chev" aria-hidden="true"></span><span class="year-pill">2017</span><span class="year-count">2 papers</span></summary>
         <ol class="pub-list">
 
           <li class="pub-item" data-role="first" data-status="">
@@ -1112,10 +1202,11 @@
           </li>
 
         </ol>
-      </div>
+            </details>
 
-      <div class="year-group" data-year="2016">
-        <div class="year-heading"><span class="year-pill">2016</span><span class="year-count">3 papers</span></div>
+
+      <details class="year-group" data-year="2016">
+        <summary class="year-heading"><span class="chev yr-chev" aria-hidden="true"></span><span class="year-pill">2016</span><span class="year-count">3 papers</span></summary>
         <ol class="pub-list">
 
           <li class="pub-item" data-role="first" data-status="">
@@ -1140,10 +1231,11 @@
           </li>
 
         </ol>
-      </div>
+            </details>
 
-      <div class="year-group" data-year="2015">
-        <div class="year-heading"><span class="year-pill">2015</span><span class="year-count">3 papers</span></div>
+
+      <details class="year-group" data-year="2015">
+        <summary class="year-heading"><span class="chev yr-chev" aria-hidden="true"></span><span class="year-pill">2015</span><span class="year-count">3 papers</span></summary>
         <ol class="pub-list">
 
           <li class="pub-item" data-role="first" data-status="">
@@ -1168,10 +1260,11 @@
           </li>
 
         </ol>
-      </div>
+            </details>
 
-      <div class="year-group" data-year="2014">
-        <div class="year-heading"><span class="year-pill">2014</span><span class="year-count">2 papers</span></div>
+
+      <details class="year-group" data-year="2014">
+        <summary class="year-heading"><span class="chev yr-chev" aria-hidden="true"></span><span class="year-pill">2014</span><span class="year-count">2 papers</span></summary>
         <ol class="pub-list">
 
           <li class="pub-item" data-role="first" data-status="">
@@ -1189,10 +1282,11 @@
           </li>
 
         </ol>
-      </div>
+            </details>
 
-      <div class="year-group" data-year="2012">
-        <div class="year-heading"><span class="year-pill">2012</span><span class="year-count">2 papers</span></div>
+
+      <details class="year-group" data-year="2012">
+        <summary class="year-heading"><span class="chev yr-chev" aria-hidden="true"></span><span class="year-pill">2012</span><span class="year-count">2 papers</span></summary>
         <ol class="pub-list">
 
           <li class="pub-item" data-role="first" data-status="">
@@ -1210,10 +1304,11 @@
           </li>
 
         </ol>
-      </div>
+            </details>
 
-      <div class="year-group" data-year="2011">
-        <div class="year-heading"><span class="year-pill">2011</span><span class="year-count">1 paper</span></div>
+
+      <details class="year-group" data-year="2011">
+        <summary class="year-heading"><span class="chev yr-chev" aria-hidden="true"></span><span class="year-pill">2011</span><span class="year-count">1 paper</span></summary>
         <ol class="pub-list">
 
           <li class="pub-item" data-role="first" data-status="">
@@ -1224,20 +1319,25 @@
           </li>
 
         </ol>
-      </div>
+            </details>
+
+            </div>
+      </details>
     </section>
 
     <section id="ieee-spl" class="card archive-section" data-section="ieee-spl">
-      <div class="sec-head">
+      <details class="sec-details" open>
+        <summary class="sec-head">
         <div>
-          <h2>IEEE Signal Processing Letters</h2>
-          <p class="sec-sub">Peer-reviewed IEEE Signal Processing Letters, grouped by year &middot; <strong>14</strong> papers (9 corr. <code>#</code>, 1 first-author)</p>
+          <h2>IEEE Letters</h2>
+          <p class="sec-sub">Peer-reviewed IEEE Letters, grouped by year &middot; <strong>14</strong> papers (9 corr. <code>#</code>, 1 first-author)</p>
         </div>
         <div class="sec-count">14</div>
-      </div>
+      <span class="chev sec-chev" aria-hidden="true"></span></summary>
+        <div class="sec-body">
 
-      <div class="year-group" data-year="2026">
-        <div class="year-heading"><span class="year-pill">2026</span><span class="year-count">4 papers</span></div>
+      <details class="year-group" data-year="2026" open>
+        <summary class="year-heading"><span class="chev yr-chev" aria-hidden="true"></span><span class="year-pill">2026</span><span class="year-count">4 papers</span></summary>
         <ol class="pub-list">
 
           <li class="pub-item" data-role="corr" data-status="">
@@ -1269,10 +1369,11 @@
           </li>
 
         </ol>
-      </div>
+            </details>
 
-      <div class="year-group" data-year="2025">
-        <div class="year-heading"><span class="year-pill">2025</span><span class="year-count">4 papers</span></div>
+
+      <details class="year-group" data-year="2025" open>
+        <summary class="year-heading"><span class="chev yr-chev" aria-hidden="true"></span><span class="year-pill">2025</span><span class="year-count">4 papers</span></summary>
         <ol class="pub-list">
 
           <li class="pub-item" data-role="corr" data-status="">
@@ -1304,10 +1405,11 @@
           </li>
 
         </ol>
-      </div>
+            </details>
 
-      <div class="year-group" data-year="2024">
-        <div class="year-heading"><span class="year-pill">2024</span><span class="year-count">3 papers</span></div>
+
+      <details class="year-group" data-year="2024" open>
+        <summary class="year-heading"><span class="chev yr-chev" aria-hidden="true"></span><span class="year-pill">2024</span><span class="year-count">3 papers</span></summary>
         <ol class="pub-list">
 
           <li class="pub-item" data-role="corr" data-status="">
@@ -1332,10 +1434,11 @@
           </li>
 
         </ol>
-      </div>
+            </details>
 
-      <div class="year-group" data-year="2020">
-        <div class="year-heading"><span class="year-pill">2020</span><span class="year-count">1 paper</span></div>
+
+      <details class="year-group" data-year="2020">
+        <summary class="year-heading"><span class="chev yr-chev" aria-hidden="true"></span><span class="year-pill">2020</span><span class="year-count">1 paper</span></summary>
         <ol class="pub-list">
 
           <li class="pub-item" data-role="coauthor" data-status="">
@@ -1346,10 +1449,11 @@
           </li>
 
         </ol>
-      </div>
+            </details>
 
-      <div class="year-group" data-year="2018">
-        <div class="year-heading"><span class="year-pill">2018</span><span class="year-count">1 paper</span></div>
+
+      <details class="year-group" data-year="2018">
+        <summary class="year-heading"><span class="chev yr-chev" aria-hidden="true"></span><span class="year-pill">2018</span><span class="year-count">1 paper</span></summary>
         <ol class="pub-list">
 
           <li class="pub-item" data-role="coauthor" data-status="">
@@ -1360,10 +1464,11 @@
           </li>
 
         </ol>
-      </div>
+            </details>
 
-      <div class="year-group" data-year="2010">
-        <div class="year-heading"><span class="year-pill">2010</span><span class="year-count">1 paper</span></div>
+
+      <details class="year-group" data-year="2010">
+        <summary class="year-heading"><span class="chev yr-chev" aria-hidden="true"></span><span class="year-pill">2010</span><span class="year-count">1 paper</span></summary>
         <ol class="pub-list">
 
           <li class="pub-item" data-role="first" data-status="">
@@ -1374,20 +1479,25 @@
           </li>
 
         </ol>
-      </div>
+            </details>
+
+            </div>
+      </details>
     </section>
 
     <section id="standards" class="card archive-section" data-section="standards">
-      <div class="sec-head">
+      <details class="sec-details" open>
+        <summary class="sec-head">
         <div>
           <h2>ISO/IEC MPEG &amp; JCT-3V Standardization Proposals</h2>
           <p class="sec-sub">International standard contributions (G-PCC, V-PCC, AI-3DGC, AI-GC, MV-HEVC, Beyond VVC) &middot; <strong>72</strong> proposals (9 adopted, 11 entered EE, 1 entered CE)</p>
         </div>
         <div class="sec-count">72</div>
-      </div>
+      <span class="chev sec-chev" aria-hidden="true"></span></summary>
+        <div class="sec-body">
 
-      <div class="year-group" data-year="2026">
-        <div class="year-heading"><span class="year-pill">2026</span><span class="year-count">7 proposals</span></div>
+      <details class="year-group" data-year="2026" open>
+        <summary class="year-heading"><span class="chev yr-chev" aria-hidden="true"></span><span class="year-pill">2026</span><span class="year-count">7 proposals</span></summary>
         <ol class="pub-list">
 
           <li class="pub-item" data-role="mpeg" data-status="adopted">
@@ -1426,10 +1536,11 @@
           </li>
 
         </ol>
-      </div>
+            </details>
 
-      <div class="year-group" data-year="2025">
-        <div class="year-heading"><span class="year-pill">2025</span><span class="year-count">15 proposals</span></div>
+
+      <details class="year-group" data-year="2025" open>
+        <summary class="year-heading"><span class="chev yr-chev" aria-hidden="true"></span><span class="year-pill">2025</span><span class="year-count">15 proposals</span></summary>
         <ol class="pub-list">
 
           <li class="pub-item" data-role="mpeg" data-status="adopted">
@@ -1508,10 +1619,11 @@
           </li>
 
         </ol>
-      </div>
+            </details>
 
-      <div class="year-group" data-year="2024">
-        <div class="year-heading"><span class="year-pill">2024</span><span class="year-count">16 proposals</span></div>
+
+      <details class="year-group" data-year="2024" open>
+        <summary class="year-heading"><span class="chev yr-chev" aria-hidden="true"></span><span class="year-pill">2024</span><span class="year-count">16 proposals</span></summary>
         <ol class="pub-list">
 
           <li class="pub-item" data-role="mpeg" data-status="ee">
@@ -1595,10 +1707,11 @@
           </li>
 
         </ol>
-      </div>
+            </details>
 
-      <div class="year-group" data-year="2023">
-        <div class="year-heading"><span class="year-pill">2023</span><span class="year-count">4 proposals</span></div>
+
+      <details class="year-group" data-year="2023">
+        <summary class="year-heading"><span class="chev yr-chev" aria-hidden="true"></span><span class="year-pill">2023</span><span class="year-count">4 proposals</span></summary>
         <ol class="pub-list">
 
           <li class="pub-item" data-role="mpeg" data-status="adopted">
@@ -1622,10 +1735,11 @@
           </li>
 
         </ol>
-      </div>
+            </details>
 
-      <div class="year-group" data-year="2022">
-        <div class="year-heading"><span class="year-pill">2022</span><span class="year-count">6 proposals</span></div>
+
+      <details class="year-group" data-year="2022">
+        <summary class="year-heading"><span class="chev yr-chev" aria-hidden="true"></span><span class="year-pill">2022</span><span class="year-count">6 proposals</span></summary>
         <ol class="pub-list">
 
           <li class="pub-item" data-role="mpeg" data-status="ee">
@@ -1659,10 +1773,11 @@
           </li>
 
         </ol>
-      </div>
+            </details>
 
-      <div class="year-group" data-year="2021">
-        <div class="year-heading"><span class="year-pill">2021</span><span class="year-count">12 proposals</span></div>
+
+      <details class="year-group" data-year="2021">
+        <summary class="year-heading"><span class="chev yr-chev" aria-hidden="true"></span><span class="year-pill">2021</span><span class="year-count">12 proposals</span></summary>
         <ol class="pub-list">
 
           <li class="pub-item" data-role="mpeg" data-status="adopted">
@@ -1726,10 +1841,11 @@
           </li>
 
         </ol>
-      </div>
+            </details>
 
-      <div class="year-group" data-year="2020">
-        <div class="year-heading"><span class="year-pill">2020</span><span class="year-count">6 proposals</span></div>
+
+      <details class="year-group" data-year="2020">
+        <summary class="year-heading"><span class="chev yr-chev" aria-hidden="true"></span><span class="year-pill">2020</span><span class="year-count">6 proposals</span></summary>
         <ol class="pub-list">
 
           <li class="pub-item" data-role="mpeg" data-status="adopted">
@@ -1763,10 +1879,11 @@
           </li>
 
         </ol>
-      </div>
+            </details>
 
-      <div class="year-group" data-year="2015">
-        <div class="year-heading"><span class="year-pill">2015</span><span class="year-count">2 proposals</span></div>
+
+      <details class="year-group" data-year="2015">
+        <summary class="year-heading"><span class="chev yr-chev" aria-hidden="true"></span><span class="year-pill">2015</span><span class="year-count">2 proposals</span></summary>
         <ol class="pub-list">
 
           <li class="pub-item" data-role="mpeg" data-status="">
@@ -1780,10 +1897,11 @@
           </li>
 
         </ol>
-      </div>
+            </details>
 
-      <div class="year-group" data-year="2010">
-        <div class="year-heading"><span class="year-pill">2010</span><span class="year-count">3 proposals</span></div>
+
+      <details class="year-group" data-year="2010">
+        <summary class="year-heading"><span class="chev yr-chev" aria-hidden="true"></span><span class="year-pill">2010</span><span class="year-count">3 proposals</span></summary>
         <ol class="pub-list">
 
           <li class="pub-item" data-role="mpeg" data-status="">
@@ -1802,10 +1920,11 @@
           </li>
 
         </ol>
-      </div>
+            </details>
 
-      <div class="year-group" data-year="2009">
-        <div class="year-heading"><span class="year-pill">2009</span><span class="year-count">1 proposal</span></div>
+
+      <details class="year-group" data-year="2009">
+        <summary class="year-heading"><span class="chev yr-chev" aria-hidden="true"></span><span class="year-pill">2009</span><span class="year-count">1 proposal</span></summary>
         <ol class="pub-list">
 
           <li class="pub-item" data-role="mpeg" data-status="">
@@ -1814,7 +1933,10 @@
           </li>
 
         </ol>
-      </div>
+            </details>
+
+            </div>
+      </details>
     </section>
   </main>
 
@@ -1826,14 +1948,24 @@
     (function () {
       const searchBox = document.getElementById('searchBox');
       const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+      const expandAllBtn = document.getElementById('expandAllBtn');
+      const collapseAllBtn = document.getElementById('collapseAllBtn');
       const statusEl = document.getElementById('filterStatus');
       const items = Array.from(document.querySelectorAll('.pub-item'));
-      const yearGroups = Array.from(document.querySelectorAll('.year-group'));
+      const yearGroups = Array.from(document.querySelectorAll('details.year-group'));
+      const secDetails = Array.from(document.querySelectorAll('details.sec-details'));
       const sections = Array.from(document.querySelectorAll('.archive-section'));
+      const jumpPills = Array.from(document.querySelectorAll('.jump-pill'));
       let activeFilter = 'all';
+
+      function setAllOpen(isOpen) {
+        secDetails.forEach(d => { d.open = isOpen; });
+        yearGroups.forEach(d => { d.open = isOpen; });
+      }
 
       function applyFilters() {
         const q = (searchBox.value || '').trim().toLowerCase();
+        const isFiltering = Boolean(q || activeFilter !== 'all');
         let visibleCount = 0;
 
         items.forEach(item => {
@@ -1854,14 +1986,21 @@
         yearGroups.forEach(group => {
           const hasVisible = group.querySelector('.pub-item:not(.hidden)') !== null;
           group.style.display = hasVisible ? '' : 'none';
+          if (isFiltering && hasVisible) {
+            group.open = true;
+          }
         });
 
         sections.forEach(sec => {
           const hasVisible = sec.querySelector('.pub-item:not(.hidden)') !== null;
           sec.style.display = hasVisible ? '' : 'none';
+          if (isFiltering && hasVisible) {
+            const d = sec.querySelector('details.sec-details');
+            if (d) d.open = true;
+          }
         });
 
-        if (q || activeFilter !== 'all') {
+        if (isFiltering) {
           statusEl.textContent = `Showing ${visibleCount} of ${items.length} entries.`;
           statusEl.classList.add('visible');
         } else {
@@ -1876,6 +2015,20 @@
           btn.classList.add('active');
           activeFilter = btn.getAttribute('data-filter');
           applyFilters();
+        });
+      });
+
+      expandAllBtn.addEventListener('click', () => setAllOpen(true));
+      collapseAllBtn.addEventListener('click', () => setAllOpen(false));
+
+      jumpPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          const id = (pill.getAttribute('href') || '').replace('#', '');
+          const sec = document.getElementById(id);
+          if (sec) {
+            const d = sec.querySelector('details.sec-details');
+            if (d) d.open = true;
+          }
         });
       });
     })();
