@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Teaching Archive of Hui Yuan (元辉), Professor at the School of Control Science and Engineering, Shandong University.">
+  <title>Teaching Archive — Hui Yuan (元辉), Shandong University</title>
+  <link rel="shortcut icon" href="assets/images/gt_favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fafbfc;
+      --surface: #ffffff;
+      --text: #1a202c;
+      --muted: #4a5568;
+      --subtle: #718096;
+      --accent: #1d3557;
+      --accent-soft: #eef3f8;
+      --border: #e2e8f0;
+      --radius: 10px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      line-height: 1.66;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .brand:hover { text-decoration: none; }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .nav-links a.active { font-weight: 600; }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    .hero-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 22px;
+    }
+    .hero-banner h1 {
+      font-family: var(--font-serif);
+      font-size: 1.95rem;
+      line-height: 1.25;
+      margin: 0 0 8px;
+      color: var(--accent);
+      letter-spacing: -0.015em;
+    }
+    .hero-banner p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--subtle);
+    }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--accent);
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+    .pill-link:hover {
+      background: var(--accent-soft);
+      border-color: #cbd5e1;
+      text-decoration: none;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px 30px;
+      margin-bottom: 22px;
+    }
+    .card h2 {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      margin: 0 0 16px;
+      color: var(--accent);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .course-card {
+      border: 1px solid #e6edf5;
+      border-radius: 12px;
+      padding: 20px;
+      background: #fcfdff;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .course-title {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+      line-height: 1.35;
+    }
+    .course-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #d5e1ee;
+    }
+    .badge-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: #f1f5f9;
+      color: #334155;
+      border-color: #cbd5e1;
+    }
+    .course-desc {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .program-item {
+      border: 1px solid #e6edf5;
+      border-radius: 12px;
+      padding: 20px;
+      background: #fcfdff;
+    }
+    .program-item h3 {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      margin: 6px 0 8px;
+      color: var(--text);
+    }
+    .program-item p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .info-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .info-list li + li { margin-top: 6px; }
+
+    footer {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 18px 20px 36px;
+      border-top: 1px solid var(--border);
+      color: var(--subtle);
+      font-size: 0.83rem;
+      text-align: center;
+    }
+
+    @media (max-width: 720px) {
+      .course-grid { grid-template-columns: 1fr; }
+      .hero-banner, .card { padding: 20px 18px; }
+      .hero-banner h1 { font-size: 1.55rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">Hui Yuan (元辉)</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="research-archive.html">Research Archive</a>
+        <a href="teaching.html" class="active">Teaching</a>
+        <a href="team.html">Team</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-banner">
+      <h1>Teaching Archive</h1>
+      <p>Courses and summer school programs offered by <strong>Hui Yuan (元辉)</strong>, Professor at the <a href="http://control.sdu.edu.cn/" target="_blank" rel="noopener">School of Control Science and Engineering</a>, <a href="https://www.sdu.edu.cn/" target="_blank" rel="noopener">Shandong University (SDU)</a>, Jinan, China.</p>
+      <div class="hero-meta">
+        <a class="pill-link" href="index.html">Back to Homepage</a>
+        <a class="pill-link" href="research-archive.html">Research Archive</a>
+        <a class="pill-link" href="mailto:huiyuan@sdu.edu.cn">huiyuan@sdu.edu.cn</a>
+      </div>
+    </section>
+
+    <section class="card" id="courses">
+      <h2>Courses</h2>
+      <div class="course-grid">
+        <article class="course-card">
+          <div class="course-meta">
+            <span class="badge">2021–2022 Spring Semester</span>
+            <span class="badge badge-code">sd01721720</span>
+          </div>
+          <h3 class="course-title">信号分析与处理</h3>
+          <p class="course-desc"><strong>Workload:</strong> 52 class hours / 3.0 credits</p>
+        </article>
+
+        <article class="course-card">
+          <div class="course-meta">
+            <span class="badge">2022–2023 Autumn Semester</span>
+            <span class="badge badge-code">LX014348</span>
+          </div>
+          <h3 class="course-title">Deep Learning for Image/Video Processing and Beyond</h3>
+          <p class="course-desc"><strong>Workload:</strong> 48 class hours / 3.0 credits &middot; English-taught graduate course featuring invited guest lectures (e.g., Dr. Xihua Sheng, The Hong Kong Polytechnic University).</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="card" id="summer-school">
+      <h2>Summer School Program</h2>
+      <div class="program-item">
+        <div class="course-meta">
+          <span class="badge">2026</span>
+          <span class="badge">Shandong University</span>
+        </div>
+        <h3>Deep Modeling of Multi-Dimensional Visual Information（《多维视觉信息的深度建模》）</h3>
+        <p>2026 Excellent Summer School Program at Shandong University, featuring Prof. Junhui Hou’s team (City University of Hong Kong).</p>
+      </div>
+    </section>
+
+    <section class="card" id="contact">
+      <h2>Campus &amp; Contact</h2>
+      <ul class="info-list">
+        <li><strong>Office / Campus:</strong> School of Control Science and Engineering, Shandong University, Qianfoshan Campus, Lixia District, Jinan, Shandong Province, 250011, China</li>
+        <li><strong>Email:</strong> <a href="mailto:huiyuan@sdu.edu.cn">huiyuan@sdu.edu.cn</a></li>
+        <li><strong>Profiles:</strong> <a href="http://faculty.sdu.edu.cn/yuanhui/zh_CN/index.htm" target="_blank" rel="noopener">SDU Faculty Page</a> &middot; <a href="https://scholar.google.com/citations?user=u58FkyUAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Hui Yuan (元辉) &middot; School of Control Science and Engineering, Shandong University &middot; Last updated Dec 2026
+  </footer>
+</body>
+</html>
