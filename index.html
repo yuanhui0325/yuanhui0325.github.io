@@ -178,7 +178,7 @@
 
     .metrics {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
       margin-bottom: 36px;
     }
@@ -414,6 +414,94 @@
       .grid-2 { grid-template-columns: 1fr; }
       .timeline li { grid-template-columns: 1fr; gap: 2px; }
     }
+
+    .hero-links-single {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .hero-links-single .pill-link {
+      padding: 5px 10px;
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+    @media (max-width: 720px) {
+      .hero-links-single {
+        flex-wrap: wrap;
+      }
+      .metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* Collapsible section modules & fold toolbar */
+    .fold-toolbar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin: -10px 0 18px;
+    }
+    .fold-btn {
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .fold-btn:hover {
+      background: var(--accent-soft);
+      border-color: #cbd5e1;
+    }
+    details.sec-toggle > summary {
+      list-style: none;
+      cursor: pointer;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 0 0 14px;
+      padding: 4px 8px 8px 6px;
+      border-bottom: 1.5px solid var(--border);
+      border-radius: 6px 6px 0 0;
+      transition: background 0.15s ease;
+    }
+    details.sec-toggle > summary::-webkit-details-marker {
+      display: none;
+    }
+    details.sec-toggle > summary:hover {
+      background: var(--accent-soft);
+    }
+    details.sec-toggle:not([open]) > summary {
+      margin-bottom: 0;
+    }
+    .sec-chev {
+      display: inline-flex;
+      width: 10px;
+      height: 10px;
+      border-right: 2px solid var(--accent);
+      border-bottom: 2px solid var(--accent);
+      transform: rotate(-45deg);
+      transition: transform 0.18s ease;
+      flex-shrink: 0;
+      margin-right: 2px;
+    }
+    details.sec-toggle[open] > summary .sec-chev {
+      transform: rotate(45deg);
+    }
+    section:has(details.sec-toggle:not([open])) {
+      margin-bottom: 20px;
+    }
   </style>
 </head>
 <body>
@@ -422,9 +510,9 @@
       <a class="brand" href="index.html">Hui Yuan (元辉)</a>
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#bio">Bio</a>
-        <a href="#research">Research</a>
         <a href="#awards">Awards</a>
-        <a href="research-archive.html">Research Archive</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
         <a href="#service">Service</a>
         <a href="#code">Code</a>
         <a href="#teaching">Teaching</a>
@@ -452,8 +540,8 @@
         <p class="hero-email">
           Email: <a href="mailto:huiyuan@sdu.edu.cn">huiyuan@sdu.edu.cn</a> &nbsp;/&nbsp; <a href="mailto:yuanhui0325@gmail.com">yuanhui0325@gmail.com</a>
         </p>
-        <div class="hero-links">
-          <a class="pill-link" href="http://faculty.sdu.edu.cn/yuanhui/zh_CN/index.htm" target="_blank" rel="noopener noreferrer">SDU Faculty Page (中文)</a>
+        <div class="hero-links hero-links-single">
+          <a class="pill-link" href="http://faculty.sdu.edu.cn/yuanhui/zh_CN/index.htm" target="_blank" rel="noopener noreferrer">SDU Faculty Page</a>
           <a class="pill-link" href="https://scholar.google.com/citations?user=u58FkyUAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
           <a class="pill-link" href="https://dblp.org/pid/21/780-1" target="_blank" rel="noopener noreferrer">DBLP</a>
           <a class="pill-link" href="https://github.com/yuanhui0325" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -476,10 +564,21 @@
         <strong>MPEG</strong>
         <span>Multiple technologies adopted (WG 4 / WG 7)</span>
       </div>
+      <div class="metric">
+        <strong>34</strong>
+        <span>US Patents (21 granted, 13 published)</span>
+      </div>
+    </div>
+
+    <div class="fold-toolbar" aria-label="Expand or collapse all sections">
+      <button type="button" id="expandAllBtn" class="fold-btn">Expand All</button>
+      <button type="button" id="collapseAllBtn" class="fold-btn">Collapse All</button>
     </div>
 
     <section id="bio">
-      <h2>Biography, Experience &amp; Education</h2>
+      <details class="sec-toggle" open>
+        <summary><span>Biography, Experience &amp; Education</span><span class="sec-chev" aria-hidden="true"></span></summary>
+        <div class="sec-body">
       <p>
         <strong>Hui Yuan (元辉)</strong> (Senior Member, IEEE; Fellow, IET) is a Professor and Ph.D. Supervisor at the School of Control Science and Engineering, Shandong University, Jinan, China. His research focuses on 3D visual media coding, processing, and communication (especially images, videos, and 3D point clouds), 3D Gaussian Splatting (3DGS) compression, KV Cache and visual token compression, and joint source-channel coding (JSCC) for spatial intelligence and embodied AI.
       </p>
@@ -501,10 +600,30 @@
         <li><span class="tl-date">2006.09 – 2011.03</span><span>Ph.D. in Communication and Information Systems, Xidian University, Xi’an, China</span></li>
         <li><span class="tl-date">2002.09 – 2006.06</span><span>B.E. in Telecommunication Engineering, Xidian University, Xi’an, China</span></li>
       </ul>
+        </div>
+      </details>
+    </section>
+
+    <section id="awards">
+      <details class="sec-toggle" open>
+        <summary><span>Selected Honors &amp; Awards</span><span class="sec-chev" aria-hidden="true"></span></summary>
+        <div class="sec-body">
+      <ul>
+        <li><strong>Clarivate Highly Cited Researcher</strong> (Cross-Field, 2025); <strong>Stanford / Elsevier World’s Top 2% Scientists</strong> (2025, 2026)</li>
+        <li><strong>IET Fellow</strong>; <strong>IEEE Senior Member</strong>; <strong>Marie Skłodowska-Curie Fellow</strong> (EU, 2019); <strong>Hong Kong Scholar</strong> (2012)</li>
+        <li><strong>National Science Fund for Excellent Young Scholars</strong> (NSFC 优青, 2022); <strong>Taishan Scholar</strong> (2020); <strong>Shandong Distinguished Young Scholars</strong> (2016)</li>
+        <li><strong>Second Prize</strong>, Shandong Provincial Natural Science Award (1/4, 2025)</li>
+        <li><strong>Second Prize</strong>, CSIG Natural Science Award (1/5, 2022)</li>
+        <li><strong>ISCAS 2025 MSA-TC Best Paper Award</strong></li>
+      </ul>
+        </div>
+      </details>
     </section>
 
     <section id="research">
-      <h2>Research Interests</h2>
+      <details class="sec-toggle" open>
+        <summary><span>Research Interests</span><span class="sec-chev" aria-hidden="true"></span></summary>
+        <div class="sec-body">
       <div class="grid-2">
         <div class="card">
           <h3>Video, Image &amp; 3D Point Cloud Coding</h3>
@@ -523,44 +642,42 @@
           <p>Joint source-channel coding (JSCC), cloud-edge feature coding, and robust 3D perception for autonomous and embodied systems.</p>
         </div>
       </div>
-    </section>
-
-    <section id="awards">
-      <h2>Selected Honors &amp; Awards</h2>
-      <ul>
-        <li><strong>Clarivate Highly Cited Researcher</strong> (Cross-Field, 2025); <strong>Stanford / Elsevier World’s Top 2% Scientists</strong> (2025, 2026)</li>
-        <li><strong>IET Fellow</strong>; <strong>IEEE Senior Member</strong>; <strong>Marie Skłodowska-Curie Fellow</strong> (EU, 2019); <strong>Hong Kong Scholar</strong> (2012)</li>
-        <li><strong>National Science Fund for Excellent Young Scholars</strong> (NSFC 优青, 2022); <strong>Taishan Scholar</strong> (2020); <strong>Shandong Distinguished Young Scholars</strong> (2016)</li>
-        <li><strong>Second Prize</strong>, Shandong Provincial Natural Science Award (1/4, 2025)</li>
-        <li><strong>Second Prize</strong>, CSIG Natural Science Award (1/5, 2022)</li>
-        <li><strong>ISCAS 2025 MSA-TC Best Paper Award</strong></li>
-      </ul>
+      <div class="link-row" style="margin-top: 14px;">
+        <a class="pill-link" href="research-archive.html" style="background: var(--accent); color: #fff; border-color: var(--accent);">Research Archive</a>
+      </div>
+        </div>
+      </details>
     </section>
 
     <section id="publications">
-      <h2>Publications</h2>
-      <p style="margin: 0 0 14px; color: var(--muted);">
-        Full lists of <strong>IEEE Transactions &amp; Journals (93)</strong>, <strong>IEEE Signal Processing Letters (14)</strong>, and <strong>ISO/IEC MPEG &amp; JCT-3V standardization proposals (72)</strong>—ordered by corresponding author (<code>#</code>) first within each year with DOI links and search/filtering—are available in the <a href="research-archive.html"><strong>Research Archive</strong></a>.
+      <details class="sec-toggle" open>
+        <summary><span>Publications</span><span class="sec-chev" aria-hidden="true"></span></summary>
+        <div class="sec-body">
+      <p style="margin: 0; color: var(--muted);">
+        Full lists of <strong>IEEE Transactions &amp; Journals (93)</strong>, <strong>IEEE Letters (14)</strong>, <strong>ISO/IEC MPEG &amp; JCT-3V standardization proposals (72)</strong>, and <strong>34 US patents (21 granted, 13 published applications)</strong>—with DOI/Google Patents links and search/filtering—are available in the <a href="research-archive.html"><strong>Research Archive</strong></a>.
       </p>
-      <div class="link-row">
-        <a class="pill-link" href="research-archive.html" style="background: var(--accent); color: #fff; border-color: var(--accent);">Research Archive</a>
-        <a class="pill-link" href="https://scholar.google.com/citations?user=u58FkyUAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-        <a class="pill-link" href="https://dblp.org/pid/21/780-1" target="_blank" rel="noopener noreferrer">DBLP</a>
-      </div>
+        </div>
+      </details>
     </section>
 
     <section id="service">
-      <h2>Professional Service</h2>
+      <details class="sec-toggle" open>
+        <summary><span>Professional Service</span><span class="sec-chev" aria-hidden="true"></span></summary>
+        <div class="sec-body">
       <ul>
         <li><strong>Associate Editor</strong>: <em>IEEE Transactions on Circuits and Systems for Video Technology</em> (since Jan. 2026), <em>IEEE Transactions on Image Processing</em> (since Jan. 2025), <em>IEEE Signal Processing Letters</em> (since Aug. 2025), <em>IEEE Transactions on Consumer Electronics</em> (since Jun. 2024), and <em>IET Image Processing</em> (since May 2023).</li>
         <li><strong>Young Editorial Board</strong>: <em>Machine Intelligence Research</em> (since Jan. 2026).</li>
         <li><strong>Technical Committees</strong>: Member of <strong>IEEE CASSoc VSPC TC</strong>, <strong>IEEE CTSoc AVS TC</strong> (Secretary of Nomination &amp; Election Subcommittee), <strong>IEEE SPSoc IVMSP TC</strong>, and <strong>APSIPA IVM TC</strong>.</li>
         <li><strong>Standardization</strong>: Active contributor to <strong>ISO/IEC JTC 1/SC 29 MPEG (WG 4 / WG 7)</strong> (multiple technologies adopted by international standards).</li>
       </ul>
+        </div>
+      </details>
     </section>
 
     <section id="code">
-      <h2>Selected Open-Source Repositories</h2>
+      <details class="sec-toggle" open>
+        <summary><span>Selected Open-Source Repositories</span><span class="sec-chev" aria-hidden="true"></span></summary>
+        <div class="sec-body">
       <div class="repo-grid">
         <div class="repo-card">
           <a class="repo-name" href="https://github.com/yuanhui0325/CSNet" target="_blank" rel="noopener noreferrer">CSNet</a>
@@ -595,10 +712,14 @@
           <span>Browse 50 public research repositories, datasets, and code releases on GitHub.</span>
         </div>
       </div>
+        </div>
+      </details>
     </section>
 
     <section id="teaching">
-      <h2>Teaching &amp; Summer School</h2>
+      <details class="sec-toggle" open>
+        <summary><span>Teaching &amp; Summer School</span><span class="sec-chev" aria-hidden="true"></span></summary>
+        <div class="sec-body">
       <ul>
         <li><strong>Graduate Course (English-taught)</strong>: <em>Deep Learning for Image/Video Processing and Beyond</em>, featuring invited guest lectures (e.g., Dr. Xihua Sheng, The Hong Kong Polytechnic University).</li>
         <li><strong>2026 Excellent Summer School Program (Shandong University)</strong>: <em>Deep Modeling of Multi-Dimensional Visual Information</em> (《多维视觉信息的深度建模》), featuring Prof. Junhui Hou’s team (City University of Hong Kong).</li>
@@ -606,10 +727,14 @@
       <p style="margin-top: 10px; font-size: 0.92rem; color: var(--muted);">
         More course details: <a href="teaching.html">Teaching Archive</a>
       </p>
+        </div>
+      </details>
     </section>
 
     <section id="students">
-      <h2>Prospective Students &amp; Openings</h2>
+      <details class="sec-toggle" open>
+        <summary><span>Prospective Students &amp; Openings</span><span class="sec-chev" aria-hidden="true"></span></summary>
+        <div class="sec-body">
       <div class="callout">
         <p>
           Our group welcomes self-motivated <strong>Postdoctoral Researchers</strong>, <strong>1–2 Ph.D. students/year</strong>, and <strong>2–4 Master’s students/year</strong> with backgrounds in Automation, Electronic &amp; Information Engineering, Computer Science, Artificial Intelligence, or related disciplines.
@@ -618,11 +743,65 @@
           Interested candidates are encouraged to send a CV and brief statement of research interests to <a href="mailto:huiyuan@sdu.edu.cn">huiyuan@sdu.edu.cn</a> or <a href="mailto:yuanhui0325@gmail.com">yuanhui0325@gmail.com</a>.
         </p>
       </div>
+        </div>
+      </details>
     </section>
   </main>
 
   <footer>
     &copy; 2026 Hui Yuan (元辉) &middot; School of Control Science and Engineering, Shandong University &middot; Last updated Dec 2026
   </footer>
+  <script>
+    (function () {
+      const toggles = Array.from(document.querySelectorAll('details.sec-toggle'));
+      const expandAllBtn = document.getElementById('expandAllBtn');
+      const collapseAllBtn = document.getElementById('collapseAllBtn');
+
+      if (expandAllBtn) {
+        expandAllBtn.addEventListener('click', () => {
+          toggles.forEach(d => { d.open = true; });
+        });
+      }
+      if (collapseAllBtn) {
+        collapseAllBtn.addEventListener('click', () => {
+          toggles.forEach(d => { d.open = false; });
+        });
+      }
+
+      function expandAndScroll(hash, smooth) {
+        if (!hash || hash === '#') return;
+        const target = document.getElementById(hash.slice(1));
+        if (!target) return;
+        const detail = target.matches('details.sec-toggle')
+          ? target
+          : target.querySelector('details.sec-toggle') || target.closest('details.sec-toggle');
+        if (detail && !detail.open) {
+          detail.open = true;
+        }
+        requestAnimationFrame(() => {
+          target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+        });
+      }
+
+      document.querySelectorAll('a[href^="#"]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          const href = link.getAttribute('href');
+          if (!href || href === '#') return;
+          const target = document.getElementById(href.slice(1));
+          if (!target) return;
+          e.preventDefault();
+          if (window.location.hash !== href) {
+            history.pushState(null, '', href);
+          }
+          expandAndScroll(href, true);
+        });
+      });
+
+      window.addEventListener('hashchange', () => expandAndScroll(window.location.hash, true));
+      if (window.location.hash) {
+        expandAndScroll(window.location.hash, false);
+      }
+    })();
+  </script>
 </body>
 </html>
