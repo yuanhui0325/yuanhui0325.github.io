@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Research Archive of Hui Yuan (元辉), Professor at Shandong University: IEEE Transactions, Journals, IEEE Letters, and ISO/IEC MPEG standardization proposals.">
+  <meta name="description" content="Research Archive of Hui Yuan (元辉), Professor at Shandong University: IEEE Transactions, Journals, IEEE Letters, ISO/IEC MPEG standardization proposals, and US Patents.">
   <title>Research Archive — Hui Yuan (元辉), Shandong University</title>
   <link rel="shortcut icon" href="assets/images/gt_favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -118,7 +118,7 @@
 
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 12px;
       margin-bottom: 18px;
     }
@@ -496,7 +496,7 @@
   <main class="container">
     <section class="hero-banner">
       <h1>Research Archive</h1>
-      <p>Archive of peer-reviewed <strong>IEEE Transactions, Journals, Signal Processing Letters</strong>, and <strong>ISO/IEC MPEG &amp; JCT-3V</strong> standardization contributions by <strong>Hui Yuan (元辉)</strong>, School of Control Science and Engineering, Shandong University. Within each year, publications are ordered by <strong>Corresponding Author (<code>#</code>) &rarr; First Author &rarr; Co-authored</strong>.</p>
+      <p>Archive of peer-reviewed <strong>IEEE Transactions, Journals, Signal Processing Letters</strong>, and <strong>ISO/IEC MPEG &amp; JCT-3V</strong> standardization contributions, and <strong>US Patents</strong> by <strong>Hui Yuan (元辉)</strong>, School of Control Science and Engineering, Shandong University. Within each year, publications are ordered by <strong>Corresponding Author (<code>#</code>) &rarr; First Author &rarr; Co-authored</strong>.</p>
       <div class="stats-grid">
         <div class="stat-box">
           <div class="stat-num">93</div>
@@ -514,23 +514,30 @@
           <div class="stat-num">9</div>
           <div class="stat-label">Adopted Standard Proposals</div>
         </div>
+        <div class="stat-box">
+          <div class="stat-num">34</div>
+          <div class="stat-label">US Patents (21 granted, 13 published)</div>
+        </div>
       </div>
       <div class="jump-bar">
         <a class="jump-pill" href="#ieee-trans">IEEE Transactions &amp; Journals (93)</a>
         <a class="jump-pill" href="#ieee-spl">IEEE Letters (14)</a>
         <a class="jump-pill" href="#standards">MPEG &amp; JCT-3V Proposals (72)</a>
+        <a class="jump-pill" href="#us-patents">US Patents (34)</a>
       </div>
       <p class="legend">Profiles: <a href="https://scholar.google.com/citations?user=u58FkyUAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a> &middot; <a href="https://dblp.org/pid/21/780-1" target="_blank" rel="noopener">DBLP</a> &middot; <a href="https://orcid.org/0000-0001-5212-3393" target="_blank" rel="noopener">ORCID</a> &middot; <a href="http://faculty.sdu.edu.cn/yuanhui/zh_CN/index.htm" target="_blank" rel="noopener">SDU Faculty Page</a></p>
     </section>
 
     <div class="toolbar" role="search" aria-label="Filter research archive">
-      <input id="searchBox" class="search-input" type="search" placeholder="Filter by title, author, journal, or MPEG document ID (e.g. m78340)..." autocomplete="off">
+      <input id="searchBox" class="search-input" type="search" placeholder="Filter by title, author, journal, MPEG doc ID (e.g. m78340), or US patent (e.g. US12762749B2)..." autocomplete="off">
       <div class="filter-group" role="group" aria-label="Quick filters">
         <button type="button" class="filter-btn active" data-filter="all">All</button>
         <button type="button" class="filter-btn" data-filter="corr">Corr. Author (#)</button>
         <button type="button" class="filter-btn" data-filter="first">First Author</button>
         <button type="button" class="filter-btn" data-filter="adopted">MPEG Adopted</button>
         <button type="button" class="filter-btn" data-filter="eece">MPEG EE / CE</button>
+        <button type="button" class="filter-btn" data-filter="uspatents">US Patents</button>
+        <button type="button" class="filter-btn" data-filter="usgranted">US Granted</button>
       </div>
       <div class="fold-actions" aria-label="Expand or collapse all sections">
         <button type="button" id="expandAllBtn" class="fold-btn">Expand All</button>
@@ -1938,6 +1945,273 @@
             </div>
       </details>
     </section>
+
+    <section id="us-patents" class="card archive-section" data-section="us-patents">
+      <details class="sec-details" open>
+        <summary class="sec-head">
+          <div>
+            <h2>US Patents</h2>
+            <p class="sec-sub">United States patents and published patent applications &middot; <strong>34</strong> total (21 granted, 13 published applications)</p>
+          </div>
+          <div class="sec-count">34</div>
+          <span class="chev sec-chev" aria-hidden="true"></span>
+        </summary>
+        <div class="sec-body">
+
+        <details class="year-group" data-year="granted" open>
+          <summary class="year-heading"><span class="chev yr-chev" aria-hidden="true"></span><span class="year-pill">Granted US Patents</span><span class="year-count">21 patents</span></summary>
+          <ol class="pub-list">
+
+            <li class="pub-item" data-role="uspatent" data-status="granted">
+              <div class="pub-meta-top"><span class="badge badge-doc">US12832346</span><span class="badge badge-adopted">Granted</span><span class="pub-num">#1</span></div>
+              <div class="pub-title">Point cloud decoding method, point cloud encoding method, and point cloud decoding device</div>
+              <div class="pub-authors"><strong class="me">Hui Yuan</strong>, Weiwei Wang, Tingting Wang, Ming Li</div>
+              <div class="pub-venue">US Patent <em>US12832346</em>, Dec. 15, 2026. <a class="doi-link" href="https://patents.google.com/patent/US12832346/en" target="_blank" rel="noopener">Google Patents</a></div>
+            </li>
+
+            <li class="pub-item" data-role="uspatent" data-status="granted">
+              <div class="pub-meta-top"><span class="badge badge-doc">US12762749B2</span><span class="badge badge-adopted">Granted</span><span class="pub-num">#2</span></div>
+              <div class="pub-title">Point cloud processing method, decoder and storage medium</div>
+              <div class="pub-authors"><strong class="me">Hui Yuan</strong>, Hao Liu, Tingting Wang, Ming Li</div>
+              <div class="pub-venue">US Patent <em>US12762749B2</em>, Oct. 13, 2026. <a class="doi-link" href="https://patents.google.com/patent/US12762749B2/en" target="_blank" rel="noopener">Google Patents</a></div>
+            </li>
+
+            <li class="pub-item" data-role="uspatent" data-status="granted">
+              <div class="pub-meta-top"><span class="badge badge-doc">US12684126B2</span><span class="badge badge-adopted">Granted</span><span class="pub-num">#3</span></div>
+              <div class="pub-title">Point cloud encoding method and decoding method, and encoder and decoder</div>
+              <div class="pub-authors"><strong class="me">Hui Yuan</strong>, Xiaohui Wang, Lu Wang, Qi Liu, Ming Li</div>
+              <div class="pub-venue">US Patent <em>US12684126B2</em>, Jul. 14, 2026. <a class="doi-link" href="https://patents.google.com/patent/US12684126B2/en" target="_blank" rel="noopener">Google Patents</a></div>
+            </li>
+
+            <li class="pub-item" data-role="uspatent" data-status="granted">
+              <div class="pub-meta-top"><span class="badge badge-doc">US12671826B2</span><span class="badge badge-adopted">Granted</span><span class="pub-num">#4</span></div>
+              <div class="pub-title">Point cloud encoding and decoding methods, encoder, decoder, and computer storage medium</div>
+              <div class="pub-authors"><strong class="me">Hui Yuan</strong>, Xiaohui Wang, Lu Wang, Qi Liu</div>
+              <div class="pub-venue">US Patent <em>US12671826B2</em>, Jun. 30, 2026. <a class="doi-link" href="https://patents.google.com/patent/US12671826B2/en" target="_blank" rel="noopener">Google Patents</a></div>
+            </li>
+
+            <li class="pub-item" data-role="uspatent" data-status="granted">
+              <div class="pub-meta-top"><span class="badge badge-doc">US12634432B2</span><span class="badge badge-adopted">Granted</span><span class="pub-num">#5</span></div>
+              <div class="pub-title">Picture prediction method, encoder, decoder, and computer storage medium</div>
+              <div class="pub-authors"><strong class="me">Hui Yuan</strong>, Yao Liu, Ye Yang, Ming Li</div>
+              <div class="pub-venue">US Patent <em>US12634432B2</em>, May 19, 2026. <a class="doi-link" href="https://patents.google.com/patent/US12634432B2/en" target="_blank" rel="noopener">Google Patents</a></div>
+            </li>
+
+            <li class="pub-item" data-role="uspatent" data-status="granted">
+              <div class="pub-meta-top"><span class="badge badge-doc">US12581087B2</span><span class="badge badge-adopted">Granted</span><span class="pub-num">#6</span></div>
+              <div class="pub-title">Encoding method, decoding method, bitstream, encoder, decoder and storage medium</div>
+              <div class="pub-authors"><strong class="me">Hui Yuan</strong>, Dongran JIANG, Yanhan CHU, Ye Yang, and Ming Li</div>
+              <div class="pub-venue">US Patent <em>US12581087B2</em>, Mar. 17, 2026. <a class="doi-link" href="https://patents.google.com/patent/US12581087B2/en" target="_blank" rel="noopener">Google Patents</a></div>
+            </li>
+
+            <li class="pub-item" data-role="uspatent" data-status="granted">
+              <div class="pub-meta-top"><span class="badge badge-doc">US12536704B2</span><span class="badge badge-adopted">Granted</span><span class="pub-num">#7</span></div>
+              <div class="pub-title">Light field image processing method, light field image encoder and decoder, and storage medium</div>
+              <div class="pub-authors"><strong class="me">Hui Yuan</strong>, Congrui FU, and Ming Li</div>
+              <div class="pub-venue">US Patent <em>US12536704B2</em>, Jan. 27, 2026. <a class="doi-link" href="https://patents.google.com/patent/US12536704B2/en" target="_blank" rel="noopener">Google Patents</a></div>
+            </li>
+
+            <li class="pub-item" data-role="uspatent" data-status="granted">
+              <div class="pub-meta-top"><span class="badge badge-doc">US12530812B2</span><span class="badge badge-adopted">Granted</span><span class="pub-num">#8</span></div>
+              <div class="pub-title">Point cloud encoding and decoding method and decoder</div>
+              <div class="pub-authors"><strong class="me">Hui Yuan</strong>, Jinrui XING, Tingting Wang, and Ming Li</div>
+              <div class="pub-venue">US Patent <em>US12530812B2</em>, Jan. 20, 2026. <a class="doi-link" href="https://patents.google.com/patent/US12530812B2/en" target="_blank" rel="noopener">Google Patents</a></div>
+            </li>
+
+            <li class="pub-item" data-role="uspatent" data-status="granted">
+              <div class="pub-meta-top"><span class="badge badge-doc">US12518434B2</span><span class="badge badge-adopted">Granted</span><span class="pub-num">#9</span></div>
+              <div class="pub-title">Point cloud decoding method, point cloud encoding method, and decoder</div>
+              <div class="pub-authors"><strong class="me">Hui Yuan</strong>, Xiaohui Wang, Lu Wang, and Qi Liu</div>
+              <div class="pub-venue">US Patent <em>US12518434B2</em>, Jan. 6, 2026. <a class="doi-link" href="https://patents.google.com/patent/US12518434B2/en" target="_blank" rel="noopener">Google Patents</a></div>
+            </li>
+
+            <li class="pub-item" data-role="uspatent" data-status="granted">
+              <div class="pub-meta-top"><span class="badge badge-doc">US12518430B2</span><span class="badge badge-adopted">Granted</span><span class="pub-num">#10</span></div>
+              <div class="pub-title">Point cloud encoding and decoding method and decoder</div>
+              <div class="pub-authors"><strong class="me">Hui Yuan</strong>, Lu Wang, Ming Li, and Xiaohui Wang</div>
+              <div class="pub-venue">US Patent <em>US12518430B2</em>, Jan. 6, 2026. <a class="doi-link" href="https://patents.google.com/patent/US12518430B2/en" target="_blank" rel="noopener">Google Patents</a></div>
+            </li>
+
+            <li class="pub-item" data-role="uspatent" data-status="granted">
+              <div class="pub-meta-top"><span class="badge badge-doc">US12511791B2</span><span class="badge badge-adopted">Granted</span><span class="pub-num">#11</span></div>
+              <div class="pub-title">Point cloud decoding and encoding method, and decoder, encoder and encoding and decoding system</div>
+              <div class="pub-authors"><strong class="me">Hui Yuan</strong>, Ming Li, Qi Liu, Lu Wang, and Xiaohui Wang</div>
+              <div class="pub-venue">US Patent <em>US12511791B2</em>, Dec. 30, 2025. <a class="doi-link" href="https://patents.google.com/patent/US12511791B2/en" target="_blank" rel="noopener">Google Patents</a></div>
+            </li>
+
+            <li class="pub-item" data-role="uspatent" data-status="granted">
+              <div class="pub-meta-top"><span class="badge badge-doc">US12482143B2</span><span class="badge badge-adopted">Granted</span><span class="pub-num">#12</span></div>
+              <div class="pub-title">Point cloud encoding method and system, point cloud decoding method and system, point cloud encoder, and point cloud decoder</div>
+              <div class="pub-authors"><strong class="me">Hui Yuan</strong>, Xiaohui Wang, Lu Wang, Qi Liu, and Ming Li</div>
+              <div class="pub-venue">US Patent <em>US12482143B2</em>, Nov. 25, 2025. <a class="doi-link" href="https://patents.google.com/patent/US12482143B2/en" target="_blank" rel="noopener">Google Patents</a></div>
+            </li>
+
+            <li class="pub-item" data-role="uspatent" data-status="granted">
+              <div class="pub-meta-top"><span class="badge badge-doc">US12452434B2</span><span class="badge badge-adopted">Granted</span><span class="pub-num">#13</span></div>
+              <div class="pub-title">Encoding method, decoding method, encoder, decoder and storage medium</div>
+              <div class="pub-authors"><strong class="me">Hui Yuan</strong>, Ye Yang, Yao Liu, and Ming Li</div>
+              <div class="pub-venue">US Patent <em>US12452434B2</em>, Oct. 21, 2025. <a class="doi-link" href="https://patents.google.com/patent/US12452434B2/en" target="_blank" rel="noopener">Google Patents</a></div>
+            </li>
+
+            <li class="pub-item" data-role="uspatent" data-status="granted">
+              <div class="pub-meta-top"><span class="badge badge-doc">US12339405B1</span><span class="badge badge-adopted">Granted</span><span class="pub-num">#14</span></div>
+              <div class="pub-title">Lidar-camera online calibration method and system based on reflectance map</div>
+              <div class="pub-authors"><strong class="me">Hui Yuan</strong>, Yuanchao Yue, Qinglong Miao, Hongji XU and Qi Jiang</div>
+              <div class="pub-venue">US Patent <em>US12339405B1</em>, Jun. 24, 2025. <a class="doi-link" href="https://patents.google.com/patent/US12339405B1/en" target="_blank" rel="noopener">Google Patents</a></div>
+            </li>
+
+            <li class="pub-item" data-role="uspatent" data-status="granted">
+              <div class="pub-meta-top"><span class="badge badge-doc">US12289450B2</span><span class="badge badge-adopted">Granted</span><span class="pub-num">#15</span></div>
+              <div class="pub-title">Point cloud encoding and decoding method and system, and point cloud encoder and point cloud decoder</div>
+              <div class="pub-authors"><strong class="me">Hui Yuan</strong>, Xiaohui Wang, Ming Li, Lu Wang, and Qi Liu</div>
+              <div class="pub-venue">US Patent <em>US12289450B2</em>, Apr. 29, 2025. <a class="doi-link" href="https://patents.google.com/patent/US12289450B2/en" target="_blank" rel="noopener">Google Patents</a></div>
+            </li>
+
+            <li class="pub-item" data-role="uspatent" data-status="granted">
+              <div class="pub-meta-top"><span class="badge badge-doc">US12225197B2</span><span class="badge badge-adopted">Granted</span><span class="pub-num">#16</span></div>
+              <div class="pub-title">Point cloud coding method, point cloud decoding method, and relevant apparatuses</div>
+              <div class="pub-authors"><strong class="me">Hui Yuan</strong>, Xiaohui Wang, Ming Li, Lu Wang, and Qi Liu</div>
+              <div class="pub-venue">US Patent <em>US12225197B2</em>, Feb. 11, 2025. <a class="doi-link" href="https://patents.google.com/patent/US12225197B2/en" target="_blank" rel="noopener">Google Patents</a></div>
+            </li>
+
+            <li class="pub-item" data-role="uspatent" data-status="granted">
+              <div class="pub-meta-top"><span class="badge badge-doc">US12219141B2</span><span class="badge badge-adopted">Granted</span><span class="pub-num">#17</span></div>
+              <div class="pub-title">Point cloud encoding method and decoding method, and encoder and decoder</div>
+              <div class="pub-authors"><strong class="me">Hui Yuan</strong>, Xiaohui Wang, Lu Wang, Qi Liu, and Ming Li</div>
+              <div class="pub-venue">US Patent <em>US12219141B2</em>, Feb. 4, 2025. <a class="doi-link" href="https://patents.google.com/patent/US12219141B2/en" target="_blank" rel="noopener">Google Patents</a></div>
+            </li>
+
+            <li class="pub-item" data-role="uspatent" data-status="granted">
+              <div class="pub-meta-top"><span class="badge badge-doc">US12126840B2</span><span class="badge badge-adopted">Granted</span><span class="pub-num">#18</span></div>
+              <div class="pub-title">Video processing method and apparatus, and device, decoder, system and storage medium</div>
+              <div class="pub-authors"><strong class="me">Hui Yuan</strong>, Congrui FU, and Ming Li</div>
+              <div class="pub-venue">US Patent <em>US12126840B2</em>, Oct. 22, 2024. <a class="doi-link" href="https://patents.google.com/patent/US12126840B2/en" target="_blank" rel="noopener">Google Patents</a></div>
+            </li>
+
+            <li class="pub-item" data-role="uspatent" data-status="granted">
+              <div class="pub-meta-top"><span class="badge badge-doc">US12008480B2</span><span class="badge badge-adopted">Granted</span><span class="pub-num">#19</span></div>
+              <div class="pub-title">Context information uncertainty elimination system and working method based on QoX adaptive management</div>
+              <div class="pub-authors">Hongji XU, <strong class="me">Hui Yuan</strong>, Yang Yang, Qiang Liu, Shidi FAN, Xiaojie Sun, Juan Li, Lingling PAN, Min Chen, and Baozhen DU</div>
+              <div class="pub-venue">US Patent <em>US12008480B2</em>, Jun. 11, 2024. <a class="doi-link" href="https://patents.google.com/patent/US12008480B2/en" target="_blank" rel="noopener">Google Patents</a></div>
+            </li>
+
+            <li class="pub-item" data-role="uspatent" data-status="granted">
+              <div class="pub-meta-top"><span class="badge badge-doc">US11800146B2</span><span class="badge badge-adopted">Granted</span><span class="pub-num">#20</span></div>
+              <div class="pub-title">Centroid point search-based fast global motion matching method and system for dynamic point cloud</div>
+              <div class="pub-authors"><strong class="me">Hui Yuan</strong>, Tingting Wang, Tian Guo, and Shuia Li</div>
+              <div class="pub-venue">US Patent <em>US11800146B2</em>, Oct. 24, 2023. <a class="doi-link" href="https://patents.google.com/patent/US11800146B2/en" target="_blank" rel="noopener">Google Patents</a></div>
+            </li>
+
+            <li class="pub-item" data-role="uspatent" data-status="granted">
+              <div class="pub-meta-top"><span class="badge badge-doc">US9324147B2</span><span class="badge badge-adopted">Granted</span><span class="pub-num">#21</span></div>
+              <div class="pub-title">Method and apparatus for computing a parallax</div>
+              <div class="pub-authors">Sixin Lin, <strong class="me">Hui Yuan</strong>, Yilin Chang, Haitao Yang, Xiaoxian Liu, Junyan Huo, and Fuzheng Yang</div>
+              <div class="pub-venue">US Patent <em>US9324147B2</em>, Apr. 26, 2016. <a class="doi-link" href="https://patents.google.com/patent/US9324147B2/en" target="_blank" rel="noopener">Google Patents</a></div>
+            </li>
+
+          </ol>
+        </details>
+
+        <details class="year-group" data-year="published" open>
+          <summary class="year-heading"><span class="chev yr-chev" aria-hidden="true"></span><span class="year-pill">Published US Patent Applications</span><span class="year-count">13 patents</span></summary>
+          <ol class="pub-list">
+
+            <li class="pub-item" data-role="uspatent" data-status="published">
+              <div class="pub-meta-top"><span class="badge badge-doc">US20260075257A1</span><span class="badge badge-ee">Published App.</span><span class="pub-num">#1</span></div>
+              <div class="pub-title">Decoding method, encoding method, training method, decoder, and encoder</div>
+              <div class="pub-authors"><strong class="me">Hui Yuan</strong>, Ming Li, and Dan Zou</div>
+              <div class="pub-venue">US Patent <em>US20260075257A1</em>, Mar. 12, 2026. <a class="doi-link" href="https://patents.google.com/patent/US20260075257A1/en" target="_blank" rel="noopener">Google Patents</a></div>
+            </li>
+
+            <li class="pub-item" data-role="uspatent" data-status="published">
+              <div class="pub-meta-top"><span class="badge badge-doc">US20250086847A1</span><span class="badge badge-ee">Published App.</span><span class="pub-num">#2</span></div>
+              <div class="pub-title">Encoding method, decoding method, and readable storage medium</div>
+              <div class="pub-authors"><strong class="me">Hui Yuan</strong>, Jinrui XING, Tian GUO, Dan Zou, and Ming Li</div>
+              <div class="pub-venue">US Patent <em>US20250086847A1</em>, Mar. 13, 2025. <a class="doi-link" href="https://patents.google.com/patent/US20250086847A1/en" target="_blank" rel="noopener">Google Patents</a></div>
+            </li>
+
+            <li class="pub-item" data-role="uspatent" data-status="published">
+              <div class="pub-meta-top"><span class="badge badge-doc">US20250039383A1</span><span class="badge badge-ee">Published App.</span><span class="pub-num">#3</span></div>
+              <div class="pub-title">Hui Yuan, Yao Liu, Yanhan CHU, and Ming Li, Method for picture processing and storage medium</div>
+              <div class="pub-authors"><strong class="me">Hui Yuan</strong>, Yao Liu, Yanhan CHU, and Ming Li, Method for picture processing and storage medium</div>
+              <div class="pub-venue">US Patent <em>US20250039383A1</em>, Jan. 30, 2025. <a class="doi-link" href="https://patents.google.com/patent/US20250039383A1/en" target="_blank" rel="noopener">Google Patents</a></div>
+            </li>
+
+            <li class="pub-item" data-role="uspatent" data-status="published">
+              <div class="pub-meta-top"><span class="badge badge-doc">US20240355003A1</span><span class="badge badge-ee">Published App.</span><span class="pub-num">#4</span></div>
+              <div class="pub-title">Encoding and decoding methods, and bitstream</div>
+              <div class="pub-authors"><strong class="me">Hui Yuan</strong>, Jinrui XING, Lu Wang, Tingting Wang, and Ming Li</div>
+              <div class="pub-venue">US Patent <em>US20240355003A1</em>, Oct. 24, 2024. <a class="doi-link" href="https://patents.google.com/patent/US20240355003A1/en" target="_blank" rel="noopener">Google Patents</a></div>
+            </li>
+
+            <li class="pub-item" data-role="uspatent" data-status="published">
+              <div class="pub-meta-top"><span class="badge badge-doc">US20240177353A1</span><span class="badge badge-ee">Published App.</span><span class="pub-num">#5</span></div>
+              <div class="pub-title">Point cloud processing method, decoder and storage medium</div>
+              <div class="pub-authors"><strong class="me">Hui Yuan</strong>, Hao Liu, Tingting Wang, and Ming Li</div>
+              <div class="pub-venue">US Patent <em>US20240177353A1</em>, May. 30, 2024. <a class="doi-link" href="https://patents.google.com/patent/US20240177353A1/en" target="_blank" rel="noopener">Google Patents</a></div>
+            </li>
+
+            <li class="pub-item" data-role="uspatent" data-status="published">
+              <div class="pub-meta-top"><span class="badge badge-doc">US20240054685A1</span><span class="badge badge-ee">Published App.</span><span class="pub-num">#6</span></div>
+              <div class="pub-title">Point cloud decoding method, point cloud encoding method, and point cloud decoding device</div>
+              <div class="pub-authors"><strong class="me">Hui Yuan</strong>, Weiwei Wang, Tingting Wang, and Ming Li</div>
+              <div class="pub-venue">US Patent <em>US20240054685A1</em>, Feb. 15, 2024. <a class="doi-link" href="https://patents.google.com/patent/US20240054685A1/en" target="_blank" rel="noopener">Google Patents</a></div>
+            </li>
+
+            <li class="pub-item" data-role="uspatent" data-status="published">
+              <div class="pub-meta-top"><span class="badge badge-doc">US20240037800A1</span><span class="badge badge-ee">Published App.</span><span class="pub-num">#7</span></div>
+              <div class="pub-title">Encoding and decoding methods, related devices and storage medium</div>
+              <div class="pub-authors"><strong class="me">Hui Yuan</strong>, Lu Wang, Ming Li, and Xiaohui Wang</div>
+              <div class="pub-venue">US Patent <em>US20240037800A1</em>, Feb. 1, 2024. <a class="doi-link" href="https://patents.google.com/patent/US20240037800A1/en" target="_blank" rel="noopener">Google Patents</a></div>
+            </li>
+
+            <li class="pub-item" data-role="uspatent" data-status="published">
+              <div class="pub-meta-top"><span class="badge badge-doc">US20230342985A1</span><span class="badge badge-ee">Published App.</span><span class="pub-num">#8</span></div>
+              <div class="pub-title">Point cloud encoding and decoding method and point cloud decoder</div>
+              <div class="pub-authors">Xiaohui Wang, Lu Wang, <strong class="me">Hui Yuan</strong>, and Qi Liu</div>
+              <div class="pub-venue">US Patent <em>US20230342985A1</em>, Oct. 26, 2023. <a class="doi-link" href="https://patents.google.com/patent/US20230342985A1/en" target="_blank" rel="noopener">Google Patents</a></div>
+            </li>
+
+            <li class="pub-item" data-role="uspatent" data-status="published">
+              <div class="pub-meta-top"><span class="badge badge-doc">US20230319294A1</span><span class="badge badge-ee">Published App.</span><span class="pub-num">#9</span></div>
+              <div class="pub-title">Point cloud encoding and decoding methods, encoder, decoder, and computer storage medium</div>
+              <div class="pub-authors"><strong class="me">Hui Yuan</strong>, Xiaohui Wang, Lu Wang, and Qi Liu</div>
+              <div class="pub-venue">US Patent <em>US20230319294A1</em>, Oct. 5, 2023. <a class="doi-link" href="https://patents.google.com/patent/US20230319294A1/en" target="_blank" rel="noopener">Google Patents</a></div>
+            </li>
+
+            <li class="pub-item" data-role="uspatent" data-status="published">
+              <div class="pub-meta-top"><span class="badge badge-doc">US20230262212A1</span><span class="badge badge-ee">Published App.</span><span class="pub-num">#10</span></div>
+              <div class="pub-title">Picture prediction method, encoder, decoder, and computer storage medium</div>
+              <div class="pub-authors"><strong class="me">Hui Yuan</strong>, Yao Liu, Ye Yang, and Ming Li</div>
+              <div class="pub-venue">US Patent <em>US20230262212A1</em>, Aug. 17, 2023. <a class="doi-link" href="https://patents.google.com/patent/US20230262212A1/en" target="_blank" rel="noopener">Google Patents</a></div>
+            </li>
+
+            <li class="pub-item" data-role="uspatent" data-status="published">
+              <div class="pub-meta-top"><span class="badge badge-doc">US20230237707A1</span><span class="badge badge-ee">Published App.</span><span class="pub-num">#11</span></div>
+              <div class="pub-title">Point cloud encoding and decoding method, encoder, decoder and codec system</div>
+              <div class="pub-authors"><strong class="me">Hui Yuan</strong>, Lu Wang, Ming Li, Xiaohui Wang, and Qi Liu</div>
+              <div class="pub-venue">US Patent <em>US20230237707A1</em>, Jul. 27, 2023. <a class="doi-link" href="https://patents.google.com/patent/US20230237707A1/en" target="_blank" rel="noopener">Google Patents</a></div>
+            </li>
+
+            <li class="pub-item" data-role="uspatent" data-status="published">
+              <div class="pub-meta-top"><span class="badge badge-doc">US20230232016A1</span><span class="badge badge-ee">Published App.</span><span class="pub-num">#12</span></div>
+              <div class="pub-title">Point cloud encoding method and related apparatuses</div>
+              <div class="pub-authors"><strong class="me">Hui Yuan</strong>, Xiaohui Wang, Ming Li, Lu Wang, and Qi Liu</div>
+              <div class="pub-venue">US Patent <em>US20230232016A1</em>, Jul. 20, 2023. <a class="doi-link" href="https://patents.google.com/patent/US20230232016A1/en" target="_blank" rel="noopener">Google Patents</a></div>
+            </li>
+
+            <li class="pub-item" data-role="uspatent" data-status="published">
+              <div class="pub-meta-top"><span class="badge badge-doc">US20230101024A1</span><span class="badge badge-ee">Published App.</span><span class="pub-num">#13</span></div>
+              <div class="pub-title">Point cloud quality assessment method, encoder and decoder</div>
+              <div class="pub-authors"><strong class="me">Hui Yuan</strong>, Qi Liu, and Ming Li</div>
+              <div class="pub-venue">US Patent <em>US20230101024A1</em>, Mar. 30, 2023. <a class="doi-link" href="https://patents.google.com/patent/US20230101024A1/en" target="_blank" rel="noopener">Google Patents</a></div>
+            </li>
+
+          </ol>
+        </details>
+        </div>
+      </details>
+    </section>
   </main>
 
   <footer>
@@ -1976,6 +2250,8 @@
           else if (activeFilter === 'first') matchFilter = (role === 'first');
           else if (activeFilter === 'adopted') matchFilter = (status === 'adopted');
           else if (activeFilter === 'eece') matchFilter = (status === 'ee' || status === 'ce');
+          else if (activeFilter === 'uspatents') matchFilter = (role === 'uspatent');
+          else if (activeFilter === 'usgranted') matchFilter = (role === 'uspatent' && status === 'granted');
 
           const matchQuery = !q || item.textContent.toLowerCase().includes(q);
           const show = matchFilter && matchQuery;
