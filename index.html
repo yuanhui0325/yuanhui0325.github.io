@@ -512,6 +512,111 @@
         grid-template-columns: 1fr;
       }
     }
+
+    /* Visitor Statistics card (subtle, academic style) */
+    .visitor-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin: 8px 0 6px;
+    }
+    .visitor-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .visitor-title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 0;
+    }
+    .visitor-note {
+      font-size: 0.78rem;
+      color: var(--subtle);
+    }
+    .visitor-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 0.8fr) minmax(0, 1.2fr) minmax(0, 1.6fr);
+      gap: 10px;
+      align-items: stretch;
+    }
+    .visitor-stat {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 70px;
+    }
+    .visitor-stat-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 3px;
+    }
+    .visitor-stat-value {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.3;
+      word-break: break-word;
+    }
+    .visitor-stat-value.is-location {
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .visitor-map-slot {
+      width: 100%;
+      margin: 0;
+      padding: 10px 12px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.38;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 70px;
+    }
+    .visitor-map-slot strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    @media (max-width: 900px) {
+      .visitor-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 560px) {
+      .visitor-grid {
+        grid-template-columns: 1fr;
+      }
+      .visitor-head {
+        flex-direction: column;
+        gap: 2px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -748,6 +853,32 @@
         </div>
       </details>
     </section>
+
+    <section id="visitor-stats" class="visitor-card" aria-label="Visitor statistics">
+      <div class="visitor-head">
+        <h2 class="visitor-title" style="border: 0; padding: 0; margin: 0;">Visitor Statistics</h2>
+        <span class="visitor-note">Live counter &amp; approximate location (IP not displayed)</span>
+      </div>
+      <div class="visitor-grid">
+        <div class="visitor-stat">
+          <span class="visitor-stat-label">Total Views (PV)</span>
+          <span class="visitor-stat-value" id="busuanzi_container_site_pv"><span id="busuanzi_value_site_pv">&mdash;</span></span>
+        </div>
+        <div class="visitor-stat">
+          <span class="visitor-stat-label">Visitors (UV)</span>
+          <span class="visitor-stat-value" id="busuanzi_container_site_uv"><span id="busuanzi_value_site_uv">&mdash;</span></span>
+        </div>
+        <div class="visitor-stat">
+          <span class="visitor-stat-label">Your Location</span>
+          <span class="visitor-stat-value is-location" id="visitor-location">&mdash;</span>
+        </div>
+        <div class="visitor-map-slot" id="visitor-map-slot">
+          <!-- TODO: Replace placeholder with your ClustrMaps or MapMyVisitors <script> snippet -->
+          <strong>Global Visitor Map</strong>
+          <span>Embed your ClustrMaps / MapMyVisitors script here</span>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -803,6 +934,78 @@
       if (window.location.hash) {
         expandAndScroll(window.location.hash, false);
       }
+    })();
+  </script>
+  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+  <script>
+    (function () {
+      // Defensive cleanup in case Busuanzi returns empty or NaN
+      setTimeout(function () {
+        ['busuanzi_value_site_pv', 'busuanzi_value_site_uv'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (!el) return;
+          var txt = (el.textContent || '').trim();
+          if (!txt || txt === 'NaN' || txt === 'undefined') {
+            el.textContent = '—';
+          }
+        });
+      }, 6000);
+
+      // Approximate visitor location via keyless HTTPS endpoints with timeout
+      var locEl = document.getElementById('visitor-location');
+      if (!locEl) return;
+
+      function countryFlag(code) {
+        if (!code || code.length !== 2) return '';
+        var upper = code.toUpperCase();
+        var base = 0x1F1E6;
+        try {
+          return String.fromCodePoint(base + upper.charCodeAt(0) - 65, base + upper.charCodeAt(1) - 65) + ' ';
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function fetchWithTimeout(url, ms) {
+        var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        var timer = controller ? setTimeout(function () { controller.abort(); }, ms) : null;
+        return fetch(url, controller ? { signal: controller.signal } : {})
+          .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .finally(function () {
+            if (timer) clearTimeout(timer);
+          });
+      }
+
+      function formatLocation(city, region, country, code) {
+        var parts = [city, region, country].filter(function (v, i, arr) {
+          return v && arr.indexOf(v) === i;
+        });
+        if (!parts.length) return '';
+        return countryFlag(code) + parts.join(', ');
+      }
+
+      fetchWithTimeout('https://ipwho.is/', 4500)
+        .then(function (d) {
+          if (!d || d.success === false) throw new Error('ipwho failed');
+          var text = formatLocation(d.city, d.region, d.country, d.country_code);
+          if (!text) throw new Error('empty');
+          locEl.textContent = text;
+        })
+        .catch(function () {
+          return fetchWithTimeout('https://ipapi.co/json/', 4500)
+            .then(function (d) {
+              if (!d || d.error) throw new Error('ipapi failed');
+              var text = formatLocation(d.city, d.region, d.country_name, d.country_code);
+              if (!text) throw new Error('empty');
+              locEl.textContent = text;
+            });
+        })
+        .catch(function () {
+          locEl.textContent = 'Unavailable (blocked or offline)';
+        });
     })();
   </script>
 </body>
