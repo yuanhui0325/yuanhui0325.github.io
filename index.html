@@ -502,6 +502,16 @@
     section:has(details.sec-toggle:not([open])) {
       margin-bottom: 20px;
     }
+    .research-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 720px) {
+      .research-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
@@ -513,8 +523,8 @@
         <a href="#awards">Awards</a>
         <a href="#research">Research</a>
         <a href="#publications">Publications</a>
-        <a href="#service">Service</a>
         <a href="#code">Code</a>
+        <a href="#service">Service</a>
         <a href="#teaching">Teaching</a>
         <a href="#students">Openings</a>
         <a href="team.html">Team</a>
@@ -624,22 +634,14 @@
       <details class="sec-toggle" open>
         <summary><span>Research Interests</span><span class="sec-chev" aria-hidden="true"></span></summary>
         <div class="sec-body">
-      <div class="grid-2">
+      <div class="research-grid">
         <div class="card">
-          <h3>Video, Image &amp; 3D Point Cloud Coding</h3>
-          <p>Traditional and learning-based compression, rate control, quality enhancement, and upsampling for 2D video, screen content, and dynamic/static 3D point clouds.</p>
+          <h3>Video, Image &amp; 3D Visual Coding and Compression</h3>
+          <p>Traditional and learning-based coding, rate control, quality enhancement, and upsampling for 2D video, screen content, 3D point clouds, and 3D Gaussian Splatting (3DGS), alongside adaptive streaming and joint source-channel coding (JSCC) for immersive media.</p>
         </div>
         <div class="card">
-          <h3>3D Gaussian Splatting Compression</h3>
-          <p>Compact representation, attribute/geometry coding, and adaptive streaming for 3DGS and immersive volumetric media.</p>
-        </div>
-        <div class="card">
-          <h3>KV Cache &amp; Visual Token Compression</h3>
-          <p>Efficient memory and token-level compression methods for large multimodal models and visual foundation architectures.</p>
-        </div>
-        <div class="card">
-          <h3>JSCC &amp; Embodied AI Perception</h3>
-          <p>Joint source-channel coding (JSCC), cloud-edge feature coding, and robust 3D perception for autonomous and embodied systems.</p>
+          <h3>Feature Coding, KV Cache &amp; Token Compression</h3>
+          <p>Cloud-edge feature coding, visual token compression, and KV cache optimization for large multimodal models, machine vision, and embodied AI systems, enabling bandwidth-efficient transmission and low-latency 3D perception.</p>
         </div>
       </div>
       <div class="link-row" style="margin-top: 14px;">
@@ -656,20 +658,6 @@
       <p style="margin: 0; color: var(--muted);">
         Full lists of <strong>IEEE Transactions &amp; Journals (93)</strong>, <strong>IEEE Letters (14)</strong>, <strong>ISO/IEC MPEG &amp; JCT-3V standardization proposals (72)</strong>, and <strong>34 US patents (21 granted, 13 published applications)</strong>—with DOI/Google Patents links and search/filtering—are available in the <a href="research-archive.html"><strong>Research Archive</strong></a>.
       </p>
-        </div>
-      </details>
-    </section>
-
-    <section id="service">
-      <details class="sec-toggle" open>
-        <summary><span>Professional Service</span><span class="sec-chev" aria-hidden="true"></span></summary>
-        <div class="sec-body">
-      <ul>
-        <li><strong>Associate Editor</strong>: <em>IEEE Transactions on Circuits and Systems for Video Technology</em> (since Jan. 2026), <em>IEEE Transactions on Image Processing</em> (since Jan. 2025), <em>IEEE Signal Processing Letters</em> (since Aug. 2025), <em>IEEE Transactions on Consumer Electronics</em> (since Jun. 2024), and <em>IET Image Processing</em> (since May 2023).</li>
-        <li><strong>Young Editorial Board</strong>: <em>Machine Intelligence Research</em> (since Jan. 2026).</li>
-        <li><strong>Technical Committees</strong>: Member of <strong>IEEE CASSoc VSPC TC</strong>, <strong>IEEE CTSoc AVS TC</strong> (Secretary of Nomination &amp; Election Subcommittee), <strong>IEEE SPSoc IVMSP TC</strong>, and <strong>APSIPA IVM TC</strong>.</li>
-        <li><strong>Standardization</strong>: Active contributor to <strong>ISO/IEC JTC 1/SC 29 MPEG (WG 4 / WG 7)</strong> (multiple technologies adopted by international standards).</li>
-      </ul>
         </div>
       </details>
     </section>
@@ -712,6 +700,20 @@
           <span>Browse 50 public research repositories, datasets, and code releases on GitHub.</span>
         </div>
       </div>
+        </div>
+      </details>
+    </section>
+
+    <section id="service">
+      <details class="sec-toggle" open>
+        <summary><span>Professional Service</span><span class="sec-chev" aria-hidden="true"></span></summary>
+        <div class="sec-body">
+      <ul>
+        <li><strong>Associate Editor</strong>: <em>IEEE Transactions on Circuits and Systems for Video Technology</em> (since Jan. 2026), <em>IEEE Transactions on Image Processing</em> (since Jan. 2025), <em>IEEE Signal Processing Letters</em> (since Aug. 2025), <em>IEEE Transactions on Consumer Electronics</em> (since Jun. 2024), and <em>IET Image Processing</em> (since May 2023).</li>
+        <li><strong>Young Editorial Board</strong>: <em>Machine Intelligence Research</em> (since Jan. 2026).</li>
+        <li><strong>Technical Committees</strong>: Member of <strong>IEEE CASSoc VSPC TC</strong>, <strong>IEEE CTSoc AVS TC</strong> (Secretary of Nomination &amp; Election Subcommittee), <strong>IEEE SPSoc IVMSP TC</strong>, and <strong>APSIPA IVM TC</strong>.</li>
+        <li><strong>Standardization</strong>: Active contributor to <strong>ISO/IEC JTC 1/SC 29 MPEG (WG 4 / WG 7)</strong> (multiple technologies adopted by international standards).</li>
+      </ul>
         </div>
       </details>
     </section>
