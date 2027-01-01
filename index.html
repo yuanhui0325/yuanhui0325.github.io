@@ -585,23 +585,25 @@
     .visitor-map-slot {
       width: 100%;
       margin: 0;
-      padding: 10px 12px;
-      border: 1px dashed #cbd5e1;
+      padding: 6px;
+      border: 1px solid var(--border);
       border-radius: 8px;
-      background: var(--accent-soft);
+      background: var(--bg);
       text-align: center;
-      font-size: 0.76rem;
-      color: var(--muted);
-      line-height: 1.38;
+      overflow: hidden;
       display: flex;
-      flex-direction: column;
       justify-content: center;
       align-items: center;
       min-height: 70px;
     }
-    .visitor-map-slot strong {
-      color: var(--accent);
-      font-weight: 600;
+    .visitor-map-slot img,
+    .visitor-map-slot iframe,
+    .visitor-map-slot canvas,
+    .visitor-map-slot > a {
+      max-width: 100% !important;
+      height: auto !important;
+      display: block;
+      margin: 0 auto;
     }
     @media (max-width: 900px) {
       .visitor-grid {
@@ -873,9 +875,7 @@
           <span class="visitor-stat-value is-location" id="visitor-location">&mdash;</span>
         </div>
         <div class="visitor-map-slot" id="visitor-map-slot">
-          <!-- TODO: Replace placeholder with your ClustrMaps or MapMyVisitors <script> snippet -->
-          <strong>Global Visitor Map</strong>
-          <span>Embed your ClustrMaps / MapMyVisitors script here</span>
+          <script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=HJNSbwdAjC_wo974uWaWlwmY5fmHfCcKyBoJlKbqgzI&amp;cl=ffffff&amp;w=a"></script>
         </div>
       </div>
     </section>
